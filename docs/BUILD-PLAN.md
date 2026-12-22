@@ -1,0 +1,91 @@
+# Build plan
+
+The guiding rule: **measure before caching.** A cache that returns a wrong answer looks exactly
+like one that works: fast and cheap. So the replay harness, the no-cache baseline and the
+customer-leak tests exist before the layers they judge.
+
+## Steps
+
+| # | Step | What lands | Why it comes here | API cost (estimate) | Status |
+|---|------|------------|-------------------|---------------------|--------|
+| 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
+| 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | |
+| 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | |
+| 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$12 | |
+| 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | |
+| 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
+| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$2.50 | |
+| 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
+| 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
+| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$2.50 | |
+| 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
+| 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
+
+The total is about $26, with a $40 hard stop in code. It assumes 4,000 tokens of instructions and
+180-token answers. The estimate is checked again before each paid run.
+
+## What must be true at the end
+
+- 1,000 questions replayed, with hit rate, cost change, and p50 and p95 latency change in one table.
+- The false hit rate, measured by a judge model on a sample of semantic hits, is under 1%.
+- A precision curve across similarity thresholds.
+- Proof that changing the system prompt empties the cache.
+- Three layers: exact, semantic and provider prefix caching.
+- Entries expire, and are invalidated by a catalogue reindex, a policy change or a prompt change.
+- A dashboard a support lead can read without help.
+
+## Decisions
+
+Each entry: what was chosen, what was given up, and what would change the decision.
+
+**Python 3.12 with uv.** The embedding and evaluation tools are Python-first, and uv locks exact
+versions so CI tests what was committed. Given up: TypeScript. Would change if this had to live
+inside a Node storefront.
+
+**Anthropic Sonnet 5.6 answers, Gemini judges.** Anthropic lets us mark what to cache and reports
+the tokens written and read, so the saving can be read off the bill instead of inferred. Its
+minimum is 512 tokens. The judge comes from another provider, because a model shouldn't grade its
+own family's answers. Given up: one key and one bill. (Provider docs checked 2026-12-22.)
+
+**Customer questions never touch the shared cache.** Putting the customer's tier in the key is not
+enough: two customers in the same tier can both ask "where is my order?". So those questions take
+a separate route that is not cached, and the shared route never receives customer data. A routing
+mistake then gives a generic answer, not somebody else's order. An unsure router skips the cache.
+Given up: hits on repeat questions from the same customer. Would change if those turned out to be
+common, and then only with a cache scoped to one customer.
+
+**Versions in the key are fingerprints of the content.** The key holds the model, its settings,
+the tools, the customer tier, and the prompt, policy and catalogue versions. Each version is a hash
+of the text itself, so nobody can forget to bump a number. Given up: keeping answers that a small
+edit didn't affect. Any change empties everything that depended on it.
+
+**Bitext's retail questions, plus our own.** The source has to be publishable and about shopping.
+[Bitext retail](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset)
+is both, under CDLA-Sharing-1.0; that data will keep its own licence file, and the code stays MIT.
+Rejected: Customer Support on Twitter (real customers, but a non-commercial licence) and Amazon's
+product questions (its licence pages disagree). Given up: real customer wording. A sample of
+1,000 rows also showed three limits:
+
+- About half contained swearing. Those are filtered out.
+- No phrase repeated within its topic, so the repeat pattern will be ours, and the README says so.
+- The topic label isn't an answer label: "check your return policy" and "can I return an item if I
+  opened it" share one. We add our own.
+
+**Three traffic mixes, not one.** The mix decides the hit rate, and ours is an assumption: 40%
+common general questions, 20% customer-specific, 40% long tail. A lower-repeat and a higher-repeat
+mix show how far the result moves when that is wrong.
+
+**Tune on one set of questions, report on another.** The sets differ in the underlying question,
+not only the wording. Otherwise the threshold is graded on questions it has already seen.
+
+**800 judged hits, up to 3 errors.** With no errors, about 300 hits are enough to say "under 1%"
+with 95% confidence, but one error would then fail it. 800 allows three. The judge is itself
+checked against 100 pairs labelled by hand without seeing its verdicts, including known bad ones.
+
+**Near-twins get their own score.** "Can I return this?" and "Can I return this after 60 days?" are
+close in wording and need different answers. If similarity can't separate them, a code check for
+numbers, negations and places is added.
+
+**Embeddings run locally.** No key and no fee per question, and anyone can reproduce the run. Its
+time is counted on misses too, because every miss pays for the lookup first. Given up: possibly a
+stronger hosted model.
