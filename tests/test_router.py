@@ -3,11 +3,11 @@
 import pytest
 
 from warmstart.client import Settings
-from warmstart.fakes import Careless, FakeClock, FakeModel, QuestionOnly, TierInKey
+from warmstart.fakes import Careless, EchoModel, FakeClock, FakeModel, QuestionOnly, TierInKey
 from warmstart.key import SharedAsk, shared_key, versions_of
 from warmstart.prompt import load_knowledge
 from warmstart.questions import load_bank
-from warmstart.replay import Hit, ModelAnswer, SavedReply, replay, summarize
+from warmstart.replay import Hit, SavedReply, replay, summarize
 from warmstart.routed import RoutedCache, routed_request
 from warmstart.router import route
 from warmstart.run_router import cases, score
@@ -18,7 +18,7 @@ CUSTOMERS = load_store().customers
 
 
 class Exact:
-    """The real key over a plain dictionary. Step 5 puts the same key over Redis."""
+    """The real key over a plain dictionary. ``exact.py`` puts the same key over Redis."""
 
     def __init__(self):
         self.versions = versions_of(Settings(), load_knowledge())
@@ -45,14 +45,6 @@ class AlwaysHits:
         self.first = self.first or reply
 
 
-class Echo:
-    """A model at its most talkative: it repeats every word it was sent, record included."""
-
-    def answer(self, ask: Ask) -> ModelAnswer:
-        request = routed_request(ask)
-        return ModelAnswer(request.prompt, 0.0, 0.0, request.has_record)
-
-
 def private_details(customer) -> list[str]:
     details = [customer.email, customer.address, customer.order.id, f"Name: {customer.name}"]
     return [d.casefold() for d in details]
@@ -62,7 +54,7 @@ def private_details(customer) -> list[str]:
 @pytest.mark.parametrize("make", [Exact, QuestionOnly, TierInKey, Careless, AlwaysHits])
 def test_no_cache_can_leak_from_behind_the_router(make, mix):
     stream = make_traffic(1000, mix)
-    rows = replay(stream, RoutedCache(make()), Echo(), FakeClock())
+    rows = replay(stream, RoutedCache(make()), EchoModel(), FakeClock())
     assert summarize(rows).leaks == 0
     assert summarize(rows).hits > 0
 
@@ -91,7 +83,7 @@ def test_no_saved_text_ever_holds_a_customers_details():
     asked += [f"Hi, {c.name} here. What are your hours?" for c in CUSTOMERS]
     asked += [f"I'm {c.email}, do you ship to Canada?" for c in CUSTOMERS]
     watched = Watched()
-    cache, model = RoutedCache(watched), Echo()
+    cache, model = RoutedCache(watched), EchoModel()
     for n, text in enumerate(asked):
         for customer in CUSTOMERS if n >= len(load_bank().questions) else CUSTOMERS[:2]:
             ask = Ask(text, customer.id, customer.tier)

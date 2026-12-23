@@ -26,6 +26,8 @@ from warmstart.client import (
     SpendLimit,
     price_for,
 )
+from warmstart.key import versions_of
+from warmstart.prompt import load_knowledge
 from warmstart.replay import ModelAnswer
 from warmstart.routed import for_customer, routed_request, second_request
 from warmstart.traffic import Ask
@@ -159,4 +161,12 @@ class RecordedModel:
             request, reply = second, self._next(second)
             # The customer waits for both calls, and both are paid for.
             usd, ms = usd + self._price.usd(reply), ms + reply.ms
-        return ModelAnswer(for_customer(reply.text), usd, ms, request.has_record)
+        text = for_customer(reply.text)
+        return ModelAnswer(
+            text,
+            usd,
+            ms,
+            request.has_record,
+            versions_of(self._settings, load_knowledge()),
+            complete=reply.finish is Finish.STOP and text == reply.text,
+        )

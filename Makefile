@@ -1,10 +1,14 @@
-.PHONY: help install test lint fmt replay router baseline-price baseline needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router layers invalidation baseline-price baseline needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
-	@echo "make test      run the test suite (no API keys, no services needed)"
+	@echo "make test      run the test suite (no API keys; the Redis tests are skipped without Redis)"
+	@echo "make redis     start Redis in Docker, on port 6390"
+	@echo "make redis-down  stop it"
 	@echo "make replay    replay 1,000 questions through the fake caches (no API keys)"
 	@echo "make router    score the router on the tuning questions (no API keys)"
+	@echo "make layers    replay the recorded baseline through the cache layers (needs Redis)"
+	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make baseline-price   what the no-cache run would cost (needs a key, spends nothing)"
 	@echo "make baseline  the paid no-cache run: make baseline MAX_USD=3"
 	@echo "make needs-record   paid: does the model notice it needs a record? MAX_USD=0.5"
@@ -16,7 +20,13 @@ install:
 	uv sync
 
 test:
-	uv run pytest -q
+	uv run pytest -q -rs
+
+redis:
+	docker compose up -d --wait
+
+redis-down:
+	docker compose down
 
 lint:
 	uv run ruff check .
@@ -31,6 +41,12 @@ replay:
 
 router:
 	uv run python -m warmstart.run_router
+
+layers:
+	uv run python -m warmstart.run_layers
+
+invalidation:
+	uv run python -m warmstart.run_invalidation
 
 baseline-price:
 	uv run python -m warmstart.baseline

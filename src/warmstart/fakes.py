@@ -9,8 +9,12 @@ import random
 from collections.abc import Callable
 
 from warmstart.bitext import simplify
+from warmstart.client import Settings
+from warmstart.key import versions_of
+from warmstart.prompt import Knowledge, load_knowledge
 from warmstart.questions import load_bank
 from warmstart.replay import Cache, Hit, ModelAnswer, SavedReply
+from warmstart.routed import routed_request
 from warmstart.traffic import Ask
 
 
@@ -36,6 +40,19 @@ class FakeModel:
         rng = random.Random(f"{ask.text}|{ask.customer_id}")
         ms = 2000 * rng.lognormvariate(0, 0.4)
         return ModelAnswer(f"reply to {ask.customer_id}: {ask.text}", self.usd, ms)
+
+
+class EchoModel:
+    """Repeats every word it was sent, record included. Its reply shows exactly what it knew."""
+
+    def __init__(self, now: Callable[[], tuple[Settings, Knowledge]] | None = None):
+        self.now = now or (lambda: (Settings(), load_knowledge()))
+
+    def answer(self, ask: Ask) -> ModelAnswer:
+        settings, knowledge = self.now()
+        request = routed_request(ask, knowledge)
+        versions = versions_of(settings, knowledge)
+        return ModelAnswer(request.prompt, 0.01, 0.0, request.has_record, versions)
 
 
 class NoCache:

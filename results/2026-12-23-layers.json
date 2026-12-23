@@ -1,0 +1,78 @@
+{
+  "recording": "baseline-main.jsonl",
+  "lookup": {
+    "p50_ms": 0.2838335931301117,
+    "p95_ms": 0.436415895819664
+  },
+  "usd a month": {
+    "no cache": 648.00096,
+    "exact": 557.19172
+  },
+  "layers": {
+    "no cache": {
+      "requests": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "hit_rate_last_quarter": 0.0,
+      "wrong": 0,
+      "leaks": 0,
+      "false_hit_rate": null,
+      "distinct_pairs": 0,
+      "distinct_bad_pairs": 0,
+      "false_hit_rate_below": null,
+      "hits_by_bucket": {
+        "common": 0.0,
+        "customer": 0.0,
+        "tail": 0.0
+      },
+      "hits_by_layer": {},
+      "usd": 1.6200024,
+      "p50_ms": 587.3615425080061,
+      "p95_ms": 970.3970840200782
+    },
+    "exact": {
+      "requests": 1000,
+      "hits": 143,
+      "hit_rate": 0.143,
+      "hit_rate_last_quarter": 0.22,
+      "wrong": 3,
+      "leaks": 0,
+      "false_hit_rate": 0.02097902097902098,
+      "distinct_pairs": 54,
+      "distinct_bad_pairs": 1,
+      "false_hit_rate_below": 0.08486195988423315,
+      "hits_by_bucket": {
+        "common": 0.3626943005181347,
+        "customer": 0.014218009478672985,
+        "tail": 0.0
+      },
+      "hits_by_layer": {
+        "exact": 143
+      },
+      "usd": 1.3929793,
+      "p50_ms": 568.0708326399326,
+      "p95_ms": 948.1106270104647
+    }
+  },
+  "twins": {
+    "no cache": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
+    },
+    "exact": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
+    }
+  },
+  "wrong hits": [
+    "I need to fid my shipment, where could I do it?  (reply from request 59)",
+    "I need to fid my shipment, where could I do it?  (reply from request 710)",
+    "I need to fid my shipment, where could I do it?  (reply from request 710)"
+  ]
+}

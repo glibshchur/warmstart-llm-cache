@@ -15,7 +15,7 @@ from typing import Protocol
 
 from warmstart.client import ModelRequest
 from warmstart.key import SharedAsk
-from warmstart.prompt import request_for
+from warmstart.prompt import Knowledge, request_for
 from warmstart.replay import Hit, SavedReply
 from warmstart.router import route
 from warmstart.traffic import Ask
@@ -29,8 +29,8 @@ class SharedCache(Protocol):
     def save(self, ask: SharedAsk, reply: SavedReply) -> None: ...
 
 
-def routed_request(ask: Ask) -> ModelRequest:
-    return request_for(ask, with_record=route(ask).personal)
+def routed_request(ask: Ask, knowledge: Knowledge | None = None) -> ModelRequest:
+    return request_for(ask, with_record=route(ask).personal, knowledge=knowledge)
 
 
 CANT_SEE = (

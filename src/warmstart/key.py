@@ -10,6 +10,7 @@ import hashlib
 import json
 import unicodedata
 from dataclasses import asdict, dataclass
+from functools import cache
 
 from warmstart.client import Settings
 from warmstart.prompt import Knowledge, request_for
@@ -45,6 +46,7 @@ class Versions:
     catalogue: str
 
 
+@cache  # the same knowledge is fingerprinted once, not on every question
 def versions_of(settings: Settings, knowledge: Knowledge) -> Versions:
     layout = [
         request_for(Ask("?", "c01", tier), with_record=False, knowledge=knowledge).prompt

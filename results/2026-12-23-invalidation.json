@@ -1,0 +1,44 @@
+{
+  "nothing": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 16,
+    "hits in the last 100": 25,
+    "old replies used": 91
+  },
+  "reindex, same content": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 16,
+    "hits in the last 100": 25,
+    "old replies used": 91
+  },
+  "reindex, one item sells out": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 7,
+    "hits in the last 100": 18,
+    "old replies used": 0
+  },
+  "a policy": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 7,
+    "hits in the last 100": 18,
+    "old replies used": 0
+  },
+  "the prompt, by one word": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 7,
+    "hits in the last 100": 18,
+    "old replies used": 0
+  },
+  "the model's settings": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 7,
+    "hits in the last 100": 18,
+    "old replies used": 0
+  },
+  "a policy, versions ignored": {
+    "hits in the 100 before": 19,
+    "hits in the 100 after": 14,
+    "hits in the last 100": 19,
+    "old replies used": 91
+  }
+}

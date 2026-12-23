@@ -13,7 +13,7 @@ customer-leak tests exist before the layers they judge.
 | 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | done |
 | 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | $4.80 spent | done |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
-| 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
+| 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
 | 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
@@ -105,8 +105,8 @@ sent 40 general questions in 1,000 the long way round, against 2 now.
 about 7%, on 32 calls each. Every cache is compared on the same recorded times, so this shifts the
 "before" speed slightly and not the comparison.
 
-**A p95 change under about 10% is noise (step 3).** Two baseline runs about 35 minutes apart gave a p50
-of 0.58 and 0.59 seconds, but a p95 of 1.08 and 0.97. Nothing but a little prompt wording differed.
+**A p95 change under about 10% is noise (step 3).** Two baseline runs about 35 minutes apart gave a
+p50 of 0.58 and 0.59 seconds, but a p95 of 1.08 and 0.97. Nothing but a little prompt wording differed.
 So only a clearly larger change in p95 is reported as one.
 
 **The baseline model makes mistakes of its own (step 3).** Of 577 general replies with a number in
@@ -127,6 +127,31 @@ the customer tier, and the prompt, policy and catalogue versions. (The assistant
 gets any, their definitions belong in the key too.) Each version is a hash
 of the text itself, so nobody can forget to bump a number. Given up: keeping answers that a small
 edit didn't affect. Any change empties everything that depended on it.
+
+**Any change empties the whole cache (step 5).** One item selling out changes the catalogue's
+fingerprint, so saved replies about store hours go too. In the replay, hits fell from 19 to 7 in the
+next 100 questions and were back to 18 by the end of the run. Given up: those hits. Gained: nobody
+has to work out which replies an edit affects, which is where old answers slip through. A reindex
+that changes nothing keeps everything. Would change if the catalogue started changing every few
+minutes; then product replies would need a version of their own.
+
+**A saved reply lives one day, counted from when it was written (step 5).** Fingerprints cover the
+changes we know about. The time limit covers the rest, such as a wrong reply nobody has noticed.
+Reading a reply doesn't extend its life, or the most popular mistake would live longest. Given up:
+some hits on questions asked less than once a day.
+
+**A reply is filed under what the model was told (step 5).** If a policy changes while the model is
+writing, the reply is filed under the old policy and never found again.
+
+**If Redis is down or slow, the model answers (step 5).** A lookup gives up after 0.1 seconds and
+isn't retried. Given up: the savings while it's down. Not covered: many customers asking the same
+new question in the same second each pay for a reply.
+
+**The exact layer alone misses the 1% target (step 5).** It hit 14.3% of the time and 3 of the 143
+hits were wrong. All three are one personal question with a typo that both checks missed, so its
+general reply ("check Account > Orders") was saved and reused. The layer matched it correctly; it should never have been in
+the shared cache. Nothing private was in the reply. The rules were not changed to catch it, because
+it comes from the test set. Step 7 has to catch such questions by meaning.
 
 **Bitext's retail questions, plus our own.** The source has to be publishable and about shopping.
 [Bitext retail](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset)

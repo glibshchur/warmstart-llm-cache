@@ -1,0 +1,14 @@
+# Redis for the cache. `make redis` starts it, `make redis-down` stops it.
+# Port 6390, so it can't touch a Redis already running on 6379. Nothing is written to disk: losing
+# a cache costs a few model calls, and it means old replies don't outlive a restart.
+services:
+  redis:
+    image: redis:8.12
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6390:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 20

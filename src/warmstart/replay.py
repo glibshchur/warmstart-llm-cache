@@ -12,6 +12,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from typing import Literal, Protocol
 
+from warmstart.key import Versions
 from warmstart.questions import Bank, load_bank
 from warmstart.store import Split
 from warmstart.traffic import Ask, Request
@@ -26,6 +27,7 @@ class SavedReply:
     id: int
     text: str
     saw_record: bool = True  # written with a customer's record in view? Assume so unless told
+    written_from: Versions | None = None  # the policies, catalogue, prompt and settings it used
 
 
 @dataclass(frozen=True)
@@ -40,6 +42,8 @@ class ModelAnswer:
     usd: float
     ms: float
     saw_record: bool = True  # was the customer's record in the prompt? Assume so unless told
+    written_from: Versions | None = None
+    complete: bool = True  # False when the reply was cut off, blocked or empty
 
 
 class Cache(Protocol):
@@ -104,8 +108,10 @@ def replay(
             answer = model.answer(request.ask)
             usd, ms, verdict = answer.usd, ms + answer.ms, "miss"
             given[n] = answer
-            # Saving happens after the customer has the reply, so it isn't in their wait.
-            cache.save(request.ask, SavedReply(n, answer.text, answer.saw_record))
+            if answer.complete:
+                # Saving happens after the customer has the reply, so it isn't in their wait.
+                reply = SavedReply(n, answer.text, answer.saw_record, answer.written_from)
+                cache.save(request.ask, reply)
         rows.append(
             Row(
                 question=request.question_id,
