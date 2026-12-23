@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-23",
+  "recording": "baseline-main-1.jsonl",
+  "finishes": {
+    "stop": 1095
+  },
+  "summary": {
+    "requests": 1000,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "hit_rate_last_quarter": 0.0,
+    "wrong": 0,
+    "leaks": 0,
+    "false_hit_rate": null,
+    "distinct_pairs": 0,
+    "distinct_bad_pairs": 0,
+    "false_hit_rate_below": null,
+    "hits_by_bucket": {
+      "common": 0.0,
+      "customer": 0.0,
+      "tail": 0.0
+    },
+    "hits_by_layer": {},
+    "usd": 1.6617312,
+    "p50_ms": 579.1072500869632,
+    "p95_ms": 1075.008749961853
+  }
+}

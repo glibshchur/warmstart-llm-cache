@@ -1,0 +1,11 @@
+{
+  "personal": 70,
+  "missed by the router": 28,
+  "missed by the model": 6,
+  "missed by both": 3,
+  "missed by both, at most (95%)": 0.1070552253053857,
+  "general": 70,
+  "kept out by the router": 10,
+  "kept out by the model": 5,
+  "kept out by either": 12
+}

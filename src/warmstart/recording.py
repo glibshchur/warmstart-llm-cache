@@ -88,7 +88,7 @@ def record(
     recording: Recording,
     limit: SpendLimit,
     *,
-    workers: int = 8,
+    workers: int = 4,  # 8 at once slowed replies by about 15%, 4 by about 7% (2026-12-23)
     allow_cached: bool,
 ) -> None:
     """Make the missing calls, several at a time, and stop everything at the first problem."""
