@@ -22,6 +22,7 @@ from warmstart.client import (
     ModelClient,
     ModelReply,
     ModelRequest,
+    PrefixCache,
     Settings,
     SpendLimit,
     price_for,
@@ -42,7 +43,7 @@ class PrefixCacheUsed(RuntimeError):
 
 
 class Recording:
-    def __init__(self, path: Path, settings: Settings, *, prefix_cache: bool):
+    def __init__(self, path: Path, settings: Settings, *, prefix_cache: PrefixCache):
         self.path, self.settings = path, settings
         self.replies: dict[str, list[ModelReply]] = defaultdict(list)
         self._lock = Lock()

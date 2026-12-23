@@ -7,7 +7,10 @@ import json
 from dataclasses import asdict, dataclass
 from enum import StrEnum
 from threading import Lock
-from typing import Protocol
+from typing import Literal, Protocol
+
+# How a run uses the provider's own cache: not at all, whatever it does by itself, or one we make.
+PrefixCache = Literal[False, "automatic", "explicit"]
 
 
 class Finish(StrEnum):
@@ -60,6 +63,7 @@ class Price:
     input: float
     cached: float
     output: float
+    storage_hour: float = 0.0  # rent for an explicit prefix cache, per million tokens an hour
 
     def usd(self, reply: ModelReply) -> float:
         return (
@@ -78,8 +82,8 @@ class Price:
 # 3.8 Flash costs half this until 2026-12-31. The lasting price is the one a monthly saving
 # should be worked out from, and it makes the spend limit stricter, not looser.
 PRICES = {
-    "gemini-3.5-flash-lite": Price(input=0.30, cached=0.03, output=2.50),
-    "gemini-3.8-flash": Price(input=1.50, cached=0.15, output=7.50),
+    "gemini-3.5-flash-lite": Price(input=0.30, cached=0.03, output=2.50, storage_hour=1.0),
+    "gemini-3.8-flash": Price(input=1.50, cached=0.15, output=7.50, storage_hour=1.0),
 }
 
 

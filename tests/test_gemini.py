@@ -62,7 +62,7 @@ def test_without_the_prefix_cache_no_two_prompts_start_the_same(make):
 
 
 def test_with_the_prefix_cache_the_prompt_is_sent_untouched(make):
-    client, models = make(response(), prefix_cache=True)
+    client, models = make(response(), prefix_cache="automatic")
     client.generate(REQUEST)
     assert models.sent[0]["config"].system_instruction == REQUEST.system
 

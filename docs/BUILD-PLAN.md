@@ -14,7 +14,7 @@ customer-leak tests exist before the layers they judge.
 | 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | $4.80 spent | done |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
-| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | |
+| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | built and tested; paid run not made yet |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
 | 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$1 | |
@@ -51,8 +51,8 @@ up, against the first plan of Anthropic for the answers:
   against labels made by hand matters more.
 - A provider cache that starts at 512 tokens. Gemini's starts at 4,096. Our prompt is 4,795, so it
   qualifies, but trimming about 700 tokens would silently switch it off.
-- A guaranteed discount. Gemini's automatic cache promises nothing; a cache created by hand does,
-  for a small storage fee. Step 6 compares the two.
+- A guaranteed discount by default. Gemini's automatic cache promises nothing; a cache created by
+  hand does, for a small storage fee. Step 6 compares the two.
 
 (Provider docs checked 2026-12-23.)
 
@@ -127,6 +127,17 @@ the customer tier, and the prompt, policy and catalogue versions. (The assistant
 gets any, their definitions belong in the key too.) Each version is a hash
 of the text itself, so nobody can forget to bump a number. Given up: keeping answers that a small
 edit didn't affect. Any change empties everything that depended on it.
+
+**Automatic or explicit prefix cache: decided by a rule set before the run (step 6).** Gemini gives
+the same 90% discount either way. The automatic cache needs no code and no rent but promises
+nothing. The explicit one is guaranteed while we rent it, about $3.50 a month. So the automatic one is
+used only if it remembers at least 95% of the time at the pace of real traffic, one question every
+6.5 seconds. A fast test would flatter it. Given up with the explicit one: Gemini 4 models, which
+only have the automatic kind, and about a hundred lines that create, renew and replace it.
+
+**The provider cache can fail without anyone noticing, except on the bill (step 6).** If it can't be
+created, has run out or has vanished, the instructions are sent in full. Given up: a loud error. So
+the share of replies that got the discount has to be on the dashboard.
 
 **Any change empties the whole cache (step 5).** One item selling out changes the catalogue's
 fingerprint, so saved replies about store hours go too. In the replay, hits fell from 19 to 7 in the

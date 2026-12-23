@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router layers invalidation baseline-price baseline needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router layers invalidation baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -11,6 +11,8 @@ help:
 	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make baseline-price   what the no-cache run would cost (needs a key, spends nothing)"
 	@echo "make baseline  the paid no-cache run: make baseline MAX_USD=3"
+	@echo "make prefix-price   what measuring the provider cache would cost (spends nothing)"
+	@echo "make prefix    the paid run: make prefix MAX_USD=1.5"
 	@echo "make needs-record   paid: does the model notice it needs a record? MAX_USD=0.5"
 	@echo "make lint      ruff lint + format check, same as CI"
 	@echo "make fmt       auto-format and auto-fix"
@@ -53,6 +55,12 @@ baseline-price:
 
 baseline:
 	uv run python -m warmstart.baseline --max-usd $(MAX_USD)
+
+prefix-price:
+	uv run python -m warmstart.run_prefix
+
+prefix:
+	uv run python -m warmstart.run_prefix --max-usd $(MAX_USD)
 
 needs-record:
 	uv run python -m warmstart.run_needs_record --max-usd $(MAX_USD)
