@@ -1,0 +1,20 @@
+{
+  "note": "The same 16 questions, twice at each load, in mirrored order. Does calling several at once slow the replies?",
+  "ms by calls at once": {
+    "1": {
+      "p50": 568,
+      "mean": 628,
+      "max": 1048
+    },
+    "4": {
+      "p50": 628,
+      "mean": 675,
+      "max": 1165
+    },
+    "8": {
+      "p50": 657,
+      "mean": 719,
+      "max": 1232
+    }
+  }
+}

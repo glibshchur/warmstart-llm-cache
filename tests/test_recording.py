@@ -179,3 +179,16 @@ class NeverForgets:
 
     def save(self, ask, reply):
         self.saved.append(reply)
+
+
+def test_no_customer_ever_sees_the_code_word(tmp_path):
+    class Stubborn(ScriptedClient):
+        def generate(self, request):
+            return replace(super().generate(request), text="NEEDS_RECORD")
+
+    asks = [Ask("Where is my order?", "c01", "standard"), Ask("Price of a mug?", "c01", "standard")]
+    recording = open_recording(tmp_path)
+    record_traffic(asks, Stubborn(), recording, SpendLimit(10), allow_cached=False)
+    model = RecordedModel(recording)
+    for ask in asks:
+        assert "NEEDS_RECORD" not in model.answer(ask).text

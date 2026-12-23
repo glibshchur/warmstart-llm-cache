@@ -1,4 +1,5 @@
 from warmstart.questions import RoutingQuestion
+from warmstart.routed import asks_for_record
 from warmstart.run_needs_record import count
 from warmstart.traffic import Ask
 
@@ -22,3 +23,8 @@ def test_each_kind_of_mistake_is_counted_once():
     assert found["kept out by the router"] == 1
     assert found["kept out by the model"] == 1
     assert found["kept out by either"] == 2
+
+
+def test_a_slightly_misspelled_code_word_still_counts():
+    assert asks_for_record("NEEDS_RECORD") and asks_for_record("NEED_RECORD.")
+    assert not asks_for_record("You need a record of your order number.")

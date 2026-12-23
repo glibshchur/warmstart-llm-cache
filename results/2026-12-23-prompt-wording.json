@@ -1,0 +1,22 @@
+{
+  "note": "Tuning questions only. Counts of replies that were the code word NEEDS_RECORD. Replies are in recordings/wording-tune.jsonl.",
+  "1: in the shared rules (first baseline)": {
+    "general, should be 0": "16 of 90",
+    "personal with a record, should be 0": "91 of 161 (from the baseline run)"
+  },
+  "2: shared rules, reworded": {
+    "general, should be 0": "22 of 90",
+    "personal without a record, should be all": "69 of 70",
+    "personal with a record, should be 0": "13 of 70"
+  },
+  "3: only in messages without a record": {
+    "general, should be 0": "0 of 90",
+    "personal without a record, should be all": "45 of 70",
+    "personal with a record, should be 0": "0 of 40"
+  },
+  "4: the same place, told to pick one of two cases (used)": {
+    "general, should be 0": "1 of 45",
+    "personal without a record, that wording 3 missed": "20 of 25",
+    "personal without a record, that wording 3 caught": "24 of 24"
+  }
+}

@@ -15,7 +15,7 @@ from warmstart.questions import number
 from warmstart.store import Category, Customer, Product, load_store
 from warmstart.traffic import Ask
 
-NEEDS_RECORD = "NEEDS_RECORD"  # the word the rules below tell the model to use
+NEEDS_RECORD = "NEEDS_RECORD"  # how the model tells us it can't answer without a record
 
 RULES = """\
 You are the support assistant for Larkmere Home, an online homeware store with a few shops.
@@ -26,11 +26,25 @@ the contact options.
 - Each question says whether the customer is a standard or a Plus member. Give the rule for \
 that membership only.
 - Name the product when the question is about one.
-- If a question can only be answered from this customer's own order, refund, payment or account \
-details, and there is no customer record with it, reply with exactly NEEDS_RECORD and nothing \
-else. Never guess.
-- If there is a record but it doesn't hold the detail, say so and point to Account > Orders.
 - Only use a customer record for a question about that customer."""
+
+
+RECORD_NOTE = """\
+This is everything we can see for this customer. If it doesn't show what they ask about, say so \
+and point them to Account > Orders. Never guess."""
+
+# Sent only when there's no record. The first version put this in the shared rules, and the model
+# went on to answer NEEDS_RECORD with the record in front of it.
+NO_RECORD_NOTE = f"""\
+No customer record is attached. Pick one:
+- They ask how to do something, or about a rule, price, total, color or stock. Answer it. This \
+includes help to cancel, change, return, exchange, report, pay for or download something, even \
+for their own order.
+- They ask about something that has happened or will happen to them, in any language: where it \
+is, when theirs arrives, whether it went through, what they were charged or refunded, whether \
+theirs still qualifies, what they bought, what we hold on them. Reply with exactly \
+{NEEDS_RECORD} and nothing else, even if you could give a general answer or they also ask \
+something general."""
 
 
 def product_line(p: Product) -> str:
@@ -89,7 +103,7 @@ def record_text(customer: Customer) -> str:
         lines.append(f"Arrives: {order.arrives}")
     if order.refund is not None:
         lines.append(f"Refund: ${order.refund}, by {order.refund_by}")
-    return "Customer record\n" + "\n".join(lines)
+    return "\n".join(["Customer record", *lines, RECORD_NOTE])
 
 
 def request_for(ask: Ask, *, with_record: bool, knowledge: Knowledge | None = None) -> ModelRequest:
@@ -98,5 +112,7 @@ def request_for(ask: Ask, *, with_record: bool, knowledge: Knowledge | None = No
     if with_record:
         customer = next(c for c in load_store().customers if c.id == ask.customer_id)
         parts.append(record_text(customer))
+    else:
+        parts.append(NO_RECORD_NOTE)
     parts.append(f"Question: {ask.text}")
     return ModelRequest((knowledge or load_knowledge()).system, "\n\n".join(parts), with_record)

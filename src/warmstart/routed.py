@@ -10,11 +10,12 @@ with the record. That costs one short extra call, and nothing is saved.
 
 from __future__ import annotations
 
+import re
 from typing import Protocol
 
 from warmstart.client import ModelRequest
 from warmstart.key import SharedAsk
-from warmstart.prompt import NEEDS_RECORD, request_for
+from warmstart.prompt import request_for
 from warmstart.replay import Hit, SavedReply
 from warmstart.router import route
 from warmstart.traffic import Ask
@@ -32,9 +33,25 @@ def routed_request(ask: Ask) -> ModelRequest:
     return request_for(ask, with_record=route(ask).personal)
 
 
+CANT_SEE = (
+    "I can't see that from here. Please check Account > Orders, or contact our support team and "
+    "we'll look into it."
+)
+
+
+def asks_for_record(reply: str) -> bool:
+    # It once wrote NEED_RECORD, so the S is optional.
+    return re.search(r"NEEDS?[_ ]RECORD", reply) is not None
+
+
+def for_customer(reply: str) -> str:
+    """The code word is a message to us. If it comes back anyway, no customer may see it."""
+    return CANT_SEE if asks_for_record(reply) or not reply.strip() else reply
+
+
 def second_request(ask: Ask, first: ModelRequest, reply: str) -> ModelRequest | None:
     """The follow-up call, when the model said it needs the record it wasn't given."""
-    if first.has_record or NEEDS_RECORD not in reply:
+    if first.has_record or not asks_for_record(reply):
         return None
     return request_for(ask, with_record=True)
 

@@ -17,10 +17,11 @@ from warmstart.baseline import PROJECT_LIMIT_USD, RECORDINGS, spent_so_far
 from warmstart.client import Settings, SpendLimit
 from warmstart.env import load_env
 from warmstart.gemini import GeminiClient
-from warmstart.prompt import NEEDS_RECORD, request_for
+from warmstart.prompt import request_for
 from warmstart.questions import load_routing
 from warmstart.recording import Recording, record
 from warmstart.replay import highest_likely_rate
+from warmstart.routed import asks_for_record
 from warmstart.router import route
 from warmstart.store import load_store
 from warmstart.traffic import Ask
@@ -29,7 +30,7 @@ from warmstart.traffic import Ask
 def count(questions, asks, replies: list[str]) -> dict:
     """``replies`` were all written without a record."""
     rows = [
-        (q.personal, route(ask).personal, NEEDS_RECORD in reply)
+        (q.personal, route(ask).personal, asks_for_record(reply))
         for q, ask, reply in zip(questions, asks, replies, strict=True)
     ]
     personal = [r for r in rows if r[0]]
