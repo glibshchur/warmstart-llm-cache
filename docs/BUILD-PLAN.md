@@ -182,8 +182,9 @@ questions, with five runs of 1,000:
 So a match also has to agree on every detail: product, numbers, "not", the action, what is being
 asked. A word nobody has listed counts as a difference. Given up: most real paraphrases. It reuses
 none of the 12 near-twin pairs that do share an answer, so it matches rewordings, not new ways of
-putting things. Rejected: a second model call to confirm each match, which would cost about as much
-as the call it saves.
+putting things. Not tried: a short second model call to confirm each match. It would be cheap and
+might allow more matches, but the customer would wait for it, and the short wait is this layer's
+main benefit.
 
 **The details check does the work, the score is a second opinion (step 7).** Down to 0.60 the check
 alone let through one wrong pair on the tuning questions and none on the unseen ones. The threshold
