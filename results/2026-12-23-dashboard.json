@@ -1,0 +1,139 @@
+{
+  "questions": 1000,
+  "a month": 400000,
+  "usd without": 648.00096,
+  "usd discount only": 111.48933600000001,
+  "usd now": 87.217776,
+  "reused": 207,
+  "wrong": 4,
+  "leaks": 0,
+  "discounted": 1.0,
+  "ms now": 622.0627492293715,
+  "ms without": 587.3614177107811,
+  "ms saved": 0.3915000706911087,
+  "ms new": 651.4269579201937,
+  "blocks": [
+    {
+      "same words": 2,
+      "same meaning": 0
+    },
+    {
+      "same words": 9,
+      "same meaning": 5
+    },
+    {
+      "same words": 7,
+      "same meaning": 9
+    },
+    {
+      "same words": 11,
+      "same meaning": 9
+    },
+    {
+      "same words": 11,
+      "same meaning": 7
+    },
+    {
+      "same words": 11,
+      "same meaning": 10
+    },
+    {
+      "same words": 15,
+      "same meaning": 8
+    },
+    {
+      "same words": 15,
+      "same meaning": 18
+    },
+    {
+      "same words": 19,
+      "same meaning": 10
+    },
+    {
+      "same words": 17,
+      "same meaning": 14
+    }
+  ],
+  "replies": [
+    {
+      "question": "I need to fid my shipment, where could I do it?",
+      "reply": "Track your parcel in the app or by checking your dispatch email for tracking details.",
+      "plus": false,
+      "times": 3,
+      "wrong": 3,
+      "personal": true
+    },
+    {
+      "question": "I need to fid my shipment, where could I do it?",
+      "reply": "Plus members can track shipments through the Larkmere app or by going to Account > Orders on the website. If you are experiencing delivery issues, please provide your customer record so we can check your specific parcel.",
+      "plus": true,
+      "times": 1,
+      "wrong": 1,
+      "personal": true
+    },
+    {
+      "question": "im looking for information about ur return policy help me",
+      "reply": "You can return an item within 30 days of delivery as long as it is unused. Items like personalized goods, gift cards, clearance items, and opened pillows or bedding cannot be returned. A mail return label costs $6.95, which is deducted from your refund, or you can return items for free at any of our stores.",
+      "plus": false,
+      "times": 22,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "Can I get something delivered to Toronto?",
+      "reply": "We deliver to Canada, including Toronto, in 7 to 12 business days for $19.95. The customer is responsible for any import duty.",
+      "plus": false,
+      "times": 10,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to check the mailing costs will ya help em",
+      "reply": "Standard shipping costs $5.95, or is free on orders over $50. Express shipping costs $14.95, and Canada delivery costs $19.95.",
+      "plus": false,
+      "times": 9,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to know more about your return policy , could you find some information?",
+      "reply": "You can return an item within 30 days of delivery as long as it is unused. Items like personalized products, gift cards, clearance items, and opened pillows or bedding cannot be returned. Return shipping by mail costs $6.95, which is deducted from your refund, or you can return items for free at any of our stores.",
+      "plus": false,
+      "times": 9,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I want to check your return policy, were could I do it?",
+      "reply": "You can check our return window, conditions, and how to make a mail or in-store return in the Returns, refunds and exchanges section of our website.",
+      "plus": false,
+      "times": 9,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to know about the delivery time will ya give me some information",
+      "reply": "Standard shipping takes 3 to 5 business days, and express shipping takes 1 to 2 business days. Freight delivery for furniture takes 7 to 14 business days, and orders to Canada take 7 to 12 business days.",
+      "plus": false,
+      "times": 8,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "wanna check ur return policy how could i do it",
+      "reply": "As a Plus member, you can return items within 60 days of delivery for a full refund. Return labels are free, and you can start your return by going to Account > Orders and choosing Start a return.",
+      "plus": true,
+      "times": 8,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "i got to check ur return policy where could i do it",
+      "reply": "You can check the return policy by reviewing the returns, refunds and exchanges section on our website.",
+      "plus": false,
+      "times": 8,
+      "wrong": 0,
+      "personal": false
+    }
+  ]
+}

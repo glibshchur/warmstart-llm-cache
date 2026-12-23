@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warmstart: saved support replies</title>
+<style>
+:root{color-scheme:light dark;--page:#f6f7f9;--card:#fff;--ink:#191919;--soft:#5f6368;--line:#e4e6ea;--axis:#c2c2c2;--words:#257de0;--meaning:#f47230;--good:#0aac23;--bad:#dc3c3d;--badwash:#fdf0f0;--accent:#2563eb}
+@media (prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--soft:#a3a3a3;--line:#303030;--axis:#474747;--words:#338ced;--meaning:#e76624;--badwash:#2b1818;--accent:#5b8cf5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header div{max-width:1040px;margin:auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+header strong{font-size:17px}
+header span{color:var(--soft);font-size:14px}
+.pill{margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+main{max-width:1040px;margin:auto;padding:36px 24px 56px;display:grid;gap:36px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:18px;margin-top:10px;max-width:62ch}
+.verdict{display:inline-flex;gap:9px;align-items:center;margin-top:16px;font-weight:600}
+h2{font-size:20px;letter-spacing:-.01em}
+.sub,.lead,.note,.checks p{text-wrap:pretty}
+.sub{color:var(--soft);margin:4px 0 14px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.checks .card{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:6px}
+.checks h3{font-size:15px;font-weight:600}
+.checks p{font-size:14px;color:var(--soft)}
+.checks .status{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
+.checks .value,.big{font-size:32px;line-height:1.15;font-weight:650;color:var(--ink);letter-spacing:-.02em}
+.checks .bad{border-color:var(--bad)}
+.mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:13px;font-weight:700;color:#fff;flex:none}
+.ok .mark{background:#08801a}.bad .mark{background:var(--bad)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pair h2{font-size:17px}
+.bar{margin-top:14px;font-size:14px}
+.track{display:flex;align-items:center;gap:8px;margin-top:4px;padding-right:56px}
+.track i{height:20px;background:var(--words);border-radius:0 4px 4px 0;flex:none}
+.track b{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft)}
+em.words,em.meaning{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.words{background:var(--words)}.meaning{background:var(--meaning)}
+.plot{position:relative;margin:26px 0 24px 30px;height:170px}
+.lines{position:absolute;inset:0}
+.lines span{position:absolute;left:-30px;right:0;height:0;border-top:1px solid var(--line);font-size:12px;color:var(--soft);line-height:0;border-image:linear-gradient(to right,transparent 30px,var(--line) 30px) 1}
+.lines span:first-child{border-image:linear-gradient(to right,transparent 30px,var(--axis) 30px) 1}
+.cols{position:absolute;inset:0;display:flex}
+.col{flex:1;position:relative;display:flex;justify-content:center;outline-offset:2px}
+.stack{height:100%;width:min(24px,64%);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.stack b{text-align:center;font-size:13px;font-weight:600;line-height:20px}
+.stack i{border-top:2px solid var(--card);background-clip:padding-box}
+.stack i:first-of-type{border-radius:4px 4px 0 0;border-top:0}
+.tick{position:absolute;top:100%;margin-top:5px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:2;background:var(--card);border:1px solid var(--axis);border-radius:10px;padding:9px 12px;font-size:13px;white-space:nowrap;box-shadow:0 6px 20px rgb(0 0 0/.14)}
+.tip span,.tip strong{display:block}.tip b{float:right;margin-left:16px}
+.col:hover .tip,.col:focus .tip{display:block}
+.col:first-child .tip{left:0;transform:none}.col:nth-last-child(-n+3) .tip{left:auto;right:0;transform:none}
+.xname{font-size:12px;color:var(--soft);text-align:center}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left}thead th{color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.speed{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.speed .big{margin-top:6px}.speed .note{margin-top:6px}
+.replies{display:grid;gap:10px}
+.replies li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:1px 10px;color:var(--soft)}
+.tag.bad{border-color:var(--bad);background:var(--badwash);color:var(--ink);font-weight:600}
+.asked{font-weight:600;overflow-wrap:anywhere}
+.reply{margin-top:4px;max-width:75ch;overflow-wrap:anywhere}
+.why{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.about{border-top:1px solid var(--line);padding-top:24px;color:var(--soft);font-size:14px;max-width:75ch}
+.about p+p{margin-top:8px}
+@media (max-width:760px){.checks,.pair{grid-template-columns:1fr}.checks .card{grid-template-rows:none;grid-row:auto}.pill{margin-left:0}main{padding-top:26px}.col:nth-child(odd) .tick{display:none}}
+</style>
+</head>
+<body>
+<header><div><strong>Warmstart</strong><span>Report on reusing the assistant's replies</span><span class="pill">Recorded test, not live customers</span></div></header>
+<main>
+<section>
+<h1>$headline</h1>
+<p class="lead">$lead</p>
+<p class="verdict $verdict_class"><span class="mark" aria-hidden="true">$verdict_mark</span>$verdict</p>
+</section>
+
+<section>
+<h2>Three checks</h2>
+<p class="sub">In this test we know which questions share an answer, so a program could check every reused reply.</p>
+<ul class="checks">$checks</ul>
+</section>
+
+<section>
+<h2>What does it save?</h2>
+<p class="sub">The AI provider charges less for the long instructions we send with every question, because it has seen them before. And when a question comes back, a saved reply is sent instead of paying for a new one.</p>
+<div class="pair">
+<div class="card">
+<h2>Cost a month</h2>
+$cost
+<p class="note">If $month questions a month look like the $questions in this test.</p>
+<div class="speed"><h2>Typical wait for a reply</h2>
+<p class="big">$wait</p>
+<p class="note">$wait_compared</p></div>
+</div>
+<div class="card">
+<h2>$reused of replies were reused</h2>
+<p class="sub">$reused_count of $questions. We start with no saved replies, so there is more to reuse as questions come in.</p>
+<p class="legend"><span><em class="words"></em>Same words as before</span><span><em class="meaning"></em>Same meaning, other words</span></p>
+<div class="plot"><div class="lines" aria-hidden="true">$grid</div><div class="cols">$columns</div></div>
+<p class="xname">Reused replies in each 100 questions, first to last</p>
+<details><summary>Show as a table</summary>
+<table><thead><tr><th scope="col">Questions</th><th scope="col">Same words</th><th scope="col">Same meaning</th><th scope="col">Reused</th></tr></thead><tbody>$block_rows</tbody></table></details>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Replies to read yourself</h2>
+<p class="sub">A saved reply can reach many customers, so a bad one matters more. Wrong ones come first, then the most reused. The program only checked that each went to the right question. Nobody has read them for accuracy or tone yet.</p>
+<p class="sub">If one is bad, tell the team that runs the assistant. Once they correct its instructions, all saved replies are dropped and written fresh as questions come in. Questions appear as customers typed them. Plus members get their own replies, because their rules differ.</p>
+<ol class="replies">$replies</ol>
+</section>
+
+<section class="about">
+<p>Larkmere, its customers and the pattern of questions are made up. The replies, prices and waiting times come from a real AI model, Gemini 3.5 Flash-Lite.</p>
+<p>How much is reused depends on how often customers repeat themselves, so expect a different figure for real traffic.</p>
+</section>
+</main>
+</body>
+</html>

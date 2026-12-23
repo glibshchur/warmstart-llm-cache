@@ -52,6 +52,11 @@ main mix the hit rate reaches at least 33%, counting every rare question as a mi
 1,000 questions, no reply written before it was used after it, in either layer. Without the version
 check, a policy change let 132 old replies through.
 
+**[docs/dashboard.html](docs/dashboard.html) shows this run to a support lead** in plain words: what
+is saved, three checks, and the most reused replies to read. Download it and open it in a browser.
+It currently says not to reuse replies for real customers yet, because 4 wrong in 207 is over its 1%
+limit.
+
 ## Quick start
 
 No API key needed.
@@ -66,6 +71,7 @@ make curve
 `make replay` sends 1,000 questions through one perfect cache and several broken ones. It shows
 that the test catches a bad cache; its prices and speeds are invented. `make curve`
 shows how often a match by meaning is right at each threshold. It downloads a 64 MB model once.
+With Docker running, `make redis` and `make dashboard` rebuild the page.
 
 ## Licence
 

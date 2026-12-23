@@ -18,7 +18,7 @@ customer-leak tests exist before the layers they judge.
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | done |
 | 8 | False hit rate | A judge model on 800 semantic hits, checked by a second judge model | Proves "under 1%" rather than asserting it. | $0 | done |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | done |
-| 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
+| 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | done |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
@@ -201,6 +201,22 @@ the store sells something new. At this volume, on this model, that is a close ca
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
+
+**The dashboard is one HTML file, not an app (step 10).** `make dashboard` replays the recorded run
+and writes `docs/dashboard.html`. It opens in any browser with nothing to install, and the figures go
+to `results/`. Every sentence is built from the figures in Python, so tests can feed it a bad run and
+check that it says so. Given up: live updates, which need a running service we don't have.
+
+**The dashboard fails its own check, and says so (step 10).** Four of 207 reused replies were wrong,
+1.9% against a limit of 1%. That limit covers both layers. The judged figure in step 8 covers matches
+by meaning only, and those made none of the four. All four are one mistyped personal question that the
+router let through. The router stays as it is: fixing it for a test question would spoil the test. The
+page tells the reader not to reuse replies for real customers yet, and that the discount is safe.
+
+**It was tried on readers who hadn't seen the project (step 10).** They were models playing a
+non-technical support lead, not people. The first version put 87% next to "caching" and hid that
+reusing replies brings $24 of the $561 saved. The opening now gives both amounts and says what to do.
+The headline claims only the saving that passes the checks: 83% today, not 87%.
 
 **Other traffic mixes are estimated, not recorded (step 9).** Paid replies exist only for the main mix.
 The real layers count the hits in every mix. Cost and wait are borrowed, for each question, from a
