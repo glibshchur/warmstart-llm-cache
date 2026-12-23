@@ -18,6 +18,7 @@ GOOD = {
     "usd now": 60.0,
     "reused": 200,
     "wrong": 1,
+    "wrong, could be": 0.009,
     "leaks": 0,
     "discounted": 1.0,
     "ms now": 600.0,
@@ -68,6 +69,15 @@ def test_each_problem_says_what_to_do(change, name, advice):
     assert unescape(render(GOOD | change)).count(verdict(found)) == 1
 
 
+def test_no_mistakes_in_a_small_test_is_not_called_safe():
+    small = GOOD | {"wrong": 0, "wrong, could be": 0.045}
+    page = text(render(small))
+    assert "Good so far, not proven" in page and "could be up to 4.5%" in page
+    assert verdict(checks(small)).startswith("Don't send saved replies to customers yet")
+    assert "All three checks pass" not in page and "Needs attention" not in page
+    assert headline(small | {"usd discount only": 150.0}).endswith("75% with the discount alone")
+
+
 def test_it_never_boasts_about_a_saving_that_is_not_there():
     worse = GOOD | {"usd now": 700.0}
     assert headline(worse) == "The assistant's bill doesn't fall"
@@ -99,7 +109,13 @@ def test_how_often_a_reply_was_wrong(wrong, times, said):
 
 
 def test_nothing_reused_is_not_an_error():
-    empty = GOOD | {"reused": 0, "wrong": 0, "replies": [], "ms saved": None}
+    empty = GOOD | {
+        "reused": 0,
+        "wrong": 0,
+        "wrong, could be": None,
+        "replies": [],
+        "ms saved": None,
+    }
     assert "answered 0% of the questions" in text(render(empty))
 
 

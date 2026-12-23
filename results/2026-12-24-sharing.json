@@ -1,0 +1,47 @@
+{
+  "tune": {
+    "personal": 100,
+    "shared by the rules alone": 32,
+    "shared with the gate": 0,
+    "shared with the gate, below": 0.029513049607039932,
+    "general": 100,
+    "general, shared by the rules alone": 82,
+    "general, shared with the gate": 16
+  },
+  "retired": {
+    "personal": 200,
+    "shared by the rules alone": 75,
+    "shared with the gate": 0,
+    "shared with the gate, below": 0.014867039231272194,
+    "general": 200,
+    "general, shared by the rules alone": 173,
+    "general, shared with the gate": 46
+  },
+  "sealed": {
+    "personal": 300,
+    "shared by the rules alone": 85,
+    "shared with the gate": 1,
+    "shared with the gate, below": 0.01571455489158464,
+    "general": 200,
+    "general, shared by the rules alone": 173,
+    "general, shared with the gate": 34
+  },
+  "sealed, none seen before": {
+    "personal": 300,
+    "shared by the rules alone": 85,
+    "shared with the gate": 1,
+    "shared with the gate, below": 0.01571455489158464,
+    "general": 197,
+    "general, shared by the rules alone": 170,
+    "general, shared with the gate": 31
+  },
+  "the router's own test set": {
+    "personal": 70,
+    "shared by the rules alone": 28,
+    "shared with the gate": 3,
+    "shared with the gate, below": 0.1070552253053857,
+    "general": 70,
+    "general, shared by the rules alone": 60,
+    "general, shared with the gate": 17
+  }
+}

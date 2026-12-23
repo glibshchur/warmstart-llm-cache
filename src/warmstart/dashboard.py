@@ -9,6 +9,11 @@ from string import Template
 
 WRONG_LIMIT = 0.01
 DISCOUNT_LIMIT = 0.95
+STATES = {
+    "ok": ("✓", "OK"),
+    "unsure": ("?", "Good so far, not proven"),
+    "bad": ("!", "Needs attention"),
+}
 
 
 @dataclass(frozen=True)
@@ -17,6 +22,11 @@ class Check:
     ok: bool
     value: str
     detail: str
+    sure: bool = True  # False: nothing is wrong, but too little was checked to rely on it
+
+    @property
+    def state(self) -> str:
+        return "bad" if not self.ok else "ok" if self.sure else "unsure"
 
 
 def share(part: float) -> str:
@@ -30,13 +40,20 @@ def checks(d: dict) -> list[Check]:
     if d["wrong"]:
         came_from = "1 saved reply" if sources == 1 else f"{sources} saved replies"
         wrong += f"They came from {came_from}, shown first in the list below. "
+    could_be = d["wrong, could be"]
+    sure = could_be is not None and could_be < WRONG_LIMIT
+    limit = f"Must be under {WRONG_LIMIT:.0%}."
+    if rate < WRONG_LIMIT and not sure:
+        limit += " This test is too small to be sure of that"
+        limit += f": the true rate could be up to {share(could_be)}." if could_be else "."
     leaks = "One customer's details went to another. " if d["leaks"] else ""
     return [
         Check(
             "Wrong replies",
             rate < WRONG_LIMIT,
             f"{d['wrong']} of {d['reused']}",
-            f"{wrong}Must be under {WRONG_LIMIT:.0%}.",
+            f"{wrong}{limit}",
+            sure,
         ),
         Check(
             "Private details shared",
@@ -56,8 +73,8 @@ def checks(d: dict) -> list[Check]:
 
 def headline(d: dict) -> str:
     """Claims only the saving the page says is safe to use."""
-    wrong, leaks, _ = (c.ok for c in checks(d))
-    reuse = wrong and leaks
+    wrong, leaks, _ = checks(d)
+    reuse = wrong.ok and wrong.sure and leaks.ok
     before, now = d["usd without"], d["usd now" if reuse else "usd discount only"]
     if now >= before:
         return "The assistant's bill doesn't fall"
@@ -78,7 +95,8 @@ def lead(d: dict) -> str:
 def verdict(found: list[Check]) -> str:
     """What the reader should do. The discount is about money; the other two reach customers."""
     wrong, leaks, discount = (c.ok for c in found)
-    if wrong and leaks and discount:
+    unsure = wrong and not found[0].sure
+    if wrong and leaks and discount and not unsure:
         return "All three checks pass. Nothing to do except read the replies below."
     steps = []
     if not leaks:
@@ -90,15 +108,21 @@ def verdict(found: list[Check]) -> str:
             if discount
             else "Don't reuse replies for real customers until the wrong ones are fixed."
         )
+    elif unsure:
+        steps.append(
+            "Don't send saved replies to customers yet. No problem was found, but the test is too "
+            "small to be sure. Next, test on real questions without showing customers the result."
+            + (" The discount is safe to keep." if discount else "")
+        )
     if not discount:
         steps.append("Ask the team that runs the assistant why the discount is being missed.")
     return " ".join(steps)
 
 
 def check_card(c: Check) -> str:
-    mark, word = ("✓", "OK") if c.ok else ("!", "Needs attention")
+    mark, word = STATES[c.state]
     return (
-        f'<li class="card {"ok" if c.ok else "bad"}"><h3>{escape(c.name)}</h3>'
+        f'<li class="card {c.state}"><h3>{escape(c.name)}</h3>'
         f'<p class="status"><span class="mark" aria-hidden="true">{mark}</span>{word}</p>'
         f'<p class="value">{escape(c.value)}</p><p>{escape(c.detail)}</p></li>'
     )
@@ -216,6 +240,7 @@ def wait(d: dict) -> str:
 
 def render(d: dict) -> str:
     found = checks(d)
+    worst = max((c.state for c in found), key=list(STATES).index)
     template = Template((Path(__file__).parent / "dashboard.html").read_text())
     return template.substitute(
         headline=headline(d),
@@ -223,8 +248,8 @@ def render(d: dict) -> str:
         month=f"{d['a month']:,}",
         questions=f"{d['questions']:,}",
         verdict=escape(verdict(found)),
-        verdict_class="ok" if all(c.ok for c in found) else "bad",
-        verdict_mark="✓" if all(c.ok for c in found) else "!",
+        verdict_class=worst,
+        verdict_mark=STATES[worst][0],
         checks="".join(check_card(c) for c in found),
         cost=cost_bars(d),
         reused=share(d["reused"] / d["questions"]),

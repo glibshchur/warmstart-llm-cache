@@ -20,6 +20,7 @@ customer-leak tests exist before the layers they judge.
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | done |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | done |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | done |
+| 12 | Sharing gate | A reply is shared only when the question is clearly general; scored on sealed questions | Steps 5 to 11 left both reuse layers over the 1% limit, because of personal questions the router let through. | $0 | done |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -201,6 +202,39 @@ care when the store sells something new. At this volume, on this model, that is 
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
+
+**A reply is shared only when we are sure (step 12).** The router lets through whatever its rules
+don't recognize as personal. On new, realistic questions that was 28% to 38% of the personal ones,
+far more than the 10% on Bitext's. A second gate now asks the opposite, and says no unless the
+question asks for a rule or a method, in known words. It decides only what is saved and reused, so
+what the model is told didn't change and the recorded replies still apply. Given up: half the hits,
+about $11 a month. Not tried: letting the model mark each reply as shareable, which needs new paid
+calls.
+
+**The first gate did badly on sealed questions (step 12).** Two sets of questions were written by
+someone who hadn't seen the rules, one for tuning and one sealed. No limit was written down first,
+which it should have been. The first version let through 9 of 200, or 4.5%, and that was too many
+([results](../results/2026-12-24-sharing-first-gate.json)).
+Its misses were all about how something stands ("is my", "has it been"), so the gate was rebuilt
+around the form of the question instead of its topic words. That set was then used for tuning, and
+a new sealed one was written. The result there was 1 of 300. It was scored twice with the same
+frozen gate, because the writer was still polishing the general questions the first time. It gave 1
+of 300 both times, and nobody has read the questions.
+
+| Personal questions let through | Rules alone | With the gate |
+|---|---|---|
+| Tuning | 32 of 100 | 0 |
+| First sealed set, used for tuning afterwards | 75 of 200 | 9, then 0 |
+| **Second sealed set** | 85 of 300 | **1** |
+| The router's own test set | 28 of 70 | 3 |
+
+**The report now says "not proven" (step 12).** With no wrong replies left, it first showed three
+green ticks and "nothing to do". But 0 of 107 only shows the rate is under 4.5%, not under 1%. So a
+check can now also be "good so far, not proven", and the headline leaves out the saving from reuse
+until it is.
+
+**The figures for steps 5 to 11 in this file are from before the gate.** Their results files are
+dated 2026-12-23. The README and the trade-off page use the newer ones, dated 2026-12-24.
 
 **The recommendation holds back two of the three layers (step 11).** The plan assumed all three
 would ship. The numbers say otherwise: reusing replies brings $24 of the $561 saved and all of the

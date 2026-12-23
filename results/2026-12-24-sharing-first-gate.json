@@ -1,0 +1,12 @@
+{
+  "note": "The first version of the gate, scored on the set now called retired. Copied from the printed run. That version was replaced and is not in the repo.",
+  "retired": {
+    "personal": 200,
+    "shared by the rules alone": 75,
+    "shared with the gate": 9,
+    "shared with the gate, below": 0.077,
+    "general": 200,
+    "general, shared by the rules alone": 173,
+    "general, shared with the gate": 45
+  }
+}

@@ -10,20 +10,20 @@ with Python, Gemini, Redis (including its vector search) and a small local embed
 questions in different words, and each one pays full price for a new reply. A cache can fix that,
 but a careless one gives a customer the wrong answer, or somebody else's.
 
-**Result.** Over 1,000 replayed questions, the three layers cut the monthly bill from $648 to $87.
-The provider's own prefix cache does nearly all of it: $537. Reusing saved replies answered 21% of
-questions but saved only $24 more, and 4 of those 207 replies were wrong. No customer's details
-reached anyone else. Replies got about 6% slower, not faster.
+**Result.** Over 1,000 replayed questions, the three layers cut the monthly bill from $648 to $99.
+The provider's own prefix cache does nearly all of it: $537. Reusing saved replies answered 11% of
+questions and saved about $13 more. None of those 107 replies was wrong, and no customer's details
+reached anyone else. Replies got about 9% slower, not faster.
 
 **Recommendation.** Turn on the prefix cache now: every reply is still written fresh, so none can
-reach the wrong customer. Hold back the two layers that reuse replies until personal questions are
-caught more reliably. First run them in shadow mode, which is still to be built: measured on real
-questions, never shown to customers. Why, and what to measure, is in
+reach the wrong customer. Reusing replies is safe enough to try, but it earns its place on speed
+for one customer in nine, not on money. Run it first in shadow mode, which is still to be built:
+measured on real questions, never shown to customers. Why, and what to measure, is in
 [docs/TRADEOFF.md](docs/TRADEOFF.md).
 
-![The report for a support lead: the bill falls by 83% with the provider discount alone, a warning
-not to reuse replies for real customers yet, three checks of which wrong replies needs attention,
-the cost of each step, and how reuse grows over 1,000 questions](docs/images/dashboard.png)
+![The report for a support lead: the bill falls by 83% with the discount alone, reused replies are
+good so far but not proven, the cost of each step, and how reuse grows over 1,000
+questions](docs/images/dashboard.png)
 
 This is the report a support lead gets. It is one file,
 [docs/dashboard.html](docs/dashboard.html): download it and open it in a browser.
@@ -46,16 +46,16 @@ The first run downloads the 64 MB embedding model.
 
 ## Results
 
-1,000 questions to Gemini 3.5 Flash-Lite, 2026-12-23. Each column adds a layer. Changes are against
-no cache ([results](results/2026-12-23-layers.json)).
+1,000 questions to Gemini 3.5 Flash-Lite, recorded 2026-12-23. Each column adds a layer. Changes
+are against no cache ([results](results/2026-12-24-layers.json)).
 
 | | No cache | Prefix cache | + exact match | + match by meaning |
 |---|---|---|---|---|
-| Hit rate: replies reused | 0% | 0% | 14.4% | 20.7% |
-| Cost of 400,000 questions a month | $648 | $111 (−83%) | $95 (−85%) | **$87 (−87%)** |
-| Typical wait (p50) | 0.59 s | 0.65 s (+11%) | 0.63 s (+8%) | 0.62 s (+6%) |
-| Slow replies (p95) | 0.97 s | 1.13 s (+17%) | 1.11 s (+15%) | 1.11 s (+14%) |
-| Wrong replies reused | 0 | 0 | 4 of 144 | 4 of 207 |
+| Hit rate: replies reused | 0% | 0% | 6.3% | 10.7% |
+| Cost of 400,000 questions a month | $648 | $111 (−83%) | $104 (−84%) | **$99 (−85%)** |
+| Typical wait (p50) | 0.59 s | 0.65 s (+11%) | 0.64 s (+9%) | 0.64 s (+9%) |
+| Slow replies (p95) | 0.97 s | 1.13 s (+17%) | 1.13 s (+17%) | 1.13 s (+17%) |
+| Wrong replies reused | 0 | 0 | 0 of 63 | 0 of 107 |
 | Replies that leaked a customer's details | 0 | 0 | 0 | 0 |
 
 - **The wait.** The first column was recorded about 40 minutes before the others. Measured side by
@@ -64,23 +64,25 @@ no cache ([results](results/2026-12-23-layers.json)).
 - **The bill.** Gemini gives some of this discount without being asked, and we blocked that to get
   a clean "before". Against its automatic discount, the prefix cache saves about 81% instead of
   83%.
-- **The wrong replies.** All four are one mistyped personal question, reused word for word by the
-  exact layer. Matching by meaning made none in 90.
+- **The wrong replies.** An earlier version reused twice as many replies, 207, and got 4 wrong
+  ([results](results/2026-12-23-layers.json)). All four were one mistyped personal question. Now a
+  reply is shared only when we are sure the question is general, which costs half the hits.
 
 ### How often customers repeat themselves
 
 This decides the hit rate, and our pattern is an assumption, so there are three. Each figure is the
 average of five runs of 1,000 questions with every layer on. Hits are counted. Cost and wait are
-estimated from the recorded replies ([results](results/2026-12-23-mixes.json)).
+estimated from the recorded replies ([results](results/2026-12-24-mixes.json)).
 
 | Traffic | Hit rate | Cost a month | Typical wait, against no cache |
 |---|---|---|---|
-| Fewer repeats | 9.6% | about $96 | about 10% longer |
-| Main pattern | 20.6% | about $87 | about 5% longer |
-| More repeats | 37.3% | about $71 | about 2% shorter |
+| Fewer repeats | 4.9% | about $101 | about 11% longer |
+| Main pattern | 10.1% | about $99 | about 9% longer |
+| More repeats | 18.2% | about $93 | about 6% longer |
 
 Each run starts empty and covers under two hours of traffic. Over a full day of the main pattern
-the hit rate reaches at least 33%, counting every rare question as a miss.
+the hit rate reaches at least 17%, counting every rare question as a miss. No reply was wrong in
+any of these runs.
 
 ### How strict a match has to be
 
@@ -91,7 +93,8 @@ every time](docs/images/precision-curve.svg)
 A similarity score measures the topic, and our answers turn on one word: "taller" or "heavier",
 "can" or "can't". So a match must also agree on every product, number, "not" and action. That check
 does most of the work, and it costs hits: 8% of questions instead of 23%
-([results](results/2026-12-23-curve-test.json)).
+([results](results/2026-12-23-curve-test.json)). This measures matching by itself, before the
+sharing gate below.
 
 ## How it works
 
@@ -99,7 +102,10 @@ does most of the work, and it costs hits: 8% of questions instead of 23%
 flowchart TD
     Q["Customer's question"] --> R{"Rules: is it about<br/>their own order or account?"}
     R -- "yes" --> P["Model, with the customer's record.<br/>Never saved"]
-    R -- "no" --> E{"Exact match<br/>in Redis?"}
+    R -- "no" --> K{"Gate: are we sure<br/>it is general?"}
+    K -- "yes" --> E{"Exact match<br/>in Redis?"}
+    K -- "not sure" --> N["Model, without any record.<br/>Never saved"]
+    N -- "says it needs<br/>the record" --> P
     E -- "hit" --> S["Saved reply"]
     E -- "miss" --> M{"Same meaning and<br/>same details?"}
     M -- "hit" --> S
@@ -108,12 +114,17 @@ flowchart TD
     G -- "answers" --> W["Save the reply for a day,<br/>then send it"]
     C[("Provider's prefix cache:<br/>policies and catalogue")] -.-> P
     C -.-> G
+    C -.-> N
 ```
 
 - **Personal questions stay out.** Putting the customer's tier in the key isn't enough, because two
   customers in the same tier can both ask "where is my order?". So the shared cache never holds a
   reply written from a customer's record. Rules decide first, and the model is a second check:
   without a record it must say it needs one instead of guessing.
+- **When unsure, nothing is shared.** Rules can't list every way to ask about an order, and on
+  realistic chat they missed 28% of personal questions. So a second gate asks the opposite: is this
+  clearly a request for a rule or a way to do something, in words we know? If not, the reply is
+  written fresh and not saved. A needless fresh reply costs about $0.0003.
 - **The key holds everything a reply depends on:** the model, its settings, the customer's tier, and
   fingerprints of the prompt, policies and catalogue. Changing any of them makes the old replies
   unreachable at once. Nobody has to remember to clear anything.
@@ -133,12 +144,18 @@ flowchart TD
   chart above)
 - [x] Changing one word of the system prompt halfway through leaves no old reply in use, in either
   layer. The same holds for a policy, a sold-out item and the model's settings. With the check
-  switched off, a policy change let 132 old replies through
-  ([results](results/2026-12-23-invalidation.json)).
+  switched off, a policy change let 62 old replies through
+  ([results](results/2026-12-24-invalidation.json)).
 - [x] No reply written from one customer's record reached another, in every replay
+- [x] Personal questions stay out of the shared cache: 1 of 300 got through on questions written by
+  someone who hadn't seen the rules, and scored after the gate was frozen. The rules alone let 85
+  through ([results](results/2026-12-24-sharing.json)). An older unseen set was worse, 3 of 70.
+  Together that is 1.1%, and under 2.5% with 95% confidence. A first version of the gate let 9 of
+  200 through, which was too many. Those questions were moved to tuning, and new ones written.
 
-**Not met:** counting both layers together, 1.9% of reused replies were wrong. That is over the 1%
-limit the report sets, and is why the recommendation holds them back.
+**Not proven:** that all reuse together stays under 1% wrong. None of 107 was wrong, but 107 replies
+only show it is under about 5%. The 800 judged matches were collected before the gate was added,
+and cover matches by meaning only. Shadow mode on real questions is what would settle it.
 
 ## All commands
 
@@ -146,6 +163,8 @@ limit the report sets, and is why the recommendation holds them back.
 make test           # the test suite; no key (Redis tests are skipped if Redis isn't running)
 make replay         # one perfect cache and several broken ones: does the test catch them?
 make router         # how well the rules spot personal questions
+make sharing        # do personal questions stay out of the shared cache?
+
 make curve          # how often a match by meaning is right, at each threshold
 make chart          # redraw the precision curve
 make layers         # every combination of layers, on the recorded replies

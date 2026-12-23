@@ -21,7 +21,7 @@ from warmstart.fakes import NoCache
 from warmstart.key import versions_of
 from warmstart.prompt import load_knowledge
 from warmstart.recording import RecordedModel, Recording
-from warmstart.replay import Row, percentile, replay
+from warmstart.replay import Row, percentile, replay, summarize
 from warmstart.routed import RoutedCache
 from warmstart.run_layers import clean_up, monthly_rent
 from warmstart.semantic import Embedder, Layers, SemanticCache
@@ -85,6 +85,8 @@ def collect(
         "usd now": a_month(rows, monthly_rent()),
         "reused": len(hits),
         "wrong": sum(r.verdict == "wrong" for r in rows),
+        # The highest rate that fits, with 95% confidence, counting repeats of one question once.
+        "wrong, could be": summarize(rows).false_hit_rate_below,
         "leaks": sum(r.verdict == "leak" for r in rows),
         "discounted": discounted,
         "ms now": percentile([r.ms for r in rows], 0.5),

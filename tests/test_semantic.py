@@ -161,8 +161,10 @@ def embed():
     return Embedder()
 
 
-def test_redis_matches_exactly_what_the_curve_counted(redis, namespace, embed):
+def test_redis_matches_exactly_what_the_curve_counted(redis, namespace, embed, monkeypatch):
     """The threshold was chosen in memory. This is what makes that choice hold for Redis."""
+    # The curve measures matching by itself, on everything the router lets through.
+    monkeypatch.setattr("warmstart.routed.may_share", lambda text: True)
     bank = load_bank()
     stream = [r for r in make_traffic(1000, split="tune") if not bank.answers[r.answer].customer]
     vectors = {r.ask.text: embed(r.ask.text) for r in stream}

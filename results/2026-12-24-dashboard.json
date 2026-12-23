@@ -1,0 +1,140 @@
+{
+  "questions": 1000,
+  "a month": 400000,
+  "usd without": 648.00096,
+  "usd discount only": 111.48933600000001,
+  "usd now": 98.725824,
+  "reused": 107,
+  "wrong": 0,
+  "wrong, could be": 0.0450422581230141,
+  "leaks": 0,
+  "discounted": 1.0,
+  "ms now": 638.0300438031554,
+  "ms without": 587.3614586889744,
+  "ms saved": 1.0945424437522888,
+  "ms new": 649.851624853909,
+  "blocks": [
+    {
+      "same words": 0,
+      "same meaning": 0
+    },
+    {
+      "same words": 2,
+      "same meaning": 5
+    },
+    {
+      "same words": 1,
+      "same meaning": 7
+    },
+    {
+      "same words": 9,
+      "same meaning": 8
+    },
+    {
+      "same words": 1,
+      "same meaning": 6
+    },
+    {
+      "same words": 5,
+      "same meaning": 7
+    },
+    {
+      "same words": 3,
+      "same meaning": 6
+    },
+    {
+      "same words": 5,
+      "same meaning": 13
+    },
+    {
+      "same words": 5,
+      "same meaning": 6
+    },
+    {
+      "same words": 7,
+      "same meaning": 11
+    }
+  ],
+  "replies": [
+    {
+      "question": "im looking for information about ur return policy help me",
+      "reply": "You can return an item within 30 days of delivery as long as it is unused. Items like personalized goods, gift cards, clearance items, and opened pillows or bedding cannot be returned. A mail return label costs $6.95, which is deducted from your refund, or you can return items for free at any of our stores.",
+      "plus": false,
+      "times": 22,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to know more about your return policy , could you find some information?",
+      "reply": "You can return an item within 30 days of delivery as long as it is unused. Items like personalized products, gift cards, clearance items, and opened pillows or bedding cannot be returned. Return shipping by mail costs $6.95, which is deducted from your refund, or you can return items for free at any of our stores.",
+      "plus": false,
+      "times": 9,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I want to check your return policy, were could I do it?",
+      "reply": "You can check our return window, conditions, and how to make a mail or in-store return in the Returns, refunds and exchanges section of our website.",
+      "plus": false,
+      "times": 9,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "wanna check ur return policy how could i do it",
+      "reply": "As a Plus member, you can return items within 60 days of delivery for a full refund. Return labels are free, and you can start your return by going to Account > Orders and choosing Start a return.",
+      "plus": true,
+      "times": 8,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "i got to check ur return policy where could i do it",
+      "reply": "You can check the return policy by reviewing the returns, refunds and exchanges section on our website.",
+      "plus": false,
+      "times": 8,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to know more about your return policy , could you find some information?",
+      "reply": "As a Plus member, you have a 60-day window to return items, and return labels are completely free. You can start a return online in Account > Orders, or bring the item to any store with your order number or receipt.",
+      "plus": true,
+      "times": 5,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "i want help to return an item online",
+      "reply": "Go to Account > Orders, select Start a return, print the label, and drop the parcel off at the carrier. A return label costs $6.95, which is deducted from your refund.",
+      "plus": false,
+      "times": 4,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "How long do I have to return something?",
+      "reply": "Standard members have 30 days from delivery to return an item.",
+      "plus": false,
+      "times": 4,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I'd like to check ur return policy how could i do ti",
+      "reply": "Standard members can return an item within 30 days of delivery, provided it is unused. Plus members have a 60-day return window.",
+      "plus": false,
+      "times": 3,
+      "wrong": 0,
+      "personal": false
+    },
+    {
+      "question": "I want to see your refund policy, will you help me?",
+      "reply": "Plus members have a 60-day return window, and standard members have 30 days. You can return unused items by mail or in any store.",
+      "plus": false,
+      "times": 3,
+      "wrong": 0,
+      "personal": false
+    }
+  ]
+}

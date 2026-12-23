@@ -64,3 +64,12 @@ because the Bitext ones follow templates and were labelled by text rules, so a r
 rules would look better on them than it is. They were written from the store's policies and
 customer records, without sight of the router. They are hard on purpose, so the miss rate on them
 is not the rate to expect from real traffic. Half are for tuning and half for scoring only.
+
+## Questions for the sharing gate
+
+`data/questions/sharing.jsonl` holds 1,100 made-up chat messages, 600 of them personal, with the
+typos, fragments and hints real chat has. They were written from the store's files only, without
+sight of the code. 200 are for tuning, 400 were a sealed set that the first version of the gate did
+badly on, and 500 are the second sealed set. Seven of those 500 also turn up in the other two, all
+of them general or caught, and `make sharing` scores the set without them as well. The labels are
+the writers' own, and no person has checked them.

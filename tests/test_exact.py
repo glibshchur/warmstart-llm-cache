@@ -177,4 +177,4 @@ def test_an_unfinished_reply_is_never_saved(cache):
 def test_behind_the_router_it_never_leaks(cache):
     rows = replay(make_traffic(1000, "more-repeats"), RoutedCache(cache), EchoModel())
     assert summarize(rows).leaks == 0
-    assert summarize(rows).hits > 200
+    assert summarize(rows).hits > 100

@@ -6,6 +6,9 @@ personal route, and a reply written with a record in view is never saved, whatev
 The router reads words; the model reads meaning. When a personal question slips past the router,
 the model gets it without a record and answers NEEDS_RECORD. The question is then asked again
 with the record. That costs one short extra call, and nothing is saved.
+
+Neither is sure to catch it. So a reply is shared only if ``sharing.py`` is also sure that the
+question is general.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ from warmstart.key import SharedAsk
 from warmstart.prompt import Knowledge, request_for
 from warmstart.replay import Hit, SavedReply
 from warmstart.router import route
+from warmstart.sharing import may_share
 from warmstart.traffic import Ask
 
 
@@ -56,17 +60,20 @@ def second_request(ask: Ask, first: ModelRequest, reply: str) -> ModelRequest | 
     return request_for(ask, with_record=True)
 
 
+def shareable(ask: Ask) -> bool:
+    """Two checks have to agree: it doesn't look personal, and we are sure it is general."""
+    return not route(ask).personal and may_share(ask.text)
+
+
 class RoutedCache:
-    """Puts the router in front of any shared cache."""
+    """Puts the router and the sharing gate in front of any shared cache."""
 
     def __init__(self, shared: SharedCache):
         self.shared = shared
 
     def lookup(self, ask: Ask) -> Hit | None:
-        if route(ask).personal:
-            return None
-        return self.shared.lookup(SharedAsk(ask.text, ask.tier))
+        return self.shared.lookup(SharedAsk(ask.text, ask.tier)) if shareable(ask) else None
 
     def save(self, ask: Ask, reply: SavedReply) -> None:
-        if not reply.saw_record and not route(ask).personal:
+        if not reply.saw_record and shareable(ask):
             self.shared.save(SharedAsk(ask.text, ask.tier), reply)
