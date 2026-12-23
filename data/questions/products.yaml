@@ -38,3 +38,6 @@ cheaper:
 heavier:
   tune: ["Which is heavier, the {name} or the {other}?"]
   test: ["Does the {name} weigh more than the {other}?"]
+taller:
+  tune: ["Which is taller, the {name} or the {other}?"]
+  test: ["Is the {name} taller than the {other}?"]

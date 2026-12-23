@@ -18,7 +18,7 @@ words and need different answers.
 |---|---|---|
 | Bitext retail | 6,759 | Written rules in `data/bitext/rules.yaml` |
 | Written for this project, about policies | 391 | Listed under the answer they need |
-| Written for this project, about products | 1,383 | Worked out in code from the catalogue |
+| Written for this project, about products | 1,993 | Worked out in code from the catalogue |
 
 **What a label means.** Two questions share an answer only if one reply fully answers both. Some
 replies also answer a narrower question: the full store hours answer "is Chicago open on Sunday?",
@@ -53,5 +53,6 @@ rebuilt.
   rate comes from a judge model checked against labels made by hand, not from these labels alone.
 - **Bitext questions sound alike.** Many are one request with different padding ("can you help me",
   "where do I do it"), so they are easier to match than real customer messages.
-- **How often a question repeats is not in the data.** It is an assumption of the replay, stated
-  there and tested with three different mixes.
+- **How often a question repeats is an assumption.** It decides the hit rate, and nothing in the data
+  says what it should be. `data/questions/traffic.yaml` states it, in three mixes: in 1,000
+  questions, about 28%, 39% or 55% could at best be answered from a cache.

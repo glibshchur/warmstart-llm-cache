@@ -16,7 +16,10 @@ import yaml
 
 from warmstart.store import DATA, Product, Record, Split, Tier, load_store
 
-COUNTS = (2, 3, 4, 6)
+COUNTS = (2, 3, 4, 5, 6, 8)
+PALETTE = ("navy", "black", "white", "sage", "clay", "gray", "green")
+COLORS_ASKED = 6
+GAPS = (-4, -2, 2, 5, 8)  # inches wider or narrower than the product
 
 
 class Answer(Record):
@@ -85,9 +88,9 @@ def product_facts(p: Product) -> Iterator[tuple[str, str, dict[str, str], str]]:
     if p.dishwasher is not None:
         reply = "is dishwasher safe" if p.dishwasher else "has to be washed by hand"
         yield f"{p.id}/dishwasher", "dishwasher", {}, f"{it} {reply}."
-    # One color it has and one it doesn't, so "yes" isn't always the right guess.
-    missing = next(c for c in ("navy", "black", "white") if c not in p.colors)
-    for color in (p.colors[0], missing):
+    # Colors it has and colors it doesn't, so "yes" isn't always the right guess.
+    missing = [c for c in PALETTE if c not in p.colors]
+    for color in (*p.colors, *missing)[:COLORS_ASKED]:
         reply = "comes" if color in p.colors else "doesn't come"
         yield f"{p.id}/color-{color}", "color", {"color": color}, f"{it} {reply} in {color}."
     for count in COUNTS:
@@ -96,7 +99,9 @@ def product_facts(p: Product) -> Iterator[tuple[str, str, dict[str, str], str]]:
 
 
 def fits_facts(p: Product) -> Iterator[tuple[str, str, dict[str, str], str]]:
-    for space in (round(p.size[0]) - 2, round(p.size[0]) + 2, round(p.size[0]) + 8):
+    for space in (round(p.size[0]) + gap for gap in GAPS):
+        if space <= 0:
+            continue
         verdict = "fits" if p.size[0] <= space else "doesn't fit"
         reply = (
             f"The {p.name} {verdict} a {space} inch space. It is {number(p.size[0])} inches wide."
@@ -117,6 +122,13 @@ def pair_facts(a: Product, b: Product) -> Iterator[tuple[str, str, dict[str, str
             f"against {number(light.weight)}."
         )
         yield f"{a.id}+{b.id}/heavier", "heavier", words, reply
+    if a.size[2] != b.size[2]:
+        short, tall = sorted((a, b), key=lambda p: p.size[2])
+        reply = (
+            f"The {tall.name} is taller: {number(tall.size[2])} inches, "
+            f"against {number(short.size[2])}."
+        )
+        yield f"{a.id}+{b.id}/taller", "taller", words, reply
 
 
 def product_questions() -> tuple[list[Answer], list[Question]]:
@@ -130,7 +142,8 @@ def product_questions() -> tuple[list[Answer], list[Question]]:
             facts += [(a, fact) for fact in pair_facts(a, b)]
         for product, (answer_id, kind, words, reply) in facts:
             # "It comes in black, white" also answers "does it come in black?".
-            covers = (f"{product.id}/color-{product.colors[0]}",) if kind == "colors" else ()
+            has = (f"{product.id}/color-{color}" for color in product.colors)
+            covers = tuple(has) if kind == "colors" else ()
             answers.append(Answer(id=answer_id, split=category.split, reply=reply, covers=covers))
             questions += [
                 Question(

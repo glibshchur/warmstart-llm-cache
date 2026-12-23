@@ -10,7 +10,7 @@ customer-leak tests exist before the layers they judge.
 |---|------|------------|-------------------|---------------------|--------|
 | 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
 | 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | done |
-| 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | |
+| 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | done |
 | 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$12 | |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
@@ -86,6 +86,26 @@ the reply, so those labels can't disagree with the data. Given up: natural varie
 
 **Whole topics are held out (step 1).** Returns and shipping appear only in the test set. Given up:
 a threshold tuned on the topics customers ask about most.
+
+**The harness trusts the cache with nothing (step 2).** A cache never sees the answer labels, its
+speed is timed from outside, and the harness keeps its own record of which request each saved reply
+came from. Given up: a cache that explains its own decisions, which would be handy for debugging.
+
+**Broken caches before real ones (step 2).** Each fake has one planted fault, and a test fails if
+the harness misses it. The careless one shows why: it had the best hit rate and the biggest saving,
+and 69% of its hits were wrong. Results are in `results/`.
+
+**A leak is counted apart from a wrong reply (step 2).** A wrong return policy is a bad answer.
+Another customer's refund is a privacy incident, and the target for that is zero, not under 1%.
+
+**Repeated hits count once as evidence (step 2).** The same two wordings matching forty times is
+one fact, not forty. So the bound on the false hit rate uses distinct pairs. Given up: a tighter
+number. On 1,000 questions even the perfect cache only proves "under 1.2%", which is why step 8
+judges 800 hits from a longer stream.
+
+**The long tail doesn't repeat (step 2).** Each long-tail answer is needed once before any is needed
+again. Given up: some realism, since rare questions do come back over a month. The error runs in the
+safe direction, towards a lower hit rate.
 
 **Three traffic mixes, not one.** The mix decides the hit rate, and ours is an assumption: 40%
 common general questions, 20% customer-specific, 40% long tail. A lower-repeat and a higher-repeat

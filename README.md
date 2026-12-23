@@ -25,7 +25,11 @@ No API key needed.
 ```bash
 make install
 make test
+make replay
 ```
+
+`make replay` sends 1,000 questions through one perfect cache and several broken ones. It shows
+that the test catches a bad cache; its prices and speeds are invented.
 
 ## Licence
 

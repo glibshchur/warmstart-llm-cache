@@ -1,0 +1,24 @@
+# What a day of questions looks like. This is an assumption, not a measurement: no public
+# ecommerce support log has a licence that allows publishing it. So there are three mixes, and
+# results are reported for all of them.
+#
+#   common    general questions many people ask. Listed below, most asked first.
+#   customer  questions about the asker's own order, refund or account. Never shareable.
+#   tail      everything else. Each answer is needed once before any is needed again.
+#
+# `skew` is how strongly traffic favors the top of a list, both for answers and for wordings.
+# At 1.0 the second item is asked half as often as the first, the third a third as often.
+mixes:
+  main: {common: 0.40, customer: 0.20, tail: 0.40, skew: 1.0}
+  fewer-repeats: {common: 0.25, customer: 0.20, tail: 0.55, skew: 0.6}
+  more-repeats: {common: 0.55, customer: 0.20, tail: 0.25, skew: 1.3}
+
+plus_share: 0.2  # one customer in five is a Plus member
+
+common:
+  test: [return-policy, shipping-cost, shipping-time, return-how, ships-canada, refund-time, return-window, stock-check, contact-support, shipping-free, exchange-how, refund-policy, return-in-store, refund-request, product-details, sales-overview, return-label-cost, app-not-working, exchange-in-store, app-use]
+  tune: [payment-methods, order-cancel, store-hours, order-change, warranty-length, promo-codes, problem-damaged, account-password, store-locations, problem-late-or-lost, gift-card-buy, order-invoice, problem-missing-item, pay-declined, warranty-claim, problem-wrong-item, store-pickup, pay-installments, account-open, cart-add]
+
+customer:
+  test: [order-status, refund-status, exchange-status]
+  tune: [order-history, account-record]
