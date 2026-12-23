@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router sharing curve layers mixes invalidation dashboard chart judge label baseline-price baseline prefix-price prefix needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router sharing proof curve layers mixes invalidation dashboard chart judge label baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -8,6 +8,7 @@ help:
 	@echo "make replay    replay 1,000 questions through the fake caches (no API keys)"
 	@echo "make router    score the router on the tuning questions (no API keys)"
 	@echo "make sharing   do personal questions stay out of the shared cache? (no API keys)"
+	@echo "make proof     are fewer than 1 in 100 reused replies wrong? (no API keys)"
 	@echo "make curve     how often a match by meaning is right, at each threshold (no API keys)"
 	@echo "make layers    replay the recorded baseline through the cache layers (needs Redis)"
 	@echo "make mixes     all layers on three traffic mixes, partly estimated (needs Redis, a minute or two)"
@@ -53,6 +54,9 @@ router:
 
 sharing:
 	uv run python -m warmstart.run_sharing
+
+proof:
+	uv run python -m warmstart.run_proof
 
 curve:
 	uv run python -m warmstart.run_curve

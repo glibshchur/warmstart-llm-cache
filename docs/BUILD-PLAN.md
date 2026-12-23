@@ -21,6 +21,7 @@ customer-leak tests exist before the layers they judge.
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | done |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | done |
 | 12 | Sharing gate | A reply is shared only when the question is clearly general; scored on sealed questions | Steps 5 to 11 left both reuse layers over the 1% limit, because of personal questions the router let through. | $0 | done |
+| 13 | Bigger test | 20 new runs of 1,000 questions, pass mark committed first | 107 reused replies are too few to show that under 1% are wrong. | $0 | planned |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -202,6 +203,14 @@ care when the store sells something new. At this volume, on this model, that is 
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
+
+**The size and the pass mark come before the result (step 13).** 20 new runs of 1,000 questions,
+with seeds 1000 to 1019. Each different pair of saved question and new question counts once. It
+passes if no customer's details reach another, and if the highest error rate that fits the result,
+with 95% confidence, is under 1%. A dry run was used to choose the size: about 900 cases, which
+leaves room for three wrong ones. It printed no verdicts. The model's own check for personal
+questions is switched off, so only the rules and the gate stand guard. The questions come from the
+same bank as before.
 
 **A reply is shared only when we are sure (step 12).** The router lets through whatever its rules
 don't recognize as personal. On new, realistic questions that was 28% to 38% of the personal ones,
