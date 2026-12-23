@@ -11,7 +11,7 @@ customer-leak tests exist before the layers they judge.
 | 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
 | 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | done |
 | 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | done |
-| 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$5 | first run made; repeat needed after a prompt fix |
+| 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | $4.80 spent | done |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | |
@@ -88,19 +88,31 @@ cache, in about 0.06 ms. On questions they were not tuned on, they miss a lot:
 On the hard ones used for tuning the same rules missed 3 of 70, so that score was mostly
 memorizing. A missed question is not a leak, because the model gets it without the record. The
 model is told to answer NEEDS_RECORD in that case. The question is then asked again with the
-record, and nothing is saved. In the first paid run the two checks together missed 3 of the 70
-unseen hard questions (under 11%, with 95% confidence).
+record, and nothing is saved. Together the two checks missed 8 of the 70 unseen hard questions
+(under 20%, with 95% confidence). In the baseline traffic the model caught 45 of the router's 50
+misses.
 
 **The code word goes only where it's needed (step 3).** The first baseline run explained
 NEEDS_RECORD in the shared rules. The model then used it with the record in front of it, and 124 of
 1,000 customers would have been shown a code word. Asking it more firmly helped only partly. Now
 only a message without a record mentions it, and the code swaps in a plain sentence if it ever comes
 back anyway. The four wordings compared are in `results/2026-12-23-prompt-wording.json`. Given up:
-about 130 tokens on each general question, sent after the part a provider can cache.
+about 130 tokens on each general question, sent after the part a provider can cache, and some of the
+second check. With the first wording the two checks missed 3 of 70, not 8. That wording also
+sent 40 general questions in 1,000 the long way round, against 2 now.
 
 **Four calls at a time (step 3).** Eight at once slowed the same questions by about 15%, four by
 about 7%, on 32 calls each. Every cache is compared on the same recorded times, so this shifts the
 "before" speed slightly and not the comparison.
+
+**A p95 change under about 10% is noise (step 3).** Two baseline runs about 35 minutes apart gave a p50
+of 0.58 and 0.59 seconds, but a p95 of 1.08 and 0.97. Nothing but a little prompt wording differed.
+So only a clearly larger change in p95 is reported as one.
+
+**The baseline model makes mistakes of its own (step 3).** Of 577 general replies with a number in
+the answer key, 532 held every one of them. Most of the other 45 were shorter answers, but some were
+wrong: the Aldous dining chair got the armchair's width. A cache repeats such a mistake to everyone
+who asks. That is a fault of the model, not a false hit, so step 8 has to count the two apart.
 
 What is still open: a missed question could match a saved general reply in the semantic layer. Step
 7 computes an embedding of every question anyway, so it will try using that to route as well. The
