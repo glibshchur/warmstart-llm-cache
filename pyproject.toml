@@ -8,7 +8,10 @@ license = { text = "MIT" }
 authors = [{ name = "Glib Shchur" }]
 # Dependencies arrive with the step that needs them, so the history shows why
 # each one is here.
-dependencies = []
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0.5",
+]
 
 [dependency-groups]
 dev = [

@@ -1,0 +1,76 @@
+# Made-up customers. Several share a tier on purpose: they can ask the same question, word for
+# word, and need different answers. `as_of` is the day the assistant believes it is.
+as_of: 2026-12-14
+customers:
+  - id: c01
+    name: Maya
+    tier: standard
+    email: maya@example.com
+    address: 14 Elm St, Denver, CO
+    order: {id: LM-20411, item: alder-desk-lamp, placed: 2026-12-09, status: in transit, arrives: 2026-12-16}
+  - id: c02
+    name: Tomas
+    tier: standard
+    email: tomas@example.com
+    address: 208 Pine Ave, Boise, ID
+    order: {id: LM-20387, item: finch-kettle, placed: 2026-12-07, status: out for delivery, arrives: 2026-12-14}
+  - id: c03
+    name: Priya
+    tier: standard
+    email: priya@example.com
+    address: 77 Lake Rd, Madison, WI
+    order: {id: LM-20102, item: marlow-mug, placed: 2026-11-20, status: refund approved, refund: 14, refund_by: 2026-12-18}
+  - id: c04
+    name: Daniel
+    tier: standard
+    email: daniel@example.com
+    address: 3 Harbor Way, Portland, ME
+    order: {id: LM-20076, item: isla-wool-throw, placed: 2026-11-17, status: refund paid, refund: 85, refund_by: 2026-12-02}
+  - id: c05
+    name: Aisha
+    tier: standard
+    email: aisha@example.com
+    address: 512 Mill St, Austin, TX
+    order: {id: LM-20398, item: aldous-chair, placed: 2026-12-08, status: preparing, arrives: 2026-12-22}
+  - id: c06
+    name: Leo
+    tier: standard
+    email: leo@example.com
+    address: 9 Cedar Ct, Salem, OR
+    order: {id: LM-20215, item: tilly-mug, placed: 2026-11-28, status: replacement sent, arrives: 2026-12-17}
+  - id: c07
+    name: Hana
+    tier: plus
+    email: hana@example.com
+    address: 41 Hill St, Chicago, IL
+    order: {id: LM-20420, item: rowan-floor-lamp, placed: 2026-12-10, status: in transit, arrives: 2026-12-15}
+  - id: c08
+    name: Marcus
+    tier: plus
+    email: marcus@example.com
+    address: 630 Oak Blvd, Tucson, AZ
+    order: {id: LM-20425, item: heron-kettle, placed: 2026-12-11, status: delayed, arrives: 2026-12-21}
+  - id: c09
+    name: Elena
+    tier: plus
+    email: elena@example.com
+    address: 25 River Rd, Albany, NY
+    order: {id: LM-19988, item: moss-large-rug, placed: 2026-11-10, status: refund approved, refund: 249, refund_by: 2026-12-16}
+  - id: c10
+    name: Owen
+    tier: plus
+    email: owen@example.com
+    address: 118 Main St, Omaha, NE
+    order: {id: LM-20001, item: skye-throw, placed: 2026-11-12, status: refund paid, refund: 120, refund_by: 2026-11-30}
+  - id: c11
+    name: Grace
+    tier: plus
+    email: grace@example.com
+    address: 84 Park Ave, Reno, NV
+    order: {id: LM-20333, item: ember-10-pan, placed: 2026-12-03, status: delivered, arrives: 2026-12-08}
+  - id: c12
+    name: Samir
+    tier: plus
+    email: samir@example.com
+    address: 6 Garden Ln, Tampa, FL
+    order: {id: LM-20290, item: robin-2-toaster, placed: 2026-12-01, status: replacement preparing, arrives: 2026-12-19}

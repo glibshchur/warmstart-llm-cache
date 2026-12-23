@@ -1,0 +1,111 @@
+# How a Bitext question gets its answer label.
+#
+# Bitext's own topic says what a question is about, not which reply it needs. Each rule reads:
+# inside this topic, a question that matches `if` (and not `unless`) needs this answer.
+# A question that matches no rule, or two, is dropped. Matching runs on a copy with the typos
+# fixed, lower case, no apostrophes; the saved question keeps its typos.
+return_policy:
+  - {answer: return-policy, if: "return polic", unless: "process|period"}
+  - {answer: return-opened, if: "opened (it|them)"}
+  - {answer: return-no-receipt, if: "without (a |the |my )?(receipt|ticket|invoice)"}
+  - {answer: return-late, if: "(outside|after) (of )?(the |your )?return period"}
+  - {answer: return-in-store, if: "return .*(in|at|to) (a |the |your )?(shop|store)", unless: "polic|process"}
+return_product:
+  - {answer: return-how, if: "\\b(return|send|sending|returning)\\b", unless: "refund|exchange|store|shop"}
+return_product_online:
+  - {answer: return-how, if: "return.*online", unless: "store|shop"}
+return_product_in_store:
+  - {answer: return-in-store, if: "return.*store", unless: "information"}
+refund_policy:
+  - {answer: refund-policy, if: "(refund|reimbursement|money back) (polic|process|guarantee)"}
+request_refund:
+  - {answer: refund-request, if: "refund|reimbursement", unless: "polic|status"}
+refund_status:
+  - {answer: refund-status, if: "(status|track).*(refund|reimbursement)|where is my (reimbursement|refund|money)"}
+exchange_product:
+  - {answer: exchange-how, if: "exchang", unless: "store|shop"}
+exchange_product_in_store:
+  - {answer: exchange-in-store, if: "exchang.*store"}
+track_order:
+  - {answer: exchange-status, if: "replacement|exchange"}
+  - {answer: order-status, if: "(track|find|where|status).*(order|shipment)", unless: "replacement|exchange"}
+track_delivery:
+  - {answer: order-status, if: "\\b(my|the|me)\\b.*(package|delivery|shipment|order)|(package|delivery|shipment|order)"}
+delivery_time:
+  - {answer: order-status, if: "delivery (time|date).*(my|the) (order|purchase)"}
+  - {answer: shipping-time, if: "delivery time", unless: "order|purchase|\\bmy\\b"}
+shipping_costs:
+  - {answer: shipping-cost, if: "(cost|costs).*(ship|deliver|mail)|(ship|deliver|mail)\\w* costs?"}
+customer_service:
+  - {answer: contact-support, if: "(customer|client) (support|service)", unless: "what time|toll"}
+human_agent:
+  - {answer: contact-support, if: "(speak|talk|speaking|talking)\\b.*(human|person|agent|operator|somebody|someone)"}
+use_app:
+  - {answer: app-use, if: "\\bapp\\b", unless: "website"}
+technical_issue:
+  - {answer: app-not-working, if: "(app|website).*(not work|doesnt work|error|problem|issue)|(error|problem|issue).*(app|website)|cannot get .*(app|website)|cant get .*(app|website)"}
+sales_period:
+  - {answer: sale-winter, if: "winter sales?"}
+  - {answer: sale-spring, if: "spring sales?"}
+  - {answer: sale-clearance, if: "clearance sales?"}
+  - {answer: sales-overview, if: "\\bsales?\\b", unless: "winter|spring|clearance|summer|fall|autumn|nuary|boxing"}
+availability:
+  - {answer: stock-check, if: "availability"}
+availability_in_store:
+  - {answer: stock-check, if: "availability"}
+availability_online:
+  - {answer: stock-check, if: "availability"}
+product_information:
+  - {answer: product-details, if: "product"}
+cancel_order:
+  - {answer: order-cancel-after-dispatch, if: "has already been (shipped|sent)|already (shipped|sent)|after it (has been|was) (shipped|sent)"}
+  - {answer: order-cancel, if: "cancel", unless: "already|has been|after it"}
+change_order:
+  - {answer: order-change, if: "(change|changing|modify|modifying|update|updating|edit|editing).*order"}
+request_invoice:
+  - {answer: order-invoice, if: "invoice|\\bbill\\b"}
+add_product:
+  - {answer: cart-add, if: "add.*(cart|basket)"}
+remove_product:
+  - {answer: cart-remove, if: "remov.*(cart|basket)"}
+damaged_delivery:
+  - {answer: problem-damaged, if: "broken|damaged|crushed"}
+wrong_item:
+  - {answer: problem-wrong-item, if: "wrong|incorrect"}
+missing_item:
+  - {answer: problem-missing-item, if: "missing|incomplete|not (complete|included|delivered)|isnt (complete|included|delivered)|not receive (all|everything)|didnt receive (all|everything)"}
+delivery_issue:
+  - {answer: problem-late-or-lost, if: "\\blost\\b|delayed|\\blate\\b|not on time|wasnt on time|not arrive|didnt arrive|havent received|didnt receive|not receive|wrong address"}
+pay:
+  - {answer: pay-checkout, if: "\\bpay\\b|paying|payment|check out|checking out|checkout", unless: "transfer"}
+payment_methods:
+  - {answer: payment-methods, if: "payment (methods?|options?)"}
+payment_issue:
+  - {answer: pay-no-confirmation, if: "(confirmation|validation)"}
+  - {answer: pay-declined, if: "declined|failed|not go through|didnt go through|did not work|didnt work|doesnt work|cannot pay|cant pay|cannot make (a )?payment|cant make (a )?payment", unless: "confirmation|validation"}
+product_issue:
+  - {answer: warranty-claim, if: "defect|error|issue|problem|not work|doesnt work"}
+open_account:
+  - {answer: account-open, if: "account|register"}
+change_account:
+  - {answer: account-edit, if: "account|profile"}
+close_account:
+  - {answer: account-close, if: "account|profile"}
+recover_password:
+  - {answer: account-hacked, if: "stole|hacked|entered"}
+  - {answer: account-password, if: "password", unless: "stole|hacked|entered"}
+request_right_to_rectification:
+  - {answer: privacy-correct, if: "(rectif|complet|updat|modif|correct).*(personal|private|data|information)|(personal|private) (data|information) is (incorrect|inaccurate|wrong)|right to rectification", unless: "forgotten"}
+  - {answer: privacy-delete, if: "forgotten"}
+store_location:
+  - {answer: store-locations, if: "stores?\\b"}
+store_opening_hours:
+  - {answer: store-hours, if: "hours"}
+submit_feedback:
+  - {answer: feedback-company, if: "comment|feedback|complaint"}
+submit_product_feedback:
+  - {answer: feedback-review, if: "review|feedback|comment", unless: "complaint"}
+submit_product_idea:
+  - {answer: feedback-idea, if: "idea|suggest"}
+order_history:
+  - {answer: order-history, if: "(order|purchase) history"}

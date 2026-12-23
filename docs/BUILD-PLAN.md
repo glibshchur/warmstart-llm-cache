@@ -9,7 +9,7 @@ customer-leak tests exist before the layers they judge.
 | # | Step | What lands | Why it comes here | API cost (estimate) | Status |
 |---|------|------------|-------------------|---------------------|--------|
 | 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
-| 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | |
+| 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | done |
 | 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | |
 | 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$12 | |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | |
@@ -70,6 +70,22 @@ product questions (its licence pages disagree). Given up: real customer wording.
 - No phrase repeated within its topic, so the repeat pattern will be ours, and the README says so.
 - The topic label isn't an answer label: "check your return policy" and "can I return an item if I
   opened it" share one. We add our own.
+
+**Labels name the answer, and come from rules (step 1).** A hit is right when the saved reply fully
+answers the new question, so that is what a label says. Bitext questions are labelled by rules in a
+file, and a question that fits no rule, or two, is dropped. Given up: 1,800 questions, and any
+wording the rules didn't foresee. Would change to labelling by hand if a sample showed more than
+an occasional error. Details in [DATASET.md](DATASET.md).
+
+**A saved reply can answer a narrower question (step 1).** The full store hours do answer "is
+Chicago open on Sunday?". Counting that as a false hit would punish a cache for being right, so
+those cases are listed one by one, in one direction only.
+
+**Product questions are built from the catalogue (step 1).** Code writes the question and works out
+the reply, so those labels can't disagree with the data. Given up: natural variety in the wording.
+
+**Whole topics are held out (step 1).** Returns and shipping appear only in the test set. Given up:
+a threshold tuned on the topics customers ask about most.
 
 **Three traffic mixes, not one.** The mix decides the hit rate, and ours is an assumption: 40%
 common general questions, 20% customer-specific, 40% long tail. A lower-repeat and a higher-repeat

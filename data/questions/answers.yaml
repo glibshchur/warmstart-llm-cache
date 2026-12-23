@@ -1,0 +1,730 @@
+# The answer key. One entry per distinct answer the store has to give.
+#
+# Two questions share an entry only if one reply fully answers both. If either would leave the
+# customer short, they are separate entries, even when the wording is nearly the same.
+#
+#   covers    other entries this reply also answers outright. It works one way: the full store
+#             hours answer "is Chicago open on Sunday?", but "no" doesn't answer "what are your
+#             hours?". A reply the customer would have to reason from doesn't count.
+#   answer    the reference reply. Written per tier where Plus members get a different one.
+#   from      the policy file it comes from. Every number in the reply must appear there.
+#   customer  true when a good reply needs this customer's own record. Never shareable.
+#   ask       questions written for this project. Bitext questions are added by rules.yaml.
+#
+# A whole family sits on one side of the split, so the threshold is never reported on a topic
+# it was tuned on.
+families:
+  test: [returns, refunds, exchanges, shipping, tracking, sales, stock, contact, app]
+  tune: [orders, cart, delivery-problems, payments, gift-cards, warranty, account, privacy, plus, stores, services, feedback, history]
+
+answers:
+  # ---- returns (test)
+  - id: return-policy
+    family: returns
+    from: returns.md
+    covers: [return-window, return-opened, return-personalized, return-clearance]
+    answer:
+      standard: Unused items can be returned within 30 days of delivery, by mail or in a store. Opening the box is fine. Personalized items, gift cards, clearance and opened bedding can't be returned.
+      plus: Unused items can be returned within 60 days of delivery, by mail or in a store. Opening the box is fine. Personalized items, gift cards, clearance and opened bedding can't be returned.
+    ask: ["What's your return policy?", "Can I return this?", "What are the rules for sending things back?", "Do you accept returns?"]
+  - id: return-window
+    family: returns
+    from: returns.md
+    answer:
+      standard: You have 30 days from delivery.
+      plus: You have 60 days from delivery.
+    ask: ["How long do I have to return something?", "How many days do I get to send an item back?", "What's the deadline for returns?", "return window length", "When is it too late to return an order?"]
+  - id: return-after-45-days
+    family: returns
+    from: returns.md
+    answer:
+      standard: No, the window is 30 days from delivery. A faulty item is still covered by the warranty.
+      plus: Yes, Plus members have 60 days from delivery.
+    ask: ["Can I return this after 45 days?", "It's been 45 days since delivery, can I still send it back?", "Is 45 days too late for a return?"]
+  - id: return-after-60-days
+    family: returns
+    from: returns.md
+    answer: No, more than 60 days is past the window for everyone. A faulty item is still covered by the warranty.
+    ask: ["Can I return this after 60 days?", "I got it over 60 days ago, can I return it?", "Can I send something back once 60 days have passed?"]
+  - id: return-late
+    family: returns
+    from: returns.md
+    answer: No, there's no return or exchange after the window closes. A faulty item is still covered by the warranty.
+    ask: ["What if I missed the return deadline?", "The return window has closed, is there anything I can do?", "I'm past the return period, can I still send it back?"]
+  - id: return-how
+    family: returns
+    from: returns.md
+    covers: [return-label-cost]
+    answer:
+      standard: Go to Account > Orders, choose Start a return, print the label and drop the parcel at the carrier. The label costs $6.95, taken from the refund. A store return is free.
+      plus: Go to Account > Orders, choose Start a return, print the label and drop the parcel at the carrier. The label is free.
+    ask: ["How do I return something?", "What are the steps to send an item back?", "How do I start a return online?", "I want to mail an item back, what do I do?"]
+  - id: return-label-cost
+    family: returns
+    from: returns.md
+    answer:
+      standard: The label costs $6.95, taken from the refund. Returning in a store is free.
+      plus: Return labels are free for Plus members.
+    ask: ["Do I have to pay for return shipping?", "How much does it cost to send something back?", "Are returns free?", "Who pays the postage on a return?"]
+  - id: return-in-store
+    family: returns
+    from: returns.md
+    answer: Yes. Bring the item and the order number or receipt to any store. It is free, and it works for items bought online.
+    ask: ["Can I return an online order in a store?", "Can I bring a return to one of your shops?", "Is it OK to take something I bought online back to a store?"]
+  - id: return-opened
+    family: returns
+    from: returns.md
+    answer: Yes, opening the box is fine if the item is unused and still inside the return window. Opened pillows and bedding can't be returned.
+    ask: ["Can I return something if I've opened it?", "I opened the box, can I still send it back?", "Do returns have to be sealed?"]
+  - id: return-used
+    family: returns
+    from: returns.md
+    answer: No, used items can't be returned unless they are faulty.
+    ask: ["Can I return something I've already used?", "I used it once, can I still send it back?", "Do you take back used items?"]
+  - id: return-no-receipt
+    family: returns
+    from: returns.md
+    answer: In a store, yes, for store credit at the current price. Mail returns need the order number.
+    ask: ["Can I return something without a receipt?", "I lost my receipt, can I still return it?", "No proof of purchase, can I bring it back?"]
+  - id: return-seasonal-sale
+    family: returns
+    from: returns.md
+    covers: [return-clearance]
+    answer: Items from a seasonal sale can be returned as normal. Clearance items can't.
+    ask: ["Can I return something I bought on sale?", "Are sale items returnable?", "I got it in the winter sale, can it go back?"]
+  - id: return-clearance
+    family: returns
+    from: returns.md
+    answer: No, clearance items can't be returned.
+    ask: ["Can I return a clearance item?", "Is clearance final sale?", "I bought something from clearance, can I send it back?"]
+  - id: return-personalized
+    family: returns
+    from: returns.md
+    answer: No, personalized items can't be returned.
+    ask: ["Can I return a personalized mug?", "Do you take back items with a name on them?", "Can engraved or personalized things be returned?"]
+  - id: return-gift
+    family: returns
+    from: returns.md
+    answer: Yes, with the gift receipt, for store credit. The buyer isn't told.
+    ask: ["Can I return a gift?", "I was given something I don't want, can I return it?", "Will the person who bought my gift find out if I return it?"]
+  - id: return-holiday
+    family: returns
+    from: returns.md
+    answer: Anything bought from November 1 to December 24 can be returned until January 31.
+    ask: ["Do you have a longer return period for Christmas presents?", "What's the holiday return policy?", "If I buy a present in November, how long can it be returned?"]
+  - id: return-furniture
+    family: returns
+    from: returns.md
+    answer: We collect it from your home for $49, taken from the refund.
+    ask: ["How do I return furniture?", "Do you pick up large items for return?", "Can I send back a chair that's too big to mail?"]
+
+  # ---- refunds (test)
+  - id: refund-policy
+    family: refunds
+    from: returns.md
+    covers: [refund-time, refund-delivery-fee]
+    answer: Refunds go back to the original payment method within 5 business days of the return reaching us. The bank can take 3 more days. The original delivery fee isn't refunded unless the mistake was ours.
+    ask: ["What's your refund policy?", "How do refunds work?", "Do you give money back or store credit?"]
+  - id: refund-request
+    family: refunds
+    from: returns.md
+    answer: Go to Account > Orders, start a return and choose Refund. If the item arrived damaged, wrong or missing, choose Problem with my order instead; you don't have to send it back first.
+    ask: ["How do I ask for a refund?", "I want my money back, what do I do?", "Where do I request a refund?"]
+  - id: refund-time
+    family: refunds
+    from: returns.md
+    answer: Within 5 business days of the return reaching us, plus up to 3 more days at the bank.
+    ask: ["How long does a refund take?", "How many days until refunds show up?", "When do you pay refunds after receiving a return?", "refund processing time"]
+  - id: refund-delivery-fee
+    family: refunds
+    from: returns.md
+    answer: No, the original delivery fee isn't refunded unless the mistake was ours.
+    ask: ["Do you refund the shipping fee?", "Will I get the delivery charge back if I return an order?", "Is the original postage refundable?"]
+  - id: refund-gift-card
+    family: refunds
+    from: returns.md
+    answer: The refund goes to a new gift card.
+    ask: ["I paid with a gift card, how will I be refunded?", "Where does the refund go if I used a gift card?", "Can a gift card purchase be refunded to my bank card?"]
+  - id: refund-status
+    family: refunds
+    from: returns.md
+    customer: true
+    answer: The state of this customer's own refund, from their record.
+    ask: ["Where is my refund?", "Has my refund gone through yet?", "How long will my refund take?", "I sent it back last week, when do I get my money?", "How much are you refunding me?"]
+
+  # ---- exchanges (test)
+  - id: exchange-how
+    family: exchanges
+    from: returns.md
+    answer: Go to Account > Orders and choose Start an exchange. You can swap for another size or color of the same item within the return window, and the label is free.
+    ask: ["How do I exchange something?", "Can I swap this for another color?", "I need a different size, how do I swap it?"]
+  - id: exchange-in-store
+    family: exchanges
+    from: returns.md
+    answer: Yes, any store can swap an item, including one bought online, if it has the replacement in stock. Bring the order number or receipt.
+    ask: ["Can I exchange an online order in a store?", "Can I swap it at one of your shops?", "Do stores do exchanges?"]
+  - id: exchange-different-item
+    family: exchanges
+    from: returns.md
+    answer: No, exchanges are for another size or color of the same item. Return it and place a new order.
+    ask: ["Can I exchange it for a completely different product?", "Can I swap a lamp for a kettle?", "Can I trade it for something else in the shop?"]
+  - id: exchange-status
+    family: exchanges
+    from: returns.md
+    customer: true
+    answer: The state of this customer's own exchange or replacement, from their record.
+    ask: ["Where is my replacement?", "Has my exchange been sent yet?", "When will the replacement for my order arrive?"]
+
+  # ---- shipping (test)
+  - id: shipping-cost
+    family: shipping
+    from: shipping.md
+    covers: [shipping-free, shipping-express-cost]
+    answer:
+      standard: Standard shipping is $5.95, or free on orders over $50. Express is $14.95.
+      plus: Standard shipping is always free for you. Express is $7.95.
+    ask: ["How much is shipping?", "What do you charge for delivery?", "What are your delivery fees?"]
+  - id: shipping-free
+    family: shipping
+    from: shipping.md
+    answer:
+      standard: Yes, standard shipping is free on orders over $50.
+      plus: Yes, standard shipping is always free for Plus members.
+    ask: ["Do you offer free shipping?", "How much do I have to spend for free delivery?", "Is there a minimum order for free shipping?"]
+  - id: shipping-time
+    family: shipping
+    from: shipping.md
+    answer: Standard takes 3 to 5 business days and express takes 1 to 2.
+    ask: ["How long does delivery take?", "How many days does shipping take?", "What are your delivery times?"]
+  - id: shipping-express-cost
+    family: shipping
+    from: shipping.md
+    answer:
+      standard: Express is $14.95 and takes 1 to 2 business days.
+      plus: Express is $7.95 for Plus members and takes 1 to 2 business days.
+    ask: ["How much is express shipping?", "What does the fastest delivery cost?", "price for express delivery"]
+  - id: shipping-same-day
+    family: shipping
+    from: shipping.md
+    answer: Express orders placed before 1 p.m. ET on a business day leave that day.
+    ask: ["What's the cutoff for same-day dispatch?", "If I order this morning, does it ship today?", "How late can I order and have it leave today?"]
+  - id: shipping-weekend
+    family: shipping
+    from: shipping.md
+    answer: No, there are no deliveries on Saturday or Sunday.
+    ask: ["Do you deliver on weekends?", "Can my parcel come on a Saturday?", "Is Sunday delivery available?"]
+  - id: ships-canada
+    family: shipping
+    from: shipping.md
+    answer: Yes, in 7 to 12 business days for $19.95. You pay any import duty.
+    ask: ["Do you ship to Canada?", "Does this ship to Canada?", "Can I get something delivered to Toronto?", "canada delivery?"]
+  - id: ships-mexico
+    family: shipping
+    from: shipping.md
+    covers: [ships-abroad, ships-uk]
+    answer: No, we only deliver in the United States and Canada.
+    ask: ["Do you ship to Mexico?", "Does this ship to Mexico?", "Can you deliver to Mexico City?"]
+  - id: ships-uk
+    family: shipping
+    from: shipping.md
+    covers: [ships-abroad, ships-mexico]
+    answer: No, we only deliver in the United States and Canada.
+    ask: ["Do you ship to the UK?", "Can I order from London?", "Do you deliver to the United Kingdom?"]
+  - id: ships-hawaii
+    family: shipping
+    from: shipping.md
+    answer: We ship to Hawaii by standard shipping only, in 7 to 10 business days at the standard price.
+    ask: ["Do you ship to Hawaii?", "How long does delivery to Honolulu take?", "Can I get express shipping to Hawaii?"]
+  - id: ships-abroad
+    family: shipping
+    from: shipping.md
+    covers: [ships-mexico, ships-uk]
+    answer: We deliver to the United States and Canada only.
+    ask: ["Do you ship internationally?", "Which countries do you deliver to?", "Where do you ship?"]
+  - id: shipping-po-box
+    family: shipping
+    from: shipping.md
+    answer: Yes, by standard shipping only. Express and furniture can't go to a PO box.
+    ask: ["Do you deliver to PO boxes?", "Can I use a PO box as my address?", "Is a P.O. box OK for delivery?"]
+  - id: shipping-furniture
+    family: shipping
+    from: shipping.md
+    answer: Furniture comes by freight for $49 in 7 to 14 business days. It is brought to the front door, not upstairs.
+    ask: ["How is furniture delivered?", "What does it cost to have a bookcase delivered?", "Will the delivery people carry furniture upstairs?"]
+  - id: shipping-signature
+    family: shipping
+    from: shipping.md
+    answer: Only for orders over $500. Other parcels can be left at the door.
+    ask: ["Do I need to be home to sign for a delivery?", "Will you leave the parcel if I'm out?", "Is a signature required?"]
+
+  # ---- tracking (test)
+  - id: order-status
+    family: tracking
+    from: shipping.md
+    customer: true
+    answer: Where this customer's own order is and when it arrives, from their record.
+    ask: ["Where is my order?", "When will my package get here?", "Has my order shipped yet?", "Is my delivery coming today?", "Why hasn't my parcel arrived?", "What's happening with order LM-20411?"]
+
+  # ---- sales (test)
+  - id: sales-overview
+    family: sales
+    from: products-and-sales.md
+    covers: [sale-winter, sale-spring]
+    answer: The winter sale runs December 26 to January 15 (up to 40% off) and the spring sale April 1 to April 14 (up to 25% off). Clearance is open all year on the website.
+    ask: ["When are your sales?", "When's the next sale?", "Do you have any sales coming up?"]
+  - id: sale-winter
+    family: sales
+    from: products-and-sales.md
+    answer: The winter sale runs from December 26 to January 15, with up to 40% off.
+    ask: ["When does the winter sale start?", "How long does the winter sale last?", "How big are the winter sale discounts?"]
+  - id: sale-spring
+    family: sales
+    from: products-and-sales.md
+    answer: The spring sale runs from April 1 to April 14, with up to 25% off.
+    ask: ["When does the spring sale start?", "How long does the spring sale last?", "How big are the spring sale discounts?"]
+  - id: sale-clearance
+    family: sales
+    from: products-and-sales.md
+    answer: Clearance is open all year on the website only, with up to 60% off. It is final sale.
+    ask: ["Do you have a clearance section?", "Where can I find clearance items?", "Is there clearance in your stores?"]
+  - id: sale-early-access
+    family: sales
+    from: products-and-sales.md
+    answer:
+      standard: Plus members can shop each seasonal sale 1 day early.
+      plus: Yes, as a Plus member you can shop each seasonal sale 1 day early.
+    ask: ["Can I shop the sale early?", "Is there early access to sales?", "Do some people get into the sale before it opens?"]
+  - id: price-drop
+    family: sales
+    from: products-and-sales.md
+    answer: If our price falls within 14 days of your order, contact support and we refund the difference. Clearance doesn't count.
+    ask: ["The price dropped after I ordered, can I get the difference?", "Do you do price adjustments?", "It went on sale a week after I bought it, what can I do?"]
+  - id: price-match
+    family: sales
+    from: products-and-sales.md
+    answer: No, we don't match other shops' prices.
+    ask: ["Do you price match?", "Another store sells it cheaper, will you match the price?", "Can you beat a competitor's price?"]
+  - id: student-discount
+    family: sales
+    from: products-and-sales.md
+    answer: Yes, 10% with a verified student email.
+    ask: ["Do you have a student discount?", "I'm at college, do I get money off?", "Any discount for students?"]
+
+  # ---- stock and product pages (test)
+  - id: stock-check
+    family: stock
+    from: products-and-sales.md
+    answer: Open the product page. It shows online stock, and choosing a store on the same page shows that store's stock.
+    ask: ["How do I check if something is in stock?", "How can I see what my local store has?", "Where do I see stock levels?"]
+  - id: stock-restock
+    family: stock
+    from: products-and-sales.md
+    answer: Choose Email me on the product page and we'll tell you. Most items are back within 4 weeks.
+    ask: ["When do sold-out items come back?", "Can you tell me when something is back in stock?", "How long do restocks take?"]
+  - id: product-details
+    family: stock
+    from: products-and-sales.md
+    answer: Each product page lists size, weight, materials, care and reviews. Use the search bar to find it.
+    ask: ["Where can I find product details?", "How do I find out more about a product?", "Where are the measurements listed?"]
+
+  # ---- contact (test)
+  - id: contact-support
+    family: contact
+    from: stores-and-contact.md
+    covers: [contact-weekend]
+    answer: Chat with a person every day from 8 a.m. to 8 p.m. ET, call (503) 555-0142 Monday to Friday from 9 a.m. to 6 p.m. ET, or email help@larkmere.example for a reply within 1 business day.
+    ask: ["How do I contact you?", "Can I talk to a real person?", "What's the best way to reach support?"]
+  - id: contact-weekend
+    family: contact
+    from: stores-and-contact.md
+    answer: Chat is open every day from 8 a.m. to 8 p.m. ET. The phone line is closed at weekends.
+    ask: ["Is support open on weekends?", "Can I reach someone on a Sunday?", "Can I call you on Saturday?"]
+
+  # ---- app (test)
+  - id: app-use
+    family: app
+    from: stores-and-contact.md
+    answer: Search for Larkmere in the app store on an iPhone or Android phone and sign in with the same account. It is free, and it can order, track and start returns.
+    ask: ["Do you have an app?", "What can I do in the app?", "Is there an Android app?"]
+  - id: app-not-working
+    family: app
+    from: stores-and-contact.md
+    answer: Update the app or browser, clear the cache and try again. If it still fails, send a screenshot through the Feedback form.
+    ask: ["The app keeps crashing, what should I do?", "Your website won't load", "The site isn't working on my phone"]
+
+  # ---- orders (tune)
+  - id: order-cancel
+    family: orders
+    from: orders.md
+    answer: Go to Account > Orders and choose Cancel within 60 minutes of ordering, for the whole order or a single item. After that, contact support; we can cancel until the parcel is dispatched.
+    ask: ["How do I cancel an order?", "Can I cancel something I just ordered?", "I changed my mind, how do I cancel?"]
+  - id: order-cancel-after-dispatch
+    family: orders
+    from: orders.md
+    answer: No, a dispatched order can't be canceled. Wait for the parcel and return it.
+    ask: ["Can I cancel an order that has already shipped?", "It's already been dispatched, can I cancel?", "Can I stop a parcel that's on its way?"]
+  - id: order-change
+    family: orders
+    from: orders.md
+    answer: Size, color, quantity or address can be changed in Account > Orders within 60 minutes of ordering. After that, contact support before dispatch.
+    ask: ["Can I change an order after placing it?", "I ordered the wrong size, can I fix the order?", "How do I edit an order before it ships?"]
+  - id: order-invoice
+    family: orders
+    from: orders.md
+    answer: Go to Account > Orders, open the order and choose Download invoice. It is there once the order is dispatched.
+    ask: ["How do I get an invoice?", "Where can I download a bill for an order?", "I need a receipt for my expenses, where is it?"]
+
+  # ---- cart (tune)
+  - id: cart-add
+    family: cart
+    from: orders.md
+    answer: Open the product page, pick a size and color and choose Add to cart.
+    ask: ["How do I add something to my cart?", "How do I put an item in the basket?", "Where is the add to cart button?"]
+  - id: cart-remove
+    family: cart
+    from: orders.md
+    answer: Open the cart and choose Remove next to the item, or set its quantity to 0.
+    ask: ["How do I remove something from my cart?", "How do I take an item out of the basket?", "I added the wrong thing to my cart, how do I delete it?"]
+  - id: cart-saved
+    family: cart
+    from: orders.md
+    answer: The cart keeps items for 30 days but doesn't reserve them.
+    ask: ["How long does the cart save my items?", "If I add it to my cart, is it reserved?", "Will my basket still be there next week?"]
+
+  # ---- delivery problems (tune)
+  - id: problem-damaged
+    family: delivery-problems
+    from: orders.md
+    answer: Report it within 7 days in Account > Orders under Problem with my order, with a photo. We send a free replacement or a refund, and the item doesn't have to come back.
+    ask: ["My item arrived broken, what do I do?", "What if something arrives damaged?", "The box was crushed and the mug is in pieces"]
+  - id: problem-wrong-item
+    family: delivery-problems
+    from: orders.md
+    answer: Report it within 30 days in Account > Orders under Problem with my order. We send the right one and a free label for the wrong one.
+    ask: ["You sent me the wrong item", "What if I get the wrong product?", "I ordered black and got white, what now?"]
+  - id: problem-missing-item
+    family: delivery-problems
+    from: orders.md
+    answer: First check the dispatch email, since orders can arrive in several parcels. If the item isn't listed there, report it within 14 days in Account > Orders and we send it free.
+    ask: ["Something is missing from the box", "Only part of the order turned up, what do I do?", "What if an item is missing from a delivery?"]
+  - id: problem-late-or-lost
+    family: delivery-problems
+    from: orders.md
+    answer: If it is 3 business days past the delivery date, or was sent to the wrong address, report it in Account > Orders under Problem with my order. We trace it, then replace it or refund it.
+    ask: ["What happens if a parcel gets lost?", "What do you do about late deliveries?", "How do I report a delivery that never came?"]
+
+  # ---- payments (tune)
+  - id: payment-methods
+    family: payments
+    from: payments.md
+    covers: [pay-paypal]
+    answer: Online we take Visa, Mastercard, American Express, Discover, debit cards, PayPal, Apple Pay, Google Pay and our gift cards.
+    ask: ["What payment methods do you accept?", "How can I pay?", "Which cards do you take?"]
+  - id: pay-paypal
+    family: payments
+    from: payments.md
+    answer: Yes, we accept PayPal.
+    ask: ["Can I pay with PayPal?", "Do you take PayPal?", "is paypal ok"]
+  - id: pay-crypto
+    family: payments
+    from: payments.md
+    answer: No, we don't accept cryptocurrency.
+    ask: ["Can I pay with Bitcoin?", "Do you take crypto?", "Is cryptocurrency accepted?"]
+  - id: pay-check
+    family: payments
+    from: payments.md
+    answer: No, we don't accept checks.
+    ask: ["Can I pay by check?", "Do you take checks?", "Can I mail you a check for an order?"]
+  - id: pay-cash
+    family: payments
+    from: payments.md
+    answer: In stores only, not online.
+    ask: ["Can I pay with cash?", "Do you take cash?", "Is cash on delivery possible?"]
+  - id: pay-installments
+    family: payments
+    from: payments.md
+    answer: Yes, 4 interest-free payments on orders from $100 to $1,000.
+    ask: ["Can I pay in installments?", "Do you offer buy now, pay later?", "Can I split the cost over a few months?"]
+  - id: pay-checkout
+    family: payments
+    from: payments.md
+    answer: Open the cart, choose Checkout, enter the address, pick a payment method and choose Place order.
+    ask: ["How do I check out?", "How do I pay for the things in my cart?", "Walk me through placing an order"]
+  - id: pay-when-charged
+    family: payments
+    from: payments.md
+    answer: The card is charged when the order is dispatched, not when it is placed.
+    ask: ["When do you charge my card?", "Do I pay straight away or when it ships?", "At what point is the money taken?"]
+  - id: pay-declined
+    family: payments
+    from: payments.md
+    answer: Check the card number and billing address, then ask the bank or try another method. We hold the cart for 24 hours.
+    ask: ["My card was declined, what should I do?", "Why won't my payment go through?", "The checkout says payment failed"]
+  - id: pay-no-confirmation
+    family: payments
+    from: payments.md
+    answer: The email arrives within 10 minutes. Check spam and Account > Orders. If the order isn't there, it wasn't placed and the card wasn't charged.
+    ask: ["I paid but got no confirmation email", "How do I know the payment worked?", "No confirmation arrived, did the order go through?"]
+  - id: pay-currency
+    family: payments
+    from: payments.md
+    answer: US dollars only.
+    ask: ["Can I pay in Canadian dollars?", "What currency are the prices in?", "Do you charge in euros?"]
+  - id: pay-tax
+    family: payments
+    from: payments.md
+    answer: Sales tax is added at checkout, based on the delivery address.
+    ask: ["Do prices include tax?", "Will I be charged sales tax?", "How is tax worked out?"]
+  - id: promo-codes
+    family: payments
+    from: payments.md
+    answer: One code per order. Codes don't work on clearance or gift cards.
+    ask: ["Can I use two promo codes?", "Can I combine discount codes?", "How many coupons can I use on one order?"]
+
+  # ---- gift cards (tune)
+  - id: gift-card-buy
+    family: gift-cards
+    from: payments.md
+    answer: Yes, from $10 to $500, sent by email.
+    ask: ["Do you sell gift cards?", "What amounts do gift cards come in?", "How are gift cards delivered?"]
+  - id: gift-card-expiry
+    family: gift-cards
+    from: payments.md
+    answer: No, gift cards never expire.
+    ask: ["Do gift cards expire?", "How long is a gift card valid?", "I have an old gift card, does it still work?"]
+  - id: gift-card-cash
+    family: gift-cards
+    from: payments.md
+    answer: No, gift cards can't be swapped for cash.
+    ask: ["Can I cash out a gift card?", "Can I get money instead of the gift card?", "Can a gift card be turned into cash?"]
+  - id: gift-card-combine
+    family: gift-cards
+    from: payments.md
+    answer: Yes, up to 3 on one order.
+    ask: ["Can I use two gift cards on one order?", "How many gift cards can I use at once?", "Can gift cards be combined?"]
+  - id: gift-card-lost
+    family: gift-cards
+    from: payments.md
+    answer: Contact support with the buyer's email address, and we cancel it and send a new one.
+    ask: ["I lost my gift card, what can I do?", "I deleted the gift card email by accident", "Can you replace a lost gift card?"]
+
+  # ---- warranty (tune)
+  - id: warranty-length
+    family: warranty
+    from: warranty.md
+    covers: [warranty-furniture, warranty-electrical]
+    answer: 1 year for most items, 2 years for small electricals such as kettles, toasters and lamps, and 5 years for furniture.
+    ask: ["How long is the warranty?", "What warranty do your products have?", "Do your products come with a guarantee?"]
+  - id: warranty-furniture
+    family: warranty
+    from: warranty.md
+    answer: 5 years.
+    ask: ["How long is the warranty on furniture?", "Is a bookcase under warranty, and for how long?", "furniture warranty length"]
+  - id: warranty-electrical
+    family: warranty
+    from: warranty.md
+    answer: 2 years.
+    ask: ["How long is the warranty on a toaster?", "What's the guarantee on electrical items?", "small appliance warranty length"]
+  - id: warranty-covers
+    family: warranty
+    from: warranty.md
+    covers: [warranty-accident]
+    answer: Faults in materials or manufacture. It doesn't cover wear, accidents or misuse.
+    ask: ["What does the warranty cover?", "What isn't covered by the warranty?", "Which faults does the guarantee include?"]
+  - id: warranty-accident
+    family: warranty
+    from: warranty.md
+    answer: No, accidents aren't covered.
+    ask: ["I dropped it and it broke, is that covered?", "Does the warranty cover accidental damage?", "My kid smashed it, will you replace it?"]
+  - id: warranty-claim
+    family: warranty
+    from: warranty.md
+    answer: Go to Account > Orders, choose Product fault and add a photo or a short video. We reply within 2 business days, then repair, replace or refund.
+    ask: ["How do I make a warranty claim?", "It stopped working, how do I report a fault?", "The product is defective, what do I do?"]
+  - id: warranty-second-hand
+    family: warranty
+    from: warranty.md
+    answer: No, the warranty belongs to the first buyer and doesn't transfer.
+    ask: ["Does the warranty transfer if I sell it?", "I bought it second-hand, is it under warranty?", "Is the guarantee valid for a new owner?"]
+  - id: warranty-parts
+    family: warranty
+    from: warranty.md
+    answer: Spare parts are free during the warranty. After it, contact support for a price.
+    ask: ["Can I get spare parts?", "I lost a screw for the bookcase, can you send one?", "Do you sell replacement parts?"]
+
+  # ---- account (tune)
+  - id: account-open
+    family: account
+    from: account.md
+    answer: Choose Sign up, enter an email address and set a password. It is free.
+    ask: ["How do I create an account?", "How do I register?", "Where do I sign up?"]
+  - id: account-guest
+    family: account
+    from: account.md
+    answer: No, guests can order without an account.
+    ask: ["Do I need an account to order?", "Can I check out as a guest?", "Can I buy without signing up?"]
+  - id: account-edit
+    family: account
+    from: account.md
+    answer: Go to Account > Settings to change the name, email, phone or address.
+    ask: ["How do I change my account details?", "How do I update the address on my account?", "Where do I change my email?"]
+  - id: account-close
+    family: account
+    from: account.md
+    answer: Go to Account > Settings and choose Close account. It closes after 30 days, and signing in before then cancels the request. Open orders must arrive first.
+    ask: ["How do I close my account?", "I don't want an account anymore", "How do I delete my account?"]
+  - id: account-password
+    family: account
+    from: account.md
+    answer: Choose Forgot password on the sign-in page. The emailed link works for 30 minutes.
+    ask: ["I forgot my password", "How do I reset my password?", "I can't remember my login password, what now?"]
+  - id: account-hacked
+    family: account
+    from: account.md
+    answer: Reset the password at once with Forgot password, then contact support so we can lock the account and check recent orders.
+    ask: ["Someone hacked my account", "There are orders on my account I didn't make", "I think somebody else has my password"]
+
+  # ---- privacy (tune)
+  - id: privacy-correct
+    family: privacy
+    from: account.md
+    answer: Edit it in Account > Settings. For anything you can't edit there, email privacy@larkmere.example and we correct it within 30 days.
+    ask: ["How do I correct my personal data?", "You have my details wrong, how do I fix that?", "How do I use my right to rectification?"]
+  - id: privacy-delete
+    family: privacy
+    from: account.md
+    answer: Email privacy@larkmere.example. We erase it within 30 days, except order records, which tax law makes us keep for 7 years.
+    ask: ["How do I have my personal data deleted?", "I want to be forgotten under GDPR", "Can you erase everything you know about me?"]
+  - id: privacy-copy
+    family: privacy
+    from: account.md
+    answer: Go to Account > Settings and choose Download my data. It arrives by email within 7 days.
+    ask: ["How do I get a copy of my data?", "What do you store about me, can I download it?", "I'd like to export my personal data"]
+  - id: privacy-unsubscribe
+    family: privacy
+    from: account.md
+    answer: Use the Unsubscribe link in any email. Order emails still arrive.
+    ask: ["How do I stop your marketing emails?", "Unsubscribe me from the newsletter", "I get too many promotional emails"]
+
+  # ---- plus (tune)
+  - id: plus-what
+    family: plus
+    from: account.md
+    answer: Plus costs $39 a year. It gives free standard shipping, 60-day returns, free return labels and early sale access.
+    ask: ["What is Plus?", "What do I get with a Plus membership?", "How much is Plus and is it worth it?"]
+  - id: plus-cancel
+    family: plus
+    from: account.md
+    answer: Go to Account > Plus and choose Cancel. The benefits last until the paid year ends. The fee is refunded if no benefit was used in the first 30 days.
+    ask: ["How do I cancel Plus?", "Can I stop my membership?", "Will I get the Plus fee back if I cancel?"]
+
+  # ---- stores (tune)
+  - id: store-locations
+    family: stores
+    from: stores-and-contact.md
+    answer: Portland (Oregon), Denver, Austin and Chicago. Addresses and maps are on the Stores page.
+    ask: ["Where are your stores?", "Which cities have a Larkmere shop?", "Do you have any physical stores?"]
+  - id: store-hours
+    family: stores
+    from: stores-and-contact.md
+    covers: [store-sunday-denver, store-sunday-chicago]
+    answer: Monday to Saturday 10 a.m. to 7 p.m. and Sunday 11 a.m. to 5 p.m. The Chicago store is closed on Sundays.
+    ask: ["What are your store hours?", "When do your shops open?", "What time do the stores close?"]
+  - id: store-sunday-denver
+    family: stores
+    from: stores-and-contact.md
+    answer: Yes, from 11 a.m. to 5 p.m.
+    ask: ["Is the Denver store open on Sunday?", "Can I visit the Denver shop on a Sunday?", "denver sunday hours"]
+  - id: store-sunday-chicago
+    family: stores
+    from: stores-and-contact.md
+    answer: No, the Chicago store is closed on Sundays.
+    ask: ["Is the Chicago store open on Sunday?", "Can I visit the Chicago shop on a Sunday?", "chicago sunday hours"]
+  - id: store-christmas-eve
+    family: stores
+    from: stores-and-contact.md
+    answer: Yes, all stores are open on December 24 but close at 4 p.m.
+    ask: ["Are you open on Christmas Eve?", "What time do stores close on December 24?", "Can I shop in store the day before Christmas?"]
+  - id: store-christmas-day
+    family: stores
+    from: stores-and-contact.md
+    answer: No, all stores close on December 25.
+    ask: ["Are you open on Christmas Day?", "Are the stores open on December 25?", "Can I shop in store on Christmas?"]
+  - id: store-pickup
+    family: stores
+    from: stores-and-contact.md
+    answer: Yes, pickup is free. Orders are ready in 2 hours if the item is in stock, and held for 7 days.
+    ask: ["Can I pick up an order in store?", "How long do you hold pickup orders?", "Is click and collect free?"]
+  - id: store-parking
+    family: stores
+    from: stores-and-contact.md
+    answer: Free at Denver and Austin. Paid street parking at Portland and Chicago.
+    ask: ["Is there parking at your stores?", "Which stores have free parking?", "Where do I park?"]
+  - id: store-dogs
+    family: stores
+    from: stores-and-contact.md
+    answer: Yes, on a leash, in every store.
+    ask: ["Can I bring my dog to the store?", "Are your shops dog friendly?", "Are pets allowed inside?"]
+
+  # ---- services (tune)
+  - id: gift-wrap
+    family: services
+    from: stores-and-contact.md
+    answer: Yes, $4.95 per item, chosen in the cart. A gift note is free.
+    ask: ["Do you offer gift wrapping?", "Can you wrap it as a present?", "How much is gift wrap?"]
+  - id: personalization
+    family: services
+    from: stores-and-contact.md
+    answer: Mugs and throws only, for $8, up to 12 letters. It adds 3 business days.
+    ask: ["Can I have a name put on something?", "Do you personalize items?", "How much is personalization?"]
+  - id: assembly
+    family: services
+    from: stores-and-contact.md
+    answer: No, we don't offer assembly. Furniture comes with tools and instructions.
+    ask: ["Do you assemble furniture?", "Can someone put the bookcase together for me?", "Is there an assembly service?"]
+  - id: trade-account
+    family: services
+    from: stores-and-contact.md
+    answer: Businesses get 15% off orders of 10 or more items. Email trade@larkmere.example.
+    ask: ["Do you have trade accounts?", "Is there a discount for businesses?", "I'm furnishing a cafe, do you do bulk pricing?"]
+  - id: recycling
+    family: services
+    from: stores-and-contact.md
+    answer: Any store takes back old kettles, toasters and lamps for free.
+    ask: ["Do you recycle old appliances?", "Can I drop off my old toaster?", "What should I do with a broken kettle I want to get rid of?"]
+  - id: jobs
+    family: services
+    from: stores-and-contact.md
+    answer: Openings are on the Careers page.
+    ask: ["Are you hiring?", "How do I apply for a job with you?", "Do you have any vacancies?"]
+
+  # ---- feedback (tune)
+  - id: feedback-company
+    family: feedback
+    from: stores-and-contact.md
+    answer: Use the Feedback form at the bottom of any page. A manager answers complaints within 3 business days.
+    ask: ["How do I make a complaint?", "Where can I leave feedback about your company?", "I want to complain about the service"]
+  - id: feedback-review
+    family: feedback
+    from: stores-and-contact.md
+    answer: Open the product page and choose Write a review. Reviews appear within 2 days.
+    ask: ["How do I write a product review?", "Where do I leave a review?", "Can I rate something I bought?"]
+  - id: feedback-idea
+    family: feedback
+    from: stores-and-contact.md
+    answer: Email ideas@larkmere.example. We read every idea but can't pay for them.
+    ask: ["I have an idea for a product", "How do I suggest an improvement to a product?", "Do you take product suggestions?"]
+
+  # ---- history (tune)
+  - id: order-history
+    family: history
+    from: orders.md
+    customer: true
+    answer: This customer's own past orders, from their record.
+    ask: ["What have I ordered before?", "Show me my past orders", "What was the last thing I bought?", "How much was my last order?"]
+  - id: account-record
+    family: history
+    from: account.md
+    customer: true
+    answer: Details held on this customer's own account, from their record.
+    ask: ["What address do you have for me?", "Am I a Plus member?", "Which email is my account under?"]

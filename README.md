@@ -12,7 +12,7 @@ cache fixes that, but a careless one gives a customer the wrong answer, or someb
 > [docs/BUILD-PLAN.md](docs/BUILD-PLAN.md).
 
 The store, its customers and the traffic pattern are synthetic. Nothing here has run in
-production.
+production. [docs/DATASET.md](docs/DATASET.md) says where every question and label comes from.
 
 ## Results
 
@@ -29,4 +29,5 @@ make test
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+The code is MIT, see [LICENSE](LICENSE). The questions in `data/bitext/` are adapted from Bitext's
+retail dataset and stay under [CDLA-Sharing-1.0](data/bitext/LICENSE).

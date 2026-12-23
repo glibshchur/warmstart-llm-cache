@@ -1,0 +1,92 @@
+# The catalogue. All products are made up. Sizes are width x depth x height in inches, weight in pounds.
+# `split` keeps a whole category on one side: `tune` sets thresholds, `test` reports results.
+# `dishwasher` is left out where the question makes no sense.
+categories:
+  - name: desk lamps
+    split: test
+    kind: electrical
+    products:
+      - {id: alder-desk-lamp, name: Alder desk lamp, price: 48, size: [7, 7, 18], weight: 3.1, material: steel and oak, colors: [black, white], in_stock: true}
+      - {id: birch-desk-lamp, name: Birch desk lamp, price: 54, size: [8, 6, 17], weight: 3.4, material: aluminum and birch, colors: [white, sage], in_stock: true}
+      - {id: rowan-desk-lamp, name: Rowan desk lamp, price: 62, size: [9, 7, 20], weight: 4.0, material: brass, colors: [brass], in_stock: false}
+      - {id: hazel-desk-lamp, name: Hazel desk lamp, price: 39, size: [6, 6, 15], weight: 2.2, material: recycled plastic, colors: [white, clay, navy], in_stock: true}
+  - name: floor lamps
+    split: test
+    kind: electrical
+    products:
+      - {id: alder-floor-lamp, name: Alder floor lamp, price: 129, size: [12, 12, 60], weight: 11.5, material: steel and oak, colors: [black, white], in_stock: true}
+      - {id: birch-floor-lamp, name: Birch floor lamp, price: 139, size: [14, 14, 58], weight: 12.8, material: aluminum and birch, colors: [white], in_stock: true}
+      - {id: rowan-floor-lamp, name: Rowan floor lamp, price: 169, size: [13, 13, 63], weight: 15.2, material: brass, colors: [brass, black], in_stock: true}
+  - name: mugs
+    split: test
+    kind: general
+    products:
+      - {id: marlow-mug, name: Marlow mug, price: 14, size: [3.5, 3.5, 4], weight: 0.8, material: stoneware, colors: [sand, sage, navy], in_stock: true, dishwasher: true}
+      - {id: marlow-travel-mug, name: Marlow travel mug, price: 26, size: [3, 3, 7], weight: 0.7, material: stainless steel, colors: [black, sage], in_stock: true, dishwasher: false}
+      - {id: tilly-mug, name: Tilly mug, price: 12, size: [3.2, 3.2, 3.8], weight: 0.7, material: porcelain, colors: [white, clay], in_stock: true, dishwasher: true}
+      - {id: tilly-espresso-cup, name: Tilly espresso cup, price: 9, size: [2.4, 2.4, 2.5], weight: 0.3, material: porcelain, colors: [white, clay], in_stock: false, dishwasher: true}
+  - name: kettles
+    split: test
+    kind: electrical
+    products:
+      - {id: finch-kettle, name: Finch kettle, price: 59, size: [9, 6, 10], weight: 2.6, material: stainless steel, colors: [silver, black], in_stock: true, dishwasher: false}
+      - {id: finch-mini-kettle, name: Finch mini kettle, price: 45, size: [7, 5, 8], weight: 1.9, material: stainless steel, colors: [silver], in_stock: true, dishwasher: false}
+      - {id: heron-kettle, name: Heron gooseneck kettle, price: 89, size: [11, 6, 9], weight: 3.0, material: matt steel, colors: [black, white], in_stock: true, dishwasher: false}
+  - name: dining chairs
+    split: test
+    kind: furniture
+    products:
+      - {id: aldous-chair, name: Aldous dining chair, price: 145, size: [18, 21, 32], weight: 12.4, material: solid oak, colors: [natural, black], in_stock: true}
+      - {id: aldous-armchair, name: Aldous dining armchair, price: 185, size: [23, 22, 32], weight: 16.0, material: solid oak, colors: [natural], in_stock: true}
+      - {id: wren-chair, name: Wren dining chair, price: 98, size: [17, 20, 31], weight: 9.7, material: beech and paper cord, colors: [natural, white], in_stock: false}
+  - name: throws
+    split: test
+    kind: general
+    products:
+      - {id: isla-wool-throw, name: Isla wool throw, price: 85, size: [50, 70, 0.3], weight: 2.4, material: lambswool, colors: [gray, rust], in_stock: true}
+      - {id: isla-cotton-throw, name: Isla cotton throw, price: 55, size: [50, 70, 0.2], weight: 2.1, material: cotton, colors: [gray, white, sage], in_stock: true}
+      - {id: skye-throw, name: Skye throw, price: 120, size: [55, 75, 0.4], weight: 3.3, material: alpaca, colors: [oatmeal], in_stock: true}
+  - name: bookcases
+    split: tune
+    kind: furniture
+    products:
+      - {id: harlow-low-bookcase, name: Harlow low bookcase, price: 179, size: [32, 12, 30], weight: 38.0, material: oak veneer, colors: [natural, black], in_stock: true}
+      - {id: harlow-tall-bookcase, name: Harlow tall bookcase, price: 259, size: [32, 12, 72], weight: 71.0, material: oak veneer, colors: [natural, black], in_stock: true}
+      - {id: harlow-corner-bookcase, name: Harlow corner bookcase, price: 229, size: [24, 24, 72], weight: 58.0, material: oak veneer, colors: [natural], in_stock: false}
+      - {id: nash-bookcase, name: Nash bookcase, price: 149, size: [28, 11, 60], weight: 41.0, material: pine, colors: [white, natural], in_stock: true}
+  - name: frying pans
+    split: tune
+    kind: general
+    products:
+      - {id: ember-8-pan, name: Ember 8 inch frying pan, price: 32, size: [8, 15, 2], weight: 1.8, material: cast iron, colors: [black], in_stock: true, dishwasher: false}
+      - {id: ember-10-pan, name: Ember 10 inch frying pan, price: 42, size: [10, 17, 2], weight: 4.6, material: cast iron, colors: [black], in_stock: true, dishwasher: false}
+      - {id: ember-12-pan, name: Ember 12 inch frying pan, price: 52, size: [12, 19, 2.2], weight: 6.9, material: cast iron, colors: [black], in_stock: true, dishwasher: false}
+      - {id: sorrel-pan, name: Sorrel non-stick frying pan, price: 38, size: [10, 18, 2], weight: 2.0, material: aluminum, colors: [gray, sage], in_stock: true, dishwasher: true}
+  - name: rugs
+    split: tune
+    kind: general
+    products:
+      - {id: moss-small-rug, name: Moss small rug, price: 89, size: [36, 60, 0.5], weight: 7.0, material: wool, colors: [green, gray], in_stock: true}
+      - {id: moss-large-rug, name: Moss large rug, price: 249, size: [96, 120, 0.5], weight: 31.0, material: wool, colors: [green, gray], in_stock: true}
+      - {id: dune-rug, name: Dune rug, price: 139, size: [60, 96, 0.4], weight: 14.0, material: jute, colors: [natural], in_stock: true}
+  - name: cushions
+    split: tune
+    kind: general
+    products:
+      - {id: fable-velvet-cushion, name: Fable velvet cushion, price: 34, size: [18, 18, 6], weight: 1.4, material: cotton velvet, colors: [rust, navy, green], in_stock: true}
+      - {id: fable-linen-cushion, name: Fable linen cushion, price: 29, size: [18, 18, 6], weight: 1.3, material: linen, colors: [oatmeal, sage], in_stock: true}
+      - {id: orla-cushion, name: Orla outdoor cushion, price: 36, size: [20, 20, 5], weight: 1.6, material: recycled polyester, colors: [navy, clay], in_stock: false}
+  - name: side tables
+    split: tune
+    kind: furniture
+    products:
+      - {id: nash-side-table, name: Nash side table, price: 79, size: [16, 16, 20], weight: 11.0, material: pine, colors: [white, natural], in_stock: true}
+      - {id: harlow-side-table, name: Harlow side table, price: 119, size: [18, 18, 22], weight: 17.0, material: oak veneer, colors: [natural, black], in_stock: true}
+      - {id: pike-side-table, name: Pike side table, price: 99, size: [15, 15, 21], weight: 13.5, material: powder-coated steel, colors: [black, clay], in_stock: true}
+  - name: toasters
+    split: tune
+    kind: electrical
+    products:
+      - {id: robin-2-toaster, name: Robin 2-slice toaster, price: 49, size: [11, 7, 8], weight: 3.2, material: stainless steel, colors: [silver, black], in_stock: true}
+      - {id: robin-4-toaster, name: Robin 4-slice toaster, price: 79, size: [12, 11, 8], weight: 5.4, material: stainless steel, colors: [silver, black], in_stock: true}
+      - {id: lark-toaster, name: Lark toaster, price: 65, size: [15, 6, 8], weight: 3.8, material: painted steel, colors: [white, sage], in_stock: false}

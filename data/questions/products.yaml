@@ -1,0 +1,40 @@
+# Wording for questions about one product. The answers are worked out from the catalogue in code
+# (src/warmstart/questions.py), so a label can't disagree with the data.
+#
+# Tune and test have different wording as well as different products.
+price:
+  tune: ["How much is the {name}?", "What does the {name} cost?", "{name} price", "What's the price of the {name}?"]
+  test: ["How much does the {name} cost?", "What are you charging for the {name}?", "how much for the {name}", "Can you tell me the price of the {name}?"]
+size:
+  tune: ["How big is the {name}?", "What are the dimensions of the {name}?", "{name} measurements"]
+  test: ["What size is the {name}?", "Can you give me the measurements of the {name}?", "{name} dimensions"]
+weight:
+  tune: ["How heavy is the {name}?", "What does the {name} weigh?"]
+  test: ["How much does the {name} weigh?", "What's the weight of the {name}?"]
+material:
+  tune: ["What is the {name} made of?", "What material is the {name}?"]
+  test: ["What's the {name} made from?", "Which materials are used in the {name}?"]
+colors:
+  tune: ["What colors does the {name} come in?", "{name} color options"]
+  test: ["Which colors can I get the {name} in?", "What color choices are there for the {name}?"]
+stock:
+  tune: ["Is the {name} in stock?", "Do you have the {name} available right now?"]
+  test: ["Is the {name} available to order?", "Can I buy the {name} now or is it sold out?"]
+dishwasher:
+  tune: ["Can the {name} go in the dishwasher?", "Is the {name} dishwasher safe?"]
+  test: ["Is it OK to put the {name} in the dishwasher?", "Is the {name} safe for the dishwasher?"]
+color:
+  tune: ["Does the {name} come in {color}?", "Do you have the {name} in {color}?"]
+  test: ["Can I get the {name} in {color}?", "Is there a {color} version of the {name}?"]
+fits:
+  tune: ["Will the {name} fit in a space {width} inches wide?", "I have a {width} inch gap, does the {name} fit?"]
+  test: ["Does the {name} fit a {width} inch wide spot?", "My space is {width} inches wide, is the {name} too big?"]
+total:
+  tune: ["How much would {count} of the {name} be?", "What's the total for {count} x {name}?"]
+  test: ["What do {count} of the {name} cost altogether?", "Price for {count} of the {name}?"]
+cheaper:
+  tune: ["Which is cheaper, the {name} or the {other}?", "Does the {name} cost less than the {other}?"]
+  test: ["Is the {name} cheaper than the {other}?", "Between the {name} and the {other}, which costs less?"]
+heavier:
+  tune: ["Which is heavier, the {name} or the {other}?"]
+  test: ["Does the {name} weigh more than the {other}?"]
