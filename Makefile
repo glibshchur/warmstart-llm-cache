@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router layers invalidation baseline-price baseline prefix-price prefix needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router curve layers invalidation baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -7,6 +7,7 @@ help:
 	@echo "make redis-down  stop it"
 	@echo "make replay    replay 1,000 questions through the fake caches (no API keys)"
 	@echo "make router    score the router on the tuning questions (no API keys)"
+	@echo "make curve     how often a match by meaning is right, at each threshold (no API keys)"
 	@echo "make layers    replay the recorded baseline through the cache layers (needs Redis)"
 	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make baseline-price   what the no-cache run would cost (needs a key, spends nothing)"
@@ -43,6 +44,9 @@ replay:
 
 router:
 	uv run python -m warmstart.run_router
+
+curve:
+	uv run python -m warmstart.run_curve
 
 layers:
 	uv run python -m warmstart.run_layers

@@ -29,5 +29,10 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      # The embedding model, 64 MB. A public download, kept between runs.
+      - uses: actions/cache@v6
+        with:
+          path: .models
+          key: bge-small-en-v1.5
       # No API keys here on purpose. -rs lists skipped tests, so a silent skip shows in the log.
       - run: uv run pytest -q -rs

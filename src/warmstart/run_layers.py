@@ -23,6 +23,7 @@ from warmstart.recording import RecordedModel, Recording
 from warmstart.replay import Row, as_dict, percentile, replay, summarize, try_twins
 from warmstart.routed import RoutedCache
 from warmstart.run_fakes import HEADER, line
+from warmstart.semantic import Embedder, Layers, SemanticCache
 from warmstart.traffic import Ask, make_traffic
 
 HOURS_A_MONTH = 730
@@ -46,7 +47,11 @@ class Timed:
 
 
 def wrong_hits(rows: list[Row]) -> list[str]:
-    return [f"{r.asked}  (reply from request {r.saved_from})" for r in rows if r.verdict == "wrong"]
+    return [
+        f"{r.layer}: {r.asked}  <-  {rows[r.saved_from].asked}"
+        for r in rows
+        if r.verdict == "wrong"
+    ]
 
 
 def main() -> None:
@@ -64,24 +69,39 @@ def main() -> None:
     def exact(part: str = "main") -> RoutedCache:
         return RoutedCache(ExactCache(redis, lambda: now, namespace=f"{space}:{part}"))
 
-    exact("warm-up").lookup(stream[0].ask)  # load the word lists and open the connection
-    timed = Timed(exact())
+    embed = Embedder()
+
+    def layered(part: str) -> RoutedCache:
+        name = f"{space}:{part}"
+        first = ExactCache(redis, lambda: now, namespace=name)
+        return RoutedCache(Layers(first, SemanticCache(redis, lambda: now, embed, namespace=name)))
+
+    for warm_up in (exact("warm-up"), layered("warm-up")):
+        warm_up.lookup(stream[0].ask)  # load the word lists and the model, open the connection
+    timed, timed_layers = Timed(exact()), Timed(layered("all"))
     try:
         found = {
             "no cache": replay(stream, NoCache(), RecordedModel(full)),
             "exact": replay(stream, timed, RecordedModel(full)),
             "prefix": replay(stream, NoCache(), RecordedModel(cheap)),
             "exact+prefix": replay(stream, exact("both"), RecordedModel(cheap)),
+            "exact+semantic": replay(stream, layered("two"), RecordedModel(full)),
+            "all three": replay(stream, timed_layers, RecordedModel(cheap)),
         }
         fresh = iter(range(1000))
         model = EchoModel()
         twins = {
             "no cache": try_twins(NoCache, model, "test"),
             "exact": try_twins(lambda: exact(f"twin{next(fresh)}"), model, "test"),
+            "all three": try_twins(lambda: layered(f"twin{next(fresh)}"), model, "test"),
         }
         # The prefix cache holds no replies, so it can't change which question gets which.
         twins |= {"prefix": twins["no cache"], "exact+prefix": twins["exact"]}
+        twins["exact+semantic"] = twins["all three"]
     finally:
+        for index in redis.execute_command("FT._LIST"):
+            if index.startswith(space):
+                redis.ft(index).dropindex()
         for key in redis.scan_iter(f"{space}:*"):
             redis.delete(key)
 
@@ -89,24 +109,29 @@ def main() -> None:
     print(HEADER)
     for name, summary in summaries.items():
         print(line(name, summary, summaries["no cache"], twins[name]))
-    speed = {"p50_ms": percentile(timed.ms, 0.5), "p95_ms": percentile(timed.ms, 0.95)}
+    speed = {
+        name: {"p50_ms": percentile(ms, 0.5), "p95_ms": percentile(ms, 0.95)}
+        for name, ms in (("exact", timed.ms), ("exact and semantic", timed_layers.ms))
+    }
     rent = PREFIX_TOKENS * price_for(settings.model).storage_hour * HOURS_A_MONTH / 1e6
     monthly = {
-        n: s.usd / s.requests * MONTHLY + (rent if "prefix" in n else 0)
+        n: s.usd / s.requests * MONTHLY + (rent if "prefix" in n or n == "all three" else 0)
         for n, s in summaries.items()
     }
     print(
-        "\nThe two prefix rows were recorded 40 minutes after the others. Compare their speed with"
+        "\nThe rows with the prefix cache were recorded 40 minutes later. Compare their speed with"
     )
     print("each other only; `make prefix` compares it with no cache fairly, side by side.")
-    print(f"\nLookup alone: p50 {speed['p50_ms']:.2f} ms, p95 {speed['p95_ms']:.2f} ms")
+    print()
+    for name, s in speed.items():
+        print(f"Lookup alone, {name}: p50 {s['p50_ms']:.2f} ms, p95 {s['p95_ms']:.2f} ms")
     for name, s in summaries.items():
         print(
             f"{name}: ${s.usd:.2f}, ${monthly[name]:,.0f} a month, p50 {s.p50_ms:.0f} ms, "
-            f"p95 {s.p95_ms:.0f} ms, {s.hits} hits {s.hits_by_bucket}"
+            f"p95 {s.p95_ms:.0f} ms, {s.hits_by_layer} {s.hits_by_bucket}"
         )
-    wrong = wrong_hits(found["exact"])
-    print("\nWrong hits:", *(wrong or ["none"]), sep="\n  ")
+    wrong = wrong_hits(found["all three"])
+    print("\nWrong hits, all three:", *(wrong or ["none"]), sep="\n  ")
     if args.save:
         result = {
             "recordings": [full.path.name, cheap.path.name],
