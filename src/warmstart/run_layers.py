@@ -14,7 +14,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from warmstart.baseline import MONTHLY, RECORDINGS
-from warmstart.client import Settings
+from warmstart.client import Settings, price_for
 from warmstart.exact import ExactCache, connect
 from warmstart.fakes import EchoModel, NoCache
 from warmstart.key import versions_of
@@ -24,6 +24,9 @@ from warmstart.replay import Row, as_dict, percentile, replay, summarize, try_tw
 from warmstart.routed import RoutedCache
 from warmstart.run_fakes import HEADER, line
 from warmstart.traffic import Ask, make_traffic
+
+HOURS_A_MONTH = 730
+PREFIX_TOKENS = 4748  # what Gemini says our cache holds
 
 
 class Timed:
@@ -54,7 +57,8 @@ def main() -> None:
     redis.ping()  # fail here if it isn't running, not as 1,000 quiet misses
     now = versions_of(settings, load_knowledge())
     space = f"run-{uuid4().hex}"
-    recording = Recording(RECORDINGS / "baseline-main.jsonl", settings, prefix_cache=False)
+    full = Recording(RECORDINGS / "baseline-main.jsonl", settings, prefix_cache=False)
+    cheap = Recording(RECORDINGS / "prefix-main-explicit.jsonl", settings, prefix_cache="explicit")
     stream = make_traffic(1000)
 
     def exact(part: str = "main") -> RoutedCache:
@@ -64,8 +68,10 @@ def main() -> None:
     timed = Timed(exact())
     try:
         found = {
-            "no cache": replay(stream, NoCache(), RecordedModel(recording)),
-            "exact": replay(stream, timed, RecordedModel(recording)),
+            "no cache": replay(stream, NoCache(), RecordedModel(full)),
+            "exact": replay(stream, timed, RecordedModel(full)),
+            "prefix": replay(stream, NoCache(), RecordedModel(cheap)),
+            "exact+prefix": replay(stream, exact("both"), RecordedModel(cheap)),
         }
         fresh = iter(range(1000))
         model = EchoModel()
@@ -73,6 +79,8 @@ def main() -> None:
             "no cache": try_twins(NoCache, model, "test"),
             "exact": try_twins(lambda: exact(f"twin{next(fresh)}"), model, "test"),
         }
+        # The prefix cache holds no replies, so it can't change which question gets which.
+        twins |= {"prefix": twins["no cache"], "exact+prefix": twins["exact"]}
     finally:
         for key in redis.scan_iter(f"{space}:*"):
             redis.delete(key)
@@ -82,7 +90,15 @@ def main() -> None:
     for name, summary in summaries.items():
         print(line(name, summary, summaries["no cache"], twins[name]))
     speed = {"p50_ms": percentile(timed.ms, 0.5), "p95_ms": percentile(timed.ms, 0.95)}
-    monthly = {n: s.usd / s.requests * MONTHLY for n, s in summaries.items()}
+    rent = PREFIX_TOKENS * price_for(settings.model).storage_hour * HOURS_A_MONTH / 1e6
+    monthly = {
+        n: s.usd / s.requests * MONTHLY + (rent if "prefix" in n else 0)
+        for n, s in summaries.items()
+    }
+    print(
+        "\nThe two prefix rows were recorded 40 minutes after the others. Compare their speed with"
+    )
+    print("each other only; `make prefix` compares it with no cache fairly, side by side.")
     print(f"\nLookup alone: p50 {speed['p50_ms']:.2f} ms, p95 {speed['p95_ms']:.2f} ms")
     for name, s in summaries.items():
         print(
@@ -93,7 +109,7 @@ def main() -> None:
     print("\nWrong hits:", *(wrong or ["none"]), sep="\n  ")
     if args.save:
         result = {
-            "recording": recording.path.name,
+            "recordings": [full.path.name, cheap.path.name],
             "lookup": speed,
             "usd a month": monthly,
             "layers": {n: as_dict(s) for n, s in summaries.items()},

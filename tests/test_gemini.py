@@ -139,3 +139,16 @@ def test_no_key_means_no_client(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         GeminiClient(Settings(), prefix_cache=False)
+
+
+def test_it_uses_the_version_that_has_explicit_caches(monkeypatch):
+    # The stable version answers 404 to creating one, which would silently cost the discount.
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+    asked = {}
+
+    def build(**options):
+        asked.update(options)
+
+    monkeypatch.setattr(gemini.genai, "Client", build)
+    GeminiClient(Settings(), prefix_cache="explicit")
+    assert asked["http_options"].api_version == "v1beta"

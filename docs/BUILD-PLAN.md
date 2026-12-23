@@ -14,7 +14,7 @@ customer-leak tests exist before the layers they judge.
 | 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | $4.80 spent | done |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
-| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | built and tested; paid run not made yet |
+| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | $0.96 spent | done |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
 | 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$1 | |
@@ -134,6 +134,33 @@ nothing. The explicit one is guaranteed while we rent it, about $3.50 a month. S
 used only if it remembers at least 95% of the time at the pace of real traffic, one question every
 6.5 seconds. A fast test would flatter it. Given up with the explicit one: Gemini 4 models, which
 only have the automatic kind, and about a hundred lines that create, renew and replace it.
+
+**The explicit prefix cache is used: far cheaper, slightly slower (step 6).** 200 questions, each asked
+all three ways in rotating blocks:
+
+| | None | Automatic | Explicit |
+|---|---|---|---|
+| Replies that got the discount | 0% | 35% | 100% |
+| Cost of 1,000 questions | $1.54 | $1.27 | $0.25 |
+| Typical wait (p50) | 0.58 s | 0.60 s | 0.66 s |
+| Slow replies (p95) | 0.84 s | 0.89 s | 1.00 s |
+
+At the pace of real traffic the automatic kind remembered only 24% of the time, and then only about
+60% of the instructions. The rule asked for 95%, so explicit it is.
+
+The explicit cache adds about 76 ms to a typical reply. It was slower in all ten blocks. With 95%
+confidence the p50 is 9% to 19% higher and the p95 8% to 52% higher. We expected it to be faster.
+Given up: that time, for a bill of $111 a month instead of $648, rent included. Would change if a tenth
+of a second mattered more than $540 a month.
+
+**This leaves little money for the other layers to save (step 6).** On its own the exact layer saves $91 a
+month. On top of the prefix cache it saves $16, because a model call now costs so little. The
+semantic layer has to be judged against that, with its risk of wrong replies.
+
+**Explicit caches need Google's beta interface (step 6).** The stable one, which its library uses by
+default, answers with an empty 404. Our code then sent the full prompt, as designed, so nothing
+looked wrong. A one-call check before the paid run found it. A test now covers it, and the run
+stops itself if the discount isn't arriving.
 
 **The provider cache can fail without anyone noticing, except on the bill (step 6).** If it can't be
 created, has run out or has vanished, the instructions are sent in full. Given up: a loud error. So

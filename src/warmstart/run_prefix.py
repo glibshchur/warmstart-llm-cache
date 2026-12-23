@@ -35,6 +35,7 @@ from warmstart.prompt import load_knowledge
 from warmstart.recording import Recording, record, record_traffic
 from warmstart.replay import percentile
 from warmstart.routed import routed_request
+from warmstart.run_layers import HOURS_A_MONTH
 from warmstart.traffic import make_traffic
 
 MODES = (False, "automatic", "explicit")
@@ -42,7 +43,6 @@ NAMES = {False: "none", "automatic": "automatic", "explicit": "explicit"}
 COMPARED, BLOCK, PACED = 200, 20, 50
 SECONDS_APART = 30 * 24 * 3600 / MONTHLY
 GOOD_ENOUGH = 0.95
-HOURS_A_MONTH = 730
 
 
 def remembered(replies: Sequence[ModelReply]) -> float:
@@ -78,6 +78,13 @@ def change_range(
         old = percentile([before[i] for i in picked], share)
         found.append(percentile([after[i] for i in picked], share) / old - 1)
     return percentile(found, 0.025), percentile(found, 0.975)
+
+
+def check_it_works(explicit: Recording) -> None:
+    """A refused cache falls back to the full prompt without a word. Don't pay to measure that."""
+    replies = [r for found in explicit.replies.values() for r in found]
+    if remembered(replies) < 0.9:
+        raise RuntimeError(f"Only {remembered(replies):.0%} of explicit replies used the cache")
 
 
 def choose(paced: float) -> str:
@@ -127,6 +134,7 @@ def main() -> None:
                 record(
                     requests[:end], clients[mode], compared[mode], limit, allow_cached=bool(mode)
                 )
+            check_it_works(compared["explicit"])
         in_order = {mode: replies_for(requests, found) for mode, found in compared.items()}
         print({NAMES[m]: f"{remembered(r):.0%}" for m, r in in_order.items()}, flush=True)
 

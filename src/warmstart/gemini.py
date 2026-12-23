@@ -51,6 +51,8 @@ class GeminiClient:
         self._client = genai.Client(
             api_key=key,
             http_options=types.HttpOptions(
+                # The stable version has no explicit caches: creating one is a 404 with no message.
+                api_version="v1beta",
                 timeout=60_000,
                 # The SDK's own retries would hide their waiting time inside our latency.
                 retry_options=types.HttpRetryOptions(attempts=1),

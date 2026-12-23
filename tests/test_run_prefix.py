@@ -1,9 +1,17 @@
 import random
+from types import SimpleNamespace
 
 import pytest
 
 from warmstart.client import Finish, ModelReply, Settings
-from warmstart.run_prefix import SECONDS_APART, change_range, choose, describe, remembered
+from warmstart.run_prefix import (
+    SECONDS_APART,
+    change_range,
+    check_it_works,
+    choose,
+    describe,
+    remembered,
+)
 
 
 def reply(cached, ms=100.0):
@@ -35,3 +43,9 @@ def test_a_real_speedup_is_told_apart_from_luck():
 
 def test_the_pace_is_that_of_400_000_questions_a_month():
     assert SECONDS_APART == pytest.approx(6.48)
+
+
+def test_the_run_stops_if_the_explicit_cache_is_quietly_refused():
+    check_it_works(SimpleNamespace(replies={"a": [reply(4700)] * 19, "b": [reply(0)]}))
+    with pytest.raises(RuntimeError, match="0% of explicit"):
+        check_it_works(SimpleNamespace(replies={"a": [reply(0)] * 20}))

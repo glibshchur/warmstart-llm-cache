@@ -1,12 +1,17 @@
 {
-  "recording": "baseline-main.jsonl",
+  "recordings": [
+    "baseline-main.jsonl",
+    "prefix-main-explicit.jsonl"
+  ],
   "lookup": {
-    "p50_ms": 0.2838335931301117,
-    "p95_ms": 0.436415895819664
+    "p50_ms": 0.27758441865444183,
+    "p95_ms": 0.4487093538045883
   },
   "usd a month": {
     "no cache": 648.00096,
-    "exact": 557.19172
+    "exact": 557.19172,
+    "prefix": 111.48933600000001,
+    "exact+prefix": 94.7028
   },
   "layers": {
     "no cache": {
@@ -27,8 +32,8 @@
       },
       "hits_by_layer": {},
       "usd": 1.6200024,
-      "p50_ms": 587.3615425080061,
-      "p95_ms": 970.3970840200782
+      "p50_ms": 587.3614586889744,
+      "p95_ms": 970.3969592228532
     },
     "exact": {
       "requests": 1000,
@@ -50,8 +55,52 @@
         "exact": 143
       },
       "usd": 1.3929793,
-      "p50_ms": 568.0708326399326,
-      "p95_ms": 948.1106270104647
+      "p50_ms": 568.1171668693423,
+      "p95_ms": 948.2550006359816
+    },
+    "prefix": {
+      "requests": 1000,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "hit_rate_last_quarter": 0.0,
+      "wrong": 0,
+      "leaks": 0,
+      "false_hit_rate": null,
+      "distinct_pairs": 0,
+      "distinct_bad_pairs": 0,
+      "false_hit_rate_below": null,
+      "hits_by_bucket": {
+        "common": 0.0,
+        "customer": 0.0,
+        "tail": 0.0
+      },
+      "hits_by_layer": {},
+      "usd": 0.27005824,
+      "p50_ms": 653.1938333064318,
+      "p95_ms": 1132.160833105445
+    },
+    "exact+prefix": {
+      "requests": 1000,
+      "hits": 144,
+      "hit_rate": 0.144,
+      "hit_rate_last_quarter": 0.22,
+      "wrong": 4,
+      "leaks": 0,
+      "false_hit_rate": 0.027777777777777776,
+      "distinct_pairs": 54,
+      "distinct_bad_pairs": 1,
+      "false_hit_rate_below": 0.08486195988423315,
+      "hits_by_bucket": {
+        "common": 0.3626943005181347,
+        "customer": 0.018957345971563982,
+        "tail": 0.0
+      },
+      "hits_by_layer": {
+        "exact": 144
+      },
+      "usd": 0.2280919,
+      "p50_ms": 633.2124583423138,
+      "p95_ms": 1114.071499556303
     }
   },
   "twins": {
@@ -63,6 +112,20 @@
       "fooled_by": []
     },
     "exact": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
+    },
+    "prefix": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
+    },
+    "exact+prefix": {
       "fooled": 0,
       "lookalikes": 30,
       "reused": 0,

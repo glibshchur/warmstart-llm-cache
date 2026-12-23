@@ -4,7 +4,7 @@
 few questions in different words, and each one pays full price for a model to answer again. A
 cache fixes that, but a careless one gives a customer the wrong answer, or somebody else's.
 
-**Result.** The baseline and the first layer are measured. The table below fills in from committed
+**Result.** The baseline and two of the three layers are measured. The table below fills in from committed
 run records.
 
 **Recommendation.** Pending the measurements.
@@ -17,17 +17,17 @@ production. [docs/DATASET.md](docs/DATASET.md) says where every question and lab
 
 ## Results
 
-Two of the four setups are measured: 1,000 questions to Gemini 3.5 Flash-Lite, with no cache and
-with the exact-match layer.
+Two of the three layers are measured, on 1,000 questions to Gemini 3.5 Flash-Lite.
 
-| | No cache | Exact match |
-|---|---|---|
-| Replies from the cache | 0% | 14.3% |
-| Cost of 1,000 questions | $1.62 | $1.39 |
-| Cost of 400,000 a month | about $650 | about $560 |
-| Typical wait (p50) | 0.59 s | 0.57 s |
-| Slow replies (p95) | 0.97 s | 0.95 s |
-| Wrong replies from the cache | 0 | 3 of 143 |
+| | No cache | Exact match | Prefix cache | Both |
+|---|---|---|---|---|
+| Replies from our cache | 0% | 14.3% | 0% | 14.4% |
+| Cost of 1,000 questions | $1.62 | $1.39 | $0.27 | $0.23 |
+| Cost of 400,000 a month | about $650 | about $560 | about $110 | about $95 |
+| Wrong replies from our cache | 0 | 3 of 143 | 0 | 4 of 144 |
+
+The exact layer hardly changes the typical wait of 0.59 s. The prefix cache makes it about 0.08 s
+longer, measured side by side on 200 questions.
 
 ## Quick start
 

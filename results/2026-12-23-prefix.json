@@ -1,0 +1,68 @@
+{
+  "same questions, three ways": {
+    "none": {
+      "replies": 200,
+      "got the discount": 0.0,
+      "input tokens read from the cache": 0.0,
+      "usd per 1,000": 1.5431285000000001,
+      "p50_ms": 584.8967097699642,
+      "p95_ms": 839.36916757375
+    },
+    "automatic": {
+      "replies": 200,
+      "got the discount": 0.35,
+      "input tokens read from the cache": 0.20363219998715312,
+      "usd per 1,000": 1.26747885,
+      "p50_ms": 598.0589585378766,
+      "p95_ms": 891.4694162085652
+    },
+    "explicit": {
+      "replies": 200,
+      "got the discount": 1.0,
+      "input tokens read from the cache": 0.9682060149900641,
+      "usd per 1,000": 0.252652,
+      "p50_ms": 661.42304148525,
+      "p95_ms": 998.9685835316777
+    }
+  },
+  "change in ms against none, 95% range": {
+    "automatic": {
+      "p50": [
+        -0.01416374645020091,
+        0.06291898603884016
+      ],
+      "p95": [
+        -0.040568176739459894,
+        0.17850910169633583
+      ]
+    },
+    "explicit": {
+      "p50": [
+        0.08835892224071351,
+        0.18937932334442364
+      ],
+      "p95": [
+        0.08165539564293978,
+        0.518610014363245
+      ]
+    }
+  },
+  "automatic at the pace of real traffic": {
+    "replies": 50,
+    "got the discount": 0.24,
+    "input tokens read from the cache": 0.1331097839566608,
+    "usd per 1,000": 1.3599139999999998,
+    "p50_ms": 644.6076668798923,
+    "p95_ms": 820.6729153171182
+  },
+  "used for the full run": "explicit",
+  "full run": {
+    "replies": 1049,
+    "got the discount": 1.0,
+    "input tokens read from the cache": 0.9683021702682274,
+    "usd per 1,000": 0.25811988560533844,
+    "p50_ms": 646.6287085786462,
+    "p95_ms": 842.9937493056059
+  },
+  "usd for creating and renting": 0.002212908912972609
+}
