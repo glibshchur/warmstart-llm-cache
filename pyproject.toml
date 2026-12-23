@@ -9,6 +9,7 @@ authors = [{ name = "Glib Shchur" }]
 # Dependencies arrive with the step that needs them, so the history shows why
 # each one is here.
 dependencies = [
+    "google-genai>=3.12.0",
     "pydantic>=2.7",
     "pyyaml>=6.0.5",
 ]

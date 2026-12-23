@@ -11,18 +11,19 @@ customer-leak tests exist before the layers they judge.
 | 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
 | 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | done |
 | 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | done |
-| 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$12 | |
+| 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$1.70 | built and tested; paid run not made yet |
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
-| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$2.50 | |
+| 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
 | 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
-| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$2.50 | |
+| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$1 | |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
 
-The total is about $26, with a $40 hard stop in code. It assumes 4,000 tokens of instructions and
-180-token answers. The estimate is checked again before each paid run.
+The total is about $13, with a $40 hard stop in code. The baseline price uses the measured prompt
+(4,795 tokens of instructions, about 105 for the question and customer record) and a guess of 80
+tokens per reply. The estimate is checked again before each paid run.
 
 ## What must be true at the end
 
@@ -42,10 +43,31 @@ Each entry: what was chosen, what was given up, and what would change the decisi
 versions so CI tests what was committed. Given up: TypeScript. Would change if this had to live
 inside a Node storefront.
 
-**Anthropic Sonnet 5.6 answers, Gemini judges.** Anthropic lets us mark what to cache and reports
-the tokens written and read, so the saving can be read off the bill instead of inferred. Its
-minimum is 512 tokens. The judge comes from another provider, because a model shouldn't grade its
-own family's answers. Given up: one key and one bill. (Provider docs checked 2026-12-22.)
+**Gemini 3.5 Flash-Lite answers, Gemini 3.8 Flash judges.** One key covers both, and Flash-Lite
+is a realistic price for simple support questions ($0.30 in, $2.50 out per million tokens). Given
+up, against the first plan of Anthropic for the answers:
+
+- A judge from another company. Both models are Google's and may share blind spots, so the check
+  against labels made by hand matters more.
+- A provider cache that starts at 512 tokens. Gemini's starts at 4,096. Our prompt is 4,795, so it
+  qualifies, but trimming about 700 tokens would silently switch it off.
+- A guaranteed discount. Gemini's automatic cache promises nothing; a cache created by hand does,
+  for a small storage fee. Step 6 compares the two.
+
+(Provider docs checked 2026-12-23.)
+
+**The baseline breaks Gemini's cache on purpose (step 3).** Gemini reuses the start of recent
+prompts by itself and has no off switch, so a plain "no cache" run would already hold a discount.
+Each baseline prompt starts with a random marker, and the run stops if any cached token is
+reported. Given up: about 25 extra tokens a question, well under 1% of the cost.
+
+**Replies are recorded once and replayed for free (step 3).** Later steps reuse the same replies,
+prices and times, so two caches are compared on identical answers. A question that comes up three
+times is recorded three times, because the spread in speed is part of p95. Given up: seeing the
+provider slow down or speed up between runs, so step 6 repeats part of the baseline to check.
+
+**Today's date stays out of the shared prompt (step 3).** A provider can only reuse the start of a
+prompt. A date at the top would empty that cache every night, so it goes with the customer record.
 
 **Customer questions never touch the shared cache.** Putting the customer's tier in the key is not
 enough: two customers in the same tier can both ask "where is my order?". So those questions take

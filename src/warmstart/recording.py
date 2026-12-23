@@ -1,0 +1,136 @@
+"""Pay for each reply once, keep it, and play it back for free.
+
+Format: JSON Lines. The first line holds the settings, then one line per reply, written as it
+arrives, so a run that stops halfway keeps what it paid for and can carry on from there.
+
+A question that comes up three times is asked and recorded three times. The three calls take
+different lengths of time, and that spread is part of what p95 measures.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import Counter, defaultdict, deque
+from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from pathlib import Path
+from threading import Event, Lock
+
+from warmstart.client import (
+    Finish,
+    ModelClient,
+    ModelReply,
+    ModelRequest,
+    Settings,
+    SpendLimit,
+    price_for,
+)
+from warmstart.replay import ModelAnswer
+from warmstart.traffic import Ask
+
+
+class NotRecorded(LookupError):
+    pass
+
+
+class PrefixCacheUsed(RuntimeError):
+    """The no-cache run got a discount from the provider's cache, so it isn't a baseline."""
+
+
+class Recording:
+    def __init__(self, path: Path, settings: Settings, *, prefix_cache: bool):
+        self.path, self.settings = path, settings
+        self.replies: dict[str, list[ModelReply]] = defaultdict(list)
+        self._lock = Lock()
+        header = {"settings": asdict(settings), "prefix_cache": prefix_cache}
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(header) + "\n")
+            return
+        first, *lines = path.read_text().splitlines()
+        if json.loads(first) != header:
+            raise ValueError(f"{path} was recorded with other settings: {first}")
+        for line in map(json.loads, lines):
+            fields = {k: v for k, v in line.items() if k not in ("key", "prompt")}
+            fields["finish"] = Finish(fields["finish"])
+            self.replies[line["key"]].append(ModelReply(**fields))
+
+    def add(self, request: ModelRequest, reply: ModelReply) -> None:
+        key = request.key(self.settings)
+        with self._lock, self.path.open("a") as file:
+            # The prompt is kept so a person can read the file. The system prompt is in the key.
+            file.write(json.dumps({"key": key, "prompt": request.prompt, **asdict(reply)}) + "\n")
+            self.replies[key].append(reply)
+
+    @property
+    def usd(self) -> float:
+        price = price_for(self.settings.model)
+        return sum(price.usd(r) for found in self.replies.values() for r in found)
+
+    def missing(self, requests: Sequence[ModelRequest]) -> list[ModelRequest]:
+        """The calls still to make: each request as often as it's asked, less what is here."""
+        have = Counter({key: len(found) for key, found in self.replies.items()})
+        todo = []
+        for request in requests:
+            key = request.key(self.settings)
+            if have[key]:
+                have[key] -= 1
+            else:
+                todo.append(request)
+        return todo
+
+
+def record(
+    requests: Sequence[ModelRequest],
+    client: ModelClient,
+    recording: Recording,
+    limit: SpendLimit,
+    *,
+    workers: int = 8,
+    allow_cached: bool,
+) -> None:
+    """Make the missing calls, several at a time, and stop everything at the first problem."""
+    price = price_for(client.settings.model)
+    stop = Event()
+
+    def call(request: ModelRequest) -> None:
+        if stop.is_set():
+            return
+        try:
+            held = price.most(request, client.settings)
+            limit.hold(held)
+            cost = held  # a call that fails is counted at its most, in case it was billed
+            try:
+                reply = client.generate(request)
+                cost = price.usd(reply)
+            finally:
+                limit.settle(held, cost)
+            recording.add(request, reply)
+            if reply.cached_tokens and not allow_cached:
+                raise PrefixCacheUsed(f"{reply.cached_tokens} tokens came from Gemini's cache")
+        except BaseException:
+            stop.set()
+            raise
+
+    with ThreadPoolExecutor(workers) as pool:
+        futures = [pool.submit(call, r) for r in recording.missing(requests)]
+    for future in futures:
+        future.result()
+
+
+class RecordedModel:
+    """Plays a recording back through the replay harness. It has no way to call a model."""
+
+    def __init__(self, recording: Recording, request_for: Callable[[Ask], ModelRequest]):
+        self._settings = recording.settings
+        self._price = price_for(recording.settings.model)
+        self._request_for = request_for
+        self._left = {key: deque(found) for key, found in recording.replies.items()}
+
+    def answer(self, ask: Ask) -> ModelAnswer:
+        left = self._left.get(self._request_for(ask).key(self._settings))
+        if not left:
+            raise NotRecorded(f"No recorded reply left for {ask}")
+        reply = left.popleft()
+        return ModelAnswer(reply.text, self._price.usd(reply), reply.ms)
