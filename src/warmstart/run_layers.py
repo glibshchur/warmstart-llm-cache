@@ -13,6 +13,8 @@ from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
+from redis import Redis
+
 from warmstart.baseline import MONTHLY, RECORDINGS
 from warmstart.client import Settings, price_for
 from warmstart.exact import ExactCache, connect
@@ -44,6 +46,20 @@ class Timed:
 
     def save(self, ask: Ask, reply) -> None:
         self.cache.save(ask, reply)
+
+
+def clean_up(redis: Redis, space: str) -> None:
+    """Remove what one run put in Redis, and nothing else."""
+    for index in redis.execute_command("FT._LIST"):
+        if index.startswith(space):
+            redis.ft(index).dropindex()
+    for key in redis.scan_iter(f"{space}:*"):
+        redis.delete(key)
+
+
+def monthly_rent() -> float:
+    """What keeping the explicit prefix cache costs."""
+    return PREFIX_TOKENS * price_for(Settings().model).storage_hour * HOURS_A_MONTH / 1e6
 
 
 def wrong_hits(rows: list[Row]) -> list[str]:
@@ -106,11 +122,7 @@ def main() -> None:
         twins |= {"prefix": twins["no cache"], "exact+prefix": twins["exact"]}
         twins["exact+semantic"] = twins["all three"]
     finally:
-        for index in redis.execute_command("FT._LIST"):
-            if index.startswith(space):
-                redis.ft(index).dropindex()
-        for key in redis.scan_iter(f"{space}:*"):
-            redis.delete(key)
+        clean_up(redis, space)
 
     summaries = {name: summarize(rows) for name, rows in found.items()}
     print(HEADER)
@@ -120,7 +132,7 @@ def main() -> None:
         name: {"p50_ms": percentile(ms, 0.5), "p95_ms": percentile(ms, 0.95)}
         for name, ms in (("exact", timed.ms), ("exact and semantic", timed_layers.ms))
     }
-    rent = PREFIX_TOKENS * price_for(settings.model).storage_hour * HOURS_A_MONTH / 1e6
+    rent = monthly_rent()
     monthly = {
         n: s.usd / s.requests * MONTHLY + (rent if "prefix" in n or n == "all three" else 0)
         for n, s in summaries.items()

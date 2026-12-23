@@ -1,0 +1,387 @@
+{
+  "mixes": {
+    "main": {
+      "no cache": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 641.0819759999999,
+        "p50_ms": 588.5895751416683,
+        "p95_ms": 909.8986584693193
+      },
+      "prefix": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 110.9230048,
+        "p50_ms": 650.8369583636522,
+        "p95_ms": 1017.36572496593
+      },
+      "exact+prefix": {
+        "hit rate": 0.148,
+        "hit rate, lowest and highest run": [
+          0.126,
+          0.168
+        ],
+        "hits by layer": {
+          "exact": 740,
+          "semantic": 0
+        },
+        "hits": 740,
+        "hit rate by kind of question": {
+          "common": 0.3704512818929313,
+          "customer": 0.004853652146990879,
+          "tail": 0.0
+        },
+        "wrong": 5,
+        "leaks": 0,
+        "usd a month": 93.56310080000002,
+        "p50_ms": 630.0843087956309,
+        "p95_ms": 1010.6443751603365
+      },
+      "all three": {
+        "hit rate": 0.2062,
+        "hit rate, lowest and highest run": [
+          0.187,
+          0.219
+        ],
+        "hits by layer": {
+          "exact": 619,
+          "semantic": 412
+        },
+        "hits": 1031,
+        "hit rate by kind of question": {
+          "common": 0.5175653086567374,
+          "customer": 0.004853652146990879,
+          "tail": 0.0
+        },
+        "wrong": 5,
+        "leaks": 0,
+        "usd a month": 86.72356,
+        "p50_ms": 620.1227663084865,
+        "p95_ms": 1008.9652581140399
+      }
+    },
+    "fewer-repeats": {
+      "no cache": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 630.33976,
+        "p50_ms": 577.3880084976554,
+        "p95_ms": 842.2153746709228
+      },
+      "prefix": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 106.56815040000001,
+        "p50_ms": 646.2379748001695,
+        "p95_ms": 913.5484997183084
+      },
+      "exact+prefix": {
+        "hit rate": 0.056,
+        "hit rate, lowest and highest run": [
+          0.053,
+          0.058
+        ],
+        "hits by layer": {
+          "exact": 280,
+          "semantic": 0
+        },
+        "hits": 280,
+        "hit rate by kind of question": {
+          "common": 0.1949801478732769,
+          "customer": 0.00792601947815218,
+          "tail": 0.008247321833955388
+        },
+        "wrong": 8,
+        "leaks": 0,
+        "usd a month": 100.2900864,
+        "p50_ms": 638.8011746108532,
+        "p95_ms": 904.4441496953368
+      },
+      "all three": {
+        "hit rate": 0.0964,
+        "hit rate, lowest and highest run": [
+          0.087,
+          0.103
+        ],
+        "hits by layer": {
+          "exact": 258,
+          "semantic": 224
+        },
+        "hits": 482,
+        "hit rate by kind of question": {
+          "common": 0.35148612923141626,
+          "customer": 0.00792601947815218,
+          "tail": 0.008972425936310664
+        },
+        "wrong": 8,
+        "leaks": 0,
+        "usd a month": 95.55811200000001,
+        "p50_ms": 635.1631501689553,
+        "p95_ms": 896.1159082129598
+      }
+    },
+    "more-repeats": {
+      "no cache": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 648.00964,
+        "p50_ms": 592.8826916962862,
+        "p95_ms": 952.414683252573
+      },
+      "prefix": {
+        "hit rate": 0.0,
+        "hit rate, lowest and highest run": [
+          0.0,
+          0.0
+        ],
+        "hits by layer": {
+          "exact": 0,
+          "semantic": 0
+        },
+        "hits": 0,
+        "hit rate by kind of question": {
+          "common": 0.0,
+          "customer": 0.0,
+          "tail": 0.0
+        },
+        "wrong": 0,
+        "leaks": 0,
+        "usd a month": 114.320688,
+        "p50_ms": 658.5084080696106,
+        "p95_ms": 1068.2419832795858
+      },
+      "exact+prefix": {
+        "hit rate": 0.3182,
+        "hit rate, lowest and highest run": [
+          0.308,
+          0.33
+        ],
+        "hits by layer": {
+          "exact": 1591,
+          "semantic": 0
+        },
+        "hits": 1591,
+        "hit rate by kind of question": {
+          "common": 0.5770083434020338,
+          "customer": 0.013217266122320444,
+          "tail": 0.0
+        },
+        "wrong": 14,
+        "leaks": 0,
+        "usd a month": 77.31861280000001,
+        "p50_ms": 595.8321169018745,
+        "p95_ms": 1029.9382913857698
+      },
+      "all three": {
+        "hit rate": 0.3728,
+        "hit rate, lowest and highest run": [
+          0.361,
+          0.386
+        ],
+        "hits by layer": {
+          "exact": 1392,
+          "semantic": 472
+        },
+        "hits": 1864,
+        "hit rate by kind of question": {
+          "common": 0.6769570611510777,
+          "customer": 0.013217266122320444,
+          "tail": 0.0
+        },
+        "wrong": 14,
+        "leaks": 0,
+        "usd a month": 70.91108320000001,
+        "p50_ms": 581.0350419953465,
+        "p95_ms": 1022.9187415912747
+      }
+    }
+  },
+  "a full day of the main mix": {
+    "hit rate": 0.6117902947573689,
+    "hit rate, lowest and highest run": [
+      0.6117902947573689,
+      0.6117902947573689
+    ],
+    "hits by layer": {
+      "exact": 6421,
+      "semantic": 1736
+    },
+    "hits": 8157,
+    "hit rate by kind of question": {
+      "common": 0.8430243715217809,
+      "customer": 0.02365988909426987,
+      "tail": 0.6830348901606055
+    },
+    "wrong": 64,
+    "leaks": 0,
+    "usd a month": 45.23071111677792,
+    "p50_ms": 0.6365831941366196,
+    "p95_ms": 838.0551245063543,
+    "hit rate if rare questions never repeated": 0.3342833570839271
+  },
+  "estimate for the recorded questions": {
+    "no cache": {
+      "hit rate": 0.0,
+      "hit rate, lowest and highest run": [
+        0.0,
+        0.0
+      ],
+      "hits by layer": {
+        "exact": 0,
+        "semantic": 0
+      },
+      "hits": 0,
+      "hit rate by kind of question": {
+        "common": 0.0,
+        "customer": 0.0,
+        "tail": 0.0
+      },
+      "wrong": 0,
+      "leaks": 0,
+      "usd a month": 647.28604,
+      "p50_ms": 587.2050011530519,
+      "p95_ms": 965.4689989984035
+    },
+    "prefix": {
+      "hit rate": 0.0,
+      "hit rate, lowest and highest run": [
+        0.0,
+        0.0
+      ],
+      "hits by layer": {
+        "exact": 0,
+        "semantic": 0
+      },
+      "hits": 0,
+      "hit rate by kind of question": {
+        "common": 0.0,
+        "customer": 0.0,
+        "tail": 0.0
+      },
+      "wrong": 0,
+      "leaks": 0,
+      "usd a month": 111.55899199999999,
+      "p50_ms": 653.3818757161498,
+      "p95_ms": 1047.3124561831355
+    },
+    "exact+prefix": {
+      "hit rate": 0.143,
+      "hit rate, lowest and highest run": [
+        0.143,
+        0.143
+      ],
+      "hits by layer": {
+        "exact": 143,
+        "semantic": 0
+      },
+      "hits": 143,
+      "hit rate by kind of question": {
+        "common": 0.3626943005181347,
+        "customer": 0.014218009478672985,
+        "tail": 0.0
+      },
+      "wrong": 3,
+      "leaks": 0,
+      "usd a month": 94.382104,
+      "p50_ms": 629.4192913919687,
+      "p95_ms": 1047.3422482609749
+    },
+    "all three": {
+      "hit rate": 0.206,
+      "hit rate, lowest and highest run": [
+        0.206,
+        0.206
+      ],
+      "hits by layer": {
+        "exact": 116,
+        "semantic": 90
+      },
+      "hits": 206,
+      "hit rate by kind of question": {
+        "common": 0.5259067357512953,
+        "customer": 0.014218009478672985,
+        "tail": 0.0
+      },
+      "wrong": 3,
+      "leaks": 0,
+      "usd a month": 87.218776,
+      "p50_ms": 617.1415830031037,
+      "p95_ms": 1047.3661655560136
+    }
+  }
+}

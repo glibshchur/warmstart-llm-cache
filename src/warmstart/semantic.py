@@ -52,6 +52,9 @@ class Embedder:
         """One row each, all of length 1, so multiplying two rows gives their similarity."""
         return np.array(list(self._model.embed(texts, batch_size=32)), dtype=np.float32)
 
+    def forget(self) -> None:
+        self._one.cache_clear()
+
     def __call__(self, text: str) -> np.ndarray:
         return self._one(text)
 

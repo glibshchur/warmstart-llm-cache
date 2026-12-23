@@ -20,6 +20,8 @@ from warmstart.key import versions_of
 from warmstart.prompt import Knowledge, load_knowledge
 from warmstart.replay import replay
 from warmstart.routed import RoutedCache
+from warmstart.run_layers import clean_up
+from warmstart.semantic import Embedder, Layers, SemanticCache
 from warmstart.traffic import make_traffic
 
 COUNT, HALFWAY, WINDOW = 1000, 500, 100
@@ -45,7 +47,7 @@ def changes(s: Settings, k: Knowledge) -> dict[str, tuple[Settings, Knowledge]]:
     }
 
 
-def run(redis, after: tuple[Settings, Knowledge], *, watching: bool) -> dict:
+def run(redis, embed, after: tuple[Settings, Knowledge], *, watching: bool) -> dict:
     before = (Settings(), load_knowledge())
     now, asked = [before], [0]
 
@@ -59,19 +61,19 @@ def run(redis, after: tuple[Settings, Knowledge], *, watching: bool) -> dict:
     space = f"run-{uuid4().hex}"
     current = (lambda: versions_of(*now[0])) if watching else (lambda: versions_of(*before))
     try:
-        cache = Halfway(ExactCache(redis, current, namespace=space))
+        exact = ExactCache(redis, current, namespace=space)
+        cache = Halfway(Layers(exact, SemanticCache(redis, current, embed, namespace=space)))
         rows = replay(make_traffic(COUNT), cache, EchoModel(lambda: now[0]))
     finally:
-        for key in redis.scan_iter(f"{space}:*"):
-            redis.delete(key)
+        clean_up(redis, space)
+    old = [r for r in rows[HALFWAY:] if r.saved_from is not None and r.saved_from < HALFWAY]
     hits = [r.saved_from is not None for r in rows]
     return {
         "hits in the 100 before": sum(hits[HALFWAY - WINDOW : HALFWAY]),
         "hits in the 100 after": sum(hits[HALFWAY : HALFWAY + WINDOW]),
         "hits in the last 100": sum(hits[-WINDOW:]),
-        "old replies used": sum(
-            r.saved_from is not None and r.saved_from < HALFWAY for r in rows[HALFWAY:]
-        ),
+        "old replies used, exact": sum(r.layer == "exact" for r in old),
+        "old replies used, semantic": sum(r.layer == "semantic" for r in old),
     }
 
 
@@ -79,18 +81,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--save", action="store_true", help="write a dated file to results/")
     args = parser.parse_args()
-    redis = connect()
+    redis, embed = connect(), Embedder()
     redis.ping()
     options = changes(Settings(), load_knowledge())
-    found = {name: run(redis, after, watching=True) for name, after in options.items()}
+    found = {name: run(redis, embed, after, watching=True) for name, after in options.items()}
     # The control: the same policy change with a cache that doesn't look at versions.
-    found["a policy, versions ignored"] = run(redis, options["a policy"], watching=False)
-    print(f"{'what changes halfway':<30}{'before':>8}{'after':>8}{'end':>8}{'old used':>10}")
+    found["a policy, versions ignored"] = run(redis, embed, options["a policy"], watching=False)
+    print(
+        f"{'what changes halfway':<30}{'before':>8}{'after':>8}{'end':>8}"
+        f"{'old exact':>11}{'old semantic':>14}"
+    )
     for name, counts in found.items():
-        before, after, end, old = counts.values()
-        print(f"{name:<30}{before:>8}{after:>8}{end:>8}{old:>10}")
+        before, after, end, exact, semantic = counts.values()
+        print(f"{name:<30}{before:>8}{after:>8}{end:>8}{exact:>11}{semantic:>14}")
     print("\nbefore, after, end   hits in the 100 questions before the change, after it, and last")
-    print("old used             replies written before the change and handed out after it")
+    print(
+        "old                  replies written before the change and handed out after it, by layer"
+    )
     if args.save:
         path = Path("results") / f"{date.today()}-invalidation.json"
         path.write_text(json.dumps(found, indent=2) + "\n")

@@ -17,7 +17,7 @@ customer-leak tests exist before the layers they judge.
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | $0.96 spent | done |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | done |
 | 8 | False hit rate | A judge model on 800 semantic hits, checked by a second judge model | Proves "under 1%" rather than asserting it. | $0 | done |
-| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | |
+| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | done |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
 
@@ -201,6 +201,28 @@ the store sells something new. At this volume, on this model, that is a close ca
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
+
+**Other traffic mixes are estimated, not recorded (step 9).** Paid replies exist only for the main mix.
+The real layers count the hits in every mix. Cost and wait are borrowed, for each question, from a
+recorded question of the same kind. Checked on the recorded questions, the estimate gave 20.6% hits
+against a real 20.7%, $87 a month against $87, and a p50 of 617 ms against 622. Its p95 came out
+about 5% to 8% low, so p95 is reported only for the recorded mix. Given up: measured cost and speed for
+two of the three mixes. Would change with a budget of about $1 more.
+
+**The saving barely depends on the mix, the speed does (step 9).** From fewest to most repeats the bill
+goes from about $96 to $71, against about $640 without caching. That is because the prefix cache helps
+on every question, repeated or not. The typical wait only drops below the no-cache one at about 37%
+hits, where our own replies make up for the slower prefix cache.
+
+**1,000 questions understate the hit rate (step 9).** They are under two hours of traffic, from an
+empty cache. A full day of 13,333 gave 61%, but that is too good: the bank has 536 rare answers, so
+each came round about ten times. Counting every rare question as a miss leaves 33%. That is the
+figure to quote, and it still leans on a limited number of wordings for common questions.
+
+**Every kind of change empties both layers (step 9).** A policy, one word of the prompt, one item
+selling out or a model setting: no old reply was used afterwards. A reindex with the same content
+kept all of them. The control ignores versions and used 132 old replies. The provider's cache is
+filed under a fingerprint of the same instructions, so it is replaced as well.
 
 **The false hit rate is under 1%, on the second way of asking (step 8).** Judges saw the store's
 policies and shuffled items, and weren't told which came from the cache or that some were planted.

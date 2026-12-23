@@ -190,3 +190,15 @@ def test_no_customers_details_are_ever_stored_or_reused(redis, namespace, embed)
     for customer in load_store().customers:
         for detail in (customer.name, customer.email, customer.address, customer.order.id):
             assert detail not in saved
+
+
+def test_forgetting_makes_the_next_run_pay_for_embedding_again(embed, monkeypatch):
+    calls, many = [], embed.many
+    monkeypatch.setattr(embed, "many", lambda texts: calls.append(texts) or many(texts))
+    embed.forget()
+    embed("Do you ship to Canada?")
+    embed("Do you ship to Canada?")
+    assert len(calls) == 1
+    embed.forget()
+    embed("Do you ship to Canada?")
+    assert len(calls) == 2

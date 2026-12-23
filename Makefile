@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router curve layers invalidation judge label baseline-price baseline prefix-price prefix needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router curve layers mixes invalidation judge label baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -9,6 +9,7 @@ help:
 	@echo "make router    score the router on the tuning questions (no API keys)"
 	@echo "make curve     how often a match by meaning is right, at each threshold (no API keys)"
 	@echo "make layers    replay the recorded baseline through the cache layers (needs Redis)"
+	@echo "make mixes     all layers on three traffic mixes, partly estimated (needs Redis, a minute or two)"
 	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make judge     score the judges' verdicts on 800 semantic hits (no API keys)"
 	@echo "make label     make the page for labelling 100 of them by hand"
@@ -52,6 +53,9 @@ curve:
 
 layers:
 	uv run python -m warmstart.run_layers
+
+mixes:
+	uv run python -m warmstart.run_mixes
 
 invalidation:
 	uv run python -m warmstart.run_invalidation

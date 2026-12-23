@@ -21,14 +21,36 @@ production. [docs/DATASET.md](docs/DATASET.md) says where every question and lab
 
 | | No cache | Prefix cache | + exact match | + semantic match |
 |---|---|---|---|---|
-| Replies from our cache | 0% | 0% | 14.4% | 20.7% |
-| Cost of 1,000 questions | $1.62 | $0.27 | $0.23 | $0.21 |
-| Cost of 400,000 a month | about $650 | about $110 | about $95 | about $87 |
+| Hit rate: replies from our cache | 0% | 0% | 14.4% | 20.7% |
+| Cost of 400,000 questions a month | $648 | $111 (−83%) | $95 (−85%) | $87 (−87%) |
+| Typical wait (p50) | 0.59 s | 0.65 s (+11%) | 0.63 s (+8%) | 0.62 s (+6%) |
+| Slow replies (p95) | 0.97 s | 1.13 s (+17%) | 1.11 s (+15%) | 1.11 s (+14%) |
 | Wrong replies from our cache | 0 | 0 | 4 of 144 | 4 of 207 |
+| Replies that leaked a customer's details | 0 | 0 | 0 | 0 |
+
+**Caching made this assistant much cheaper, not faster.** The prefix cache does most of the saving
+and adds about 0.08 s to a typical reply. That was measured side by side on 200 questions, because
+the first column here was recorded 40 minutes before the others.
 
 All four wrong replies are one mistyped question, reused by the exact layer. The semantic layer
-made none in 90. The prefix cache makes a typical reply about 0.08 s longer, measured side by side
-on 200 questions. The semantic layer adds about 3 ms to every question it can't answer.
+made none in 90. It adds about 3 ms to every question it can't answer.
+
+**The hit rate depends on how often customers repeat themselves,** and our traffic pattern is an
+assumption. Averages of five runs of 1,000 questions, with all layers on. Hits are counted; cost and
+wait are estimated from the recorded replies.
+
+| Traffic | Hit rate | Cost a month | Typical wait, against no cache |
+|---|---|---|---|
+| Fewer repeats | 9.6% | about $96 | about 10% longer |
+| Main mix | 20.6% | about $87 | about 5% longer |
+| More repeats | 37.3% | about $71 | about 2% shorter |
+
+Each run starts with an empty cache and covers under two hours of traffic. Over a full day of the
+main mix the hit rate reaches at least 33%, counting every rare question as a miss.
+
+**Changing one word of the system prompt empties the cache.** With the change made halfway through
+1,000 questions, no reply written before it was used after it, in either layer. Without the version
+check, a policy change let 132 old replies through.
 
 ## Quick start
 
