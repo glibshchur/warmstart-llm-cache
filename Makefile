@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router curve layers mixes invalidation dashboard judge label baseline-price baseline prefix-price prefix needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router curve layers mixes invalidation dashboard chart judge label baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -12,6 +12,7 @@ help:
 	@echo "make mixes     all layers on three traffic mixes, partly estimated (needs Redis, a minute or two)"
 	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make dashboard   make docs/dashboard.html, the page for a support lead (needs Redis)"
+	@echo "make chart     redraw docs/images/precision-curve.svg from its results file"
 	@echo "make judge     score the judges' verdicts on 800 semantic hits (no API keys)"
 	@echo "make label     make the page for labelling 100 of them by hand"
 	@echo "make baseline-price   what the no-cache run would cost (needs a key, spends nothing)"
@@ -63,6 +64,9 @@ invalidation:
 
 dashboard:
 	uv run python -m warmstart.run_dashboard
+
+chart:
+	uv run python -m warmstart.run_chart
 
 judge:
 	uv run python -m warmstart.run_judge

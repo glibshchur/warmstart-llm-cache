@@ -19,7 +19,7 @@ customer-leak tests exist before the layers they judge.
 | 8 | False hit rate | A judge model on 800 semantic hits, checked by a second judge model | Proves "under 1%" rather than asserting it. | $0 | done |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | done |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | done |
-| 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
+| 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | done |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -102,8 +102,8 @@ about 7%, on 32 calls each. Every cache is compared on the same recorded times, 
 "before" speed slightly and not the comparison.
 
 **A p95 change under about 10% is noise (step 3).** Two baseline runs about 35 minutes apart gave a
-p50 of 0.58 and 0.59 seconds, but a p95 of 1.08 and 0.97. Nothing but a little prompt wording differed.
-So only a clearly larger change in p95 is reported as one.
+p50 of 0.58 and 0.59 seconds, but a p95 of 1.08 and 0.97. Nothing but a little prompt wording
+differed. So only a clearly larger change in p95 is reported as one.
 
 **The baseline model makes mistakes of its own (step 3).** Of 577 general replies with a number in
 the answer key, 532 held every one of them. Most of the other 45 were shorter answers, but some were
@@ -126,13 +126,13 @@ edit didn't affect. Any change empties everything that depended on it.
 
 **Automatic or explicit prefix cache: decided by a rule set before the run (step 6).** Gemini gives
 the same 90% discount either way. The automatic cache needs no code and no rent but promises
-nothing. The explicit one is guaranteed while we rent it, about $3.50 a month. So the automatic one is
-used only if it remembers at least 95% of the time at the pace of real traffic, one question every
-6.5 seconds. A fast test would flatter it. Given up with the explicit one: Gemini 4 models, which
-only have the automatic kind, and about a hundred lines that create, renew and replace it.
+nothing. The explicit one is guaranteed while we rent it, about $3.50 a month. So the automatic one
+is used only if it remembers at least 95% of the time at the pace of real traffic, one question
+every 6.5 seconds. A fast test would flatter it. Given up with the explicit one: Gemini 4 models,
+which only have the automatic kind, and about a hundred lines that create, renew and replace it.
 
-**The explicit prefix cache is used: far cheaper, slightly slower (step 6).** 200 questions, each asked
-all three ways in rotating blocks:
+**The explicit prefix cache is used: far cheaper, slightly slower (step 6).** 200 questions, each
+asked all three ways in rotating blocks:
 
 | | None | Automatic | Explicit |
 |---|---|---|---|
@@ -146,12 +146,12 @@ At the pace of real traffic the automatic kind remembered only 24% of the time, 
 
 The explicit cache adds about 76 ms to a typical reply. It was slower in all ten blocks. With 95%
 confidence the p50 is 9% to 19% higher and the p95 8% to 52% higher. We expected it to be faster.
-Given up: that time, for a bill of $111 a month instead of $648, rent included. Would change if a tenth
-of a second mattered more than $540 a month.
+Given up: that time, for a bill of $111 a month instead of $648, rent included. Would change if a
+tenth of a second mattered more than $540 a month.
 
-**This leaves little money for the other layers to save (step 6).** On its own the exact layer saves $91 a
-month. On top of the prefix cache it saves $16, because a model call now costs so little. The
-semantic layer has to be judged against that, with its risk of wrong replies.
+**This leaves little money for the other layers to save (step 6).** On its own the exact layer
+saves $91 a month. On top of the prefix cache it saves $17, because a model call now costs so
+little. The semantic layer has to be judged against that, with its risk of wrong replies.
 
 **Explicit caches need Google's beta interface (step 6).** The stable one, which its library uses by
 default, answers with an empty 404. Our code then sent the full prompt, as designed, so nothing
@@ -194,41 +194,53 @@ The numbers capture the topic, not whose order it is. The rules and the model's 
 Known gap: the one mistyped question above is still reused.
 
 **The semantic layer saves little money (step 7).** On top of the other two it lifts replies from
-our cache from 14.4% to 20.7% and saves another $7 a month. Those customers wait about 4 ms instead of
-0.6 seconds. Everyone else waits 3 ms longer. It adds a 64 MB model and word lists that need care when
-the store sells something new. At this volume, on this model, that is a close call.
+our cache from 14.4% to 20.7% and saves another $7 a month. Those customers wait about 4 ms instead
+of 0.6 seconds. Everyone else waits 3 ms longer. It adds a 64 MB model and word lists that need
+care when the store sells something new. At this volume, on this model, that is a close call.
 
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
 
-**The dashboard is one HTML file, not an app (step 10).** `make dashboard` replays the recorded run
-and writes `docs/dashboard.html`. It opens in any browser with nothing to install, and the figures go
-to `results/`. Every sentence is built from the figures in Python, so tests can feed it a bad run and
-check that it says so. Given up: live updates, which need a running service we don't have.
+**The recommendation holds back two of the three layers (step 11).** The plan assumed all three
+would ship. The numbers say otherwise: reusing replies brings $24 of the $561 saved and all of the
+wrong replies. Given up: a tidier story, and a near-instant reply for one customer in five. Would
+change with a week of real questions in shadow mode, where the saved reply is looked up and logged
+but not sent.
 
-**The dashboard fails its own check, and says so (step 10).** Four of 207 reused replies were wrong,
-1.9% against a limit of 1%. That limit covers both layers. The judged figure in step 8 covers matches
-by meaning only, and those made none of the four. All four are one mistyped personal question that the
-router let through. The router stays as it is: fixing it for a test question would spoil the test. The
-page tells the reader not to reuse replies for real customers yet, and that the discount is safe.
+**"Before" is the full price, and the README says it flatters the result (step 11).** Gemini gives
+some of the discount by itself, about 12% off at the pace of real traffic (50 questions). Against
+that the explicit cache saves about 81%, not 83%. The full price stays in the table because it is
+the only "before" measured on all 1,000 questions.
+
+**The dashboard is one HTML file, not an app (step 10).** `make dashboard` replays the recorded run
+and writes `docs/dashboard.html`. It opens in any browser with nothing to install, and the figures
+go to `results/`. Every sentence is built from the figures in Python, so tests can feed it a bad
+run and check that it says so. Given up: live updates, which need a running service we don't have.
+
+**The dashboard fails its own check, and says so (step 10).** Four of 207 reused replies were
+wrong, 1.9% against a limit of 1%. That limit covers both layers. The judged figure in step 8
+covers matches by meaning only, and those made none of the four. All four are one mistyped personal
+question that the router let through. The router stays as it is: fixing it for a test question
+would spoil the test. The page tells the reader not to reuse replies for real customers yet, and
+that the discount is safe.
 
 **It was tried on readers who hadn't seen the project (step 10).** They were models playing a
 non-technical support lead, not people. The first version put 87% next to "caching" and hid that
-reusing replies brings $24 of the $561 saved. The opening now gives both amounts and says what to do.
-The headline claims only the saving that passes the checks: 83% today, not 87%.
+reusing replies brings $24 of the $561 saved. The opening now gives both amounts and says what to
+do. The headline claims only the saving that passes the checks: 83% today, not 87%.
 
-**Other traffic mixes are estimated, not recorded (step 9).** Paid replies exist only for the main mix.
-The real layers count the hits in every mix. Cost and wait are borrowed, for each question, from a
-recorded question of the same kind. Checked on the recorded questions, the estimate gave 20.6% hits
-against a real 20.7%, $87 a month against $87, and a p50 of 617 ms against 622. Its p95 came out
-about 5% to 8% low, so p95 is reported only for the recorded mix. Given up: measured cost and speed for
-two of the three mixes. Would change with a budget of about $1 more.
+**Other traffic mixes are estimated, not recorded (step 9).** Paid replies exist only for the main
+mix. The real layers count the hits in every mix. Cost and wait are borrowed, for each question,
+from a recorded question of the same kind. Checked on the recorded questions, the estimate gave
+20.6% hits against a real 20.7%, $87 a month against $87, and a p50 of 617 ms against 622. Its p95
+came out about 5% to 8% low, so p95 is reported only for the recorded mix. Given up: measured cost
+and speed for two of the three mixes. Would change with a budget of about $1 more.
 
-**The saving barely depends on the mix, the speed does (step 9).** From fewest to most repeats the bill
-goes from about $96 to $71, against about $640 without caching. That is because the prefix cache helps
-on every question, repeated or not. The typical wait only drops below the no-cache one at about 37%
-hits, where our own replies make up for the slower prefix cache.
+**The saving barely depends on the mix, the speed does (step 9).** From fewest to most repeats the
+bill goes from about $96 to $71, against about $640 without caching. That is because the prefix
+cache helps on every question, repeated or not. The typical wait only drops below the no-cache one
+at about 37% hits, where our own replies make up for the slower prefix cache.
 
 **1,000 questions understate the hit rate (step 9).** They are under two hours of traffic, from an
 empty cache. A full day of 13,333 gave 61%, but that is too good: the bank has 536 rare answers, so
@@ -252,11 +264,11 @@ The bar, set before any judging, was at most 3 mistakes in 800.
 | With 95% confidence, below | 1.8% | 0.6% |
 | Known bad matches caught | 117 of 150 | 134 of 150 |
 
-The first test missed the bar. Most of its 8 were judges disagreeing about the same saved reply: one
-passed it for the question it was written for, others failed it for nearly the same words. That
-measures judges, not the cache. So the second test shows one judge both questions and asks whether the
-reply serves the new one worse. All 950 pairs were judged again, not only the failures, which would
-have tilted the result. Both results are kept in `results/`.
+The first test missed the bar. Most of its 8 were judges disagreeing about the same saved reply:
+one passed it for the question it was written for, others failed it for nearly the same words. That
+measures judges, not the cache. So the second test shows one judge both questions and asks whether
+the reply serves the new one worse. All 950 pairs were judged again, not only the failures, which
+would have tilted the result. Both results are kept in `results/`.
 
 The one mistake: "how could I return products if I opened them" got the reply to "would it be
 possible to return items if I opened them", which says yes and doesn't say how.
@@ -265,22 +277,22 @@ What this doesn't show: the judges missed 16 of the 150 known bad matches. Ten o
 answer the question, such as a total for five lamps that also gives the price of one. Six ask about
 the customer's own order and got general delivery times, so the judges are weaker there.
 
-**The judge is a larger model from another company, used through its chat tool (step 8).** The plan was
-Gemini 3.8 Flash, for about $3 to $4 more. This was free, and doesn't share the answering model's blind
-spots. Given up: a script that repeats the judging. The sheets, verdicts and reasons are all in
-`results/judge/`, and `make judge` scores them again.
+**The judge is a larger model from another company, used through its chat tool (step 8).** The plan
+was Gemini 3.8 Flash, for about $3 to $4 more. This was free, and doesn't share the answering
+model's blind spots. Given up: a script that repeats the judging. The sheets, verdicts and reasons
+are all in `results/judge/`, and `make judge` scores them again.
 
-**No person has checked the judges (step 8).** The plan was 100 labels made by hand. Instead a second,
-different model judged those 100 without seeing the first verdicts. The two agreed on all 100, and
-both missed the same 6 of the 30 known bad ones. They come from the same company, so that shows the
-verdicts are steady, not that they are right. Given up: the only check that doesn't rest on a model.
-`make label` still makes the page for doing it, in about 15 minutes.
+**No person has checked the judges (step 8).** The plan was 100 labels made by hand. Instead a
+second, different model judged those 100 without seeing the first verdicts. The two agreed on all
+100, and both missed the same 6 of the 30 known bad ones. They come from the same company, so that
+shows the verdicts are steady, not that they are right. Given up: the only check that doesn't rest
+on a model. `make label` still makes the page for doing it, in about 15 minutes.
 
-**A cache repeats the model's mistakes too (step 8).** In the first test 33 of the 800 matches passed on
-a reply that was already wrong for its own question. Six of 237 saved replies were judged wrong or
-doubtful, and popular questions reuse them most. The worst answers "what does mailing cost?" with
-the price of a return label. Better matching can't fix that. A person should read the most reused
-replies, so the dashboard has to list them.
+**A cache repeats the model's mistakes too (step 8).** In the first test 33 of the 800 matches
+passed on a reply that was already wrong for its own question. Six of 237 saved replies were judged
+wrong or doubtful, and popular questions reuse them most. The worst answers "what does mailing
+cost?" with the price of a return label. Better matching can't fix that. A person should read the
+most reused replies, so the dashboard has to list them.
 
 **Any change empties the whole cache (step 5).** One item selling out changes the catalogue's
 fingerprint, so saved replies about store hours go too. In the replay, hits fell from 19 to 7 in the
@@ -309,11 +321,12 @@ changed to catch it, because it comes from the test set. Step 7 tried to catch s
 meaning, and that didn't work.
 
 **Bitext's retail questions, plus our own.** The source has to be publishable and about shopping.
-[Bitext retail](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset)
+[Bitext
+retail](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset)
 is both, under CDLA-Sharing-1.0; that data will keep its own licence file, and the code stays MIT.
 Rejected: Customer Support on Twitter (real customers, but a non-commercial licence) and Amazon's
-product questions (its licence pages disagree). Given up: real customer wording. A sample of
-1,000 rows also showed three limits:
+product questions (its licence pages disagree). Given up: real customer wording. A sample of 1,000
+rows also showed three limits:
 
 - About half contained swearing. Those are filtered out.
 - No phrase repeated within its topic, so the repeat pattern will be ours, and the README says so.
