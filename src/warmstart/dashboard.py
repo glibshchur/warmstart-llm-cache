@@ -33,61 +33,71 @@ def share(part: float) -> str:
     return f"{part:.0%}" if part == 0 or part >= 0.1 else f"{part:.1%}"
 
 
-def checks(d: dict) -> list[Check]:
-    rate = d["wrong"] / d["reused"] if d["reused"] else 0.0
-    sources = sum(r["wrong"] > 0 for r in d["replies"])
-    wrong = f"{share(rate)} of reused replies went to a question they didn't answer. "
-    if d["wrong"]:
+def one_in(rate: float) -> str:
+    """ "1 in 220" is easier to picture than 0.45%."""
+    n = 1 / rate
+    return f"1 in {round(n, -1 if n >= 100 else 0):,.0f}"
+
+
+def wrong_replies(d: dict) -> Check:
+    """Judged on the bigger test, because 1,000 questions reuse too few replies to tell."""
+    big, sources = d["bigger test"], sum(r["wrong"] > 0 for r in d["replies"])
+    here = d["wrong"] / d["reused"] if d["reused"] else 0.0
+    rate = big["wrong"] / big["reused"] if big["reused"] else 0.0
+    ok = here < WRONG_LIMIT and rate < WRONG_LIMIT
+    sure = big["wrong, could be"] is not None and big["wrong, could be"] < WRONG_LIMIT
+    wrong, reused, where = big["wrong"], big["reused"], ""
+    if here >= WRONG_LIMIT:
+        wrong, reused = d["wrong"], d["reused"]
         came_from = "1 saved reply" if sources == 1 else f"{sources} saved replies"
-        wrong += f"They came from {came_from}, shown first in the list below. "
-    could_be = d["wrong, could be"]
-    sure = could_be is not None and could_be < WRONG_LIMIT
-    limit = f"Must be under {WRONG_LIMIT:.0%}."
-    if rate < WRONG_LIMIT and not sure:
-        limit += " This test is too small to be sure of that"
-        limit += f": the true rate could be up to {share(could_be)}." if could_be else "."
-    leaks = "One customer's details went to another. " if d["leaks"] else ""
+        where = f"They came from {came_from}, shown first in the list below. "
+    if wrong:
+        said = f"About {one_in(wrong / reused)} saved replies didn't fit the question. {where}"
+    else:
+        said = "Every saved reply fit the question. "
+    said += f"Our limit is {one_in(WRONG_LIMIT)}"
+    if ok and sure:
+        said += ", and we checked enough to be confident we're under it"
+    elif ok:
+        said += ", but we checked too few to be confident we're under it"
+    return Check("Wrong replies", ok, f"{wrong:,} of {reused:,}", f"{said}.", sure)
+
+
+def checks(d: dict) -> list[Check]:
+    leaked = d["leaks"] + d["bigger test"]["leaks"]
+    leaks = "One customer's details went to another. " if leaked else ""
     return [
-        Check(
-            "Wrong replies",
-            rate < WRONG_LIMIT,
-            f"{d['wrong']} of {d['reused']}",
-            f"{wrong}{limit}",
-            sure,
-        ),
+        wrong_replies(d),
         Check(
             "Private details shared",
-            d["leaks"] == 0,
-            str(d["leaks"]),
+            leaked == 0,
+            str(leaked),
             f"{leaks}Counts replies that showed one customer's details to another. Must be zero.",
         ),
         Check(
             "Provider discount",
             d["discounted"] >= DISCOUNT_LIMIT,
             share(d["discounted"]),
-            "New replies that got the discount. Without this check, losing it would only show up "
-            f"on the bill. Must be at least {DISCOUNT_LIMIT:.0%}.",
+            f"Share of new replies that got the discount. Must be at least {DISCOUNT_LIMIT:.0%}. "
+            "If it drops, customers notice nothing, but the bill goes up.",
         ),
     ]
 
 
 def headline(d: dict) -> str:
-    """Claims only the saving the page says is safe to use."""
-    wrong, leaks, _ = checks(d)
-    reuse = wrong.ok and wrong.sure and leaks.ok
-    before, now = d["usd without"], d["usd now" if reuse else "usd discount only"]
+    """Claims only the discount. No test here can say that reuse is safe with real customers."""
+    before, now = d["usd without"], d["usd discount only"]
     if now >= before:
         return "The assistant's bill doesn't fall"
-    alone = "" if reuse else " with the discount alone"
-    return f"The assistant's bill falls by {1 - now / before:.0%}{alone}"
+    return f"The assistant's bill falls by {1 - now / before:.0%} with the discount alone"
 
 
 def lead(d: dict) -> str:
     before, discount, now = d["usd without"], d["usd discount only"], d["usd now"]
     return (
         f"At {d['a month']:,} questions a month, we estimate a bill of ${before:,.0f} at full "
-        f"price. A discount from the AI provider takes off ${before - discount:,.0f}. Reusing "
-        f"saved replies takes off ${discount - now:,.0f} more, and answered "
+        f"price. A discount from the AI provider brings it to ${discount:,.0f}. Reusing saved "
+        f"replies as well would bring it to ${now:,.0f}. They answered "
         f"{share(d['reused'] / d['questions'])} of the questions in this test."
     )
 
@@ -97,7 +107,11 @@ def verdict(found: list[Check]) -> str:
     wrong, leaks, discount = (c.ok for c in found)
     unsure = wrong and not found[0].sure
     if wrong and leaks and discount and not unsure:
-        return "All three checks pass. Nothing to do except read the replies below."
+        return (
+            "All three checks pass, but only on made-up questions. Keep the discount. Don't send "
+            "saved replies to customers yet: first compare them with new replies on real "
+            "questions, behind the scenes."
+        )
     steps = []
     if not leaks:
         steps.append("Stop reusing replies now: private details reached the wrong customer.")
@@ -110,9 +124,8 @@ def verdict(found: list[Check]) -> str:
         )
     elif unsure:
         steps.append(
-            "Don't send saved replies to customers yet. No problem was found, but the test is too "
-            "small to be sure. Next, test on real questions without showing customers the result."
-            + (" The discount is safe to keep." if discount else "")
+            "Don't send saved replies to customers yet. The test is too small to be sure they are "
+            "safe." + (" The discount is safe to keep." if discount else "")
         )
     if not discount:
         steps.append("Ask the team that runs the assistant why the discount is being missed.")
@@ -228,7 +241,9 @@ def wait(d: dict) -> str:
     else:
         size = "Slightly" if abs(change) < 0.1 else "Clearly"
         compared = f"{size} {'longer' if change > 0 else 'shorter'} than"
-    text = f"{compared} the {seconds(d['ms without'])} it took without any saving."
+    text = (
+        f"{compared} the {seconds(d['ms without'])} it took without the discount or saved replies."
+    )
     if d["ms saved"] is not None:
         text += f" A saved reply takes {seconds(d['ms saved'])}. "
         if d["ms new"] > d["ms without"]:
@@ -247,6 +262,7 @@ def render(d: dict) -> str:
         lead=escape(lead(d)),
         month=f"{d['a month']:,}",
         questions=f"{d['questions']:,}",
+        checked=f"{d['bigger test']['questions']:,}",
         verdict=escape(verdict(found)),
         verdict_class=worst,
         verdict_mark=STATES[worst][0],
@@ -259,5 +275,10 @@ def render(d: dict) -> str:
         block_rows=block_rows(d),
         wait=seconds(d["ms now"]),
         wait_compared=wait(d),
+        listed=(
+            "The ones that went to the wrong question come first, then the most reused."
+            if any(r["wrong"] for r in d["replies"])
+            else "None of them went to the wrong question, so the most reused come first."
+        ),
         replies="".join(reply_item(r) for r in d["replies"]),
     )

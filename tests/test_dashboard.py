@@ -18,8 +18,14 @@ GOOD = {
     "usd now": 60.0,
     "reused": 200,
     "wrong": 1,
-    "wrong, could be": 0.009,
     "leaks": 0,
+    "bigger test": {
+        "questions": 20_000,
+        "reused": 2000,
+        "wrong": 8,
+        "leaks": 0,
+        "wrong, could be": 0.007,
+    },
     "discounted": 1.0,
     "ms now": 600.0,
     "ms without": 500.0,
@@ -39,6 +45,9 @@ GOOD = {
 }
 
 
+BIGGER = GOOD["bigger test"]
+
+
 def text(page: str) -> str:
     body = page[page.index("<body>") :]
     return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)))
@@ -46,10 +55,10 @@ def text(page: str) -> str:
 
 def test_a_good_run_reads_as_good():
     page = text(render(GOOD))
-    assert "The assistant's bill falls by 90%" in page
-    assert "All three checks pass." in page
+    assert "The assistant's bill falls by 83% with the discount alone" in page
+    assert "All three checks pass, but only on made-up questions." in page
     assert "Needs attention" not in page
-    assert "Clearly longer than the 0.50 s it took without any saving." in page
+    assert "Clearly longer than the 0.50 s it took without the discount or saved replies." in page
     assert "A saved reply takes under 0.01 s." in page
     assert "$$" not in page and not re.search(r"\$[a-z{]", page)  # nothing left to fill in
 
@@ -59,6 +68,8 @@ def test_a_good_run_reads_as_good():
     [
         ({"wrong": 2}, "Wrong replies", "Don't reuse replies"),  # exactly 1% is not under 1%
         ({"leaks": 1}, "Private details shared", "Stop reusing replies now"),
+        ({"bigger test": BIGGER | {"wrong": 20}}, "Wrong replies", "Don't reuse replies"),
+        ({"bigger test": BIGGER | {"leaks": 1}}, "Private details shared", "Stop reusing"),
         ({"discounted": 0.94}, "Provider discount", "Ask the team"),
     ],
 )
@@ -69,29 +80,51 @@ def test_each_problem_says_what_to_do(change, name, advice):
     assert unescape(render(GOOD | change)).count(verdict(found)) == 1
 
 
-def test_no_mistakes_in_a_small_test_is_not_called_safe():
-    small = GOOD | {"wrong": 0, "wrong, could be": 0.045}
+def card(change) -> str:
+    return checks(GOOD | change)[0].detail
+
+
+def test_the_wrong_replies_card_reads_in_plain_words():
+    assert card({}) == (
+        "About 1 in 250 saved replies didn't fit the question. Our limit is 1 in 100, and we "
+        "checked enough to be confident we're under it."
+    )
+    none = card({"bigger test": BIGGER | {"wrong": 0}})
+    assert none.startswith("Every saved reply fit the question. Our limit is 1 in 100, and")
+    bad = card({"wrong": 4})
+    assert "About 1 in 50" in bad and "shown first in the list below" in bad
+    assert "confident" not in bad
+
+
+def test_a_small_test_is_not_called_safe():
+    few = {"reused": 107, "wrong": 0, "wrong, could be": 0.045}
+    small = GOOD | {"bigger test": BIGGER | few}
     page = text(render(small))
-    assert "Good so far, not proven" in page and "could be up to 4.5%" in page
+    assert "Good so far, not proven" in page and "we checked too few" in page
     assert verdict(checks(small)).startswith("Don't send saved replies to customers yet")
     assert "All three checks pass" not in page and "Needs attention" not in page
-    assert headline(small | {"usd discount only": 150.0}).endswith("75% with the discount alone")
 
 
 def test_it_never_boasts_about_a_saving_that_is_not_there():
-    worse = GOOD | {"usd now": 700.0}
+    worse = GOOD | {"usd discount only": 700.0}
     assert headline(worse) == "The assistant's bill doesn't fall"
 
 
-@pytest.mark.parametrize("problem", [{"wrong": 9}, {"leaks": 1}])
-def test_the_headline_leaves_out_a_saving_that_is_not_safe_to_use(problem):
-    said = headline(GOOD | {"usd now": 60.0, "usd discount only": 150.0} | problem)
+def test_the_headline_claims_only_the_discount():
+    said = headline(GOOD | {"usd now": 60.0, "usd discount only": 150.0})
     assert said == "The assistant's bill falls by 75% with the discount alone"
 
 
 def test_the_saving_is_credited_to_what_caused_it():
-    assert "provider takes off $500" in lead(GOOD)
-    assert "saved replies takes off $40 more, and answered 20% of the questions" in lead(GOOD)
+    said = lead(GOOD)
+    assert "provider brings it to $100. Reusing saved replies as well would bring it to $60" in said
+    assert "answered 20% of the questions" in said
+
+
+def test_it_says_whether_any_reply_in_the_list_is_wrong():
+    fine = GOOD["replies"][0] | {"wrong": 0}
+    assert "wrong question come first" in text(render(GOOD))
+    assert "None of them went to the wrong question" in text(render(GOOD | {"replies": [fine]}))
 
 
 def test_two_problems_give_two_instructions():
@@ -112,7 +145,6 @@ def test_nothing_reused_is_not_an_error():
     empty = GOOD | {
         "reused": 0,
         "wrong": 0,
-        "wrong, could be": None,
         "replies": [],
         "ms saved": None,
     }

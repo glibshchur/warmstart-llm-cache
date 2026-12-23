@@ -12,8 +12,10 @@ behind each step is in [the build plan](BUILD-PLAN.md).
 | + exact match | $8 more | a reused reply takes under 0.01 s | 0 of 63 |
 | + match by meaning | $5 more | the same, and up to about 4 ms more for everyone else | 0 of 107, both layers together |
 
-**Turn on the prefix cache now.** The other two are safe enough to try in shadow mode, and should be
-decided on speed: they save about $13 a month and give one customer in nine a near-instant reply.
+**Turn on the prefix cache now.** In a bigger test of 20,000 questions, 10 of 2,229 reused replies
+were wrong, about 1 in 220. That passes our 1% limit, so the other two are ready for shadow mode.
+They should be decided on speed: they save about $13 a month and give one customer in nine a
+near-instant reply.
 
 ## Where caching wins
 
@@ -109,8 +111,11 @@ Whatever is switched on, keep the key and the two guards around it:
   to be bad.
 - **The judges covered matches by meaning only,** and before the gate was added. The gate only takes
   questions away, so it should not make matches worse, but the 800 were not judged again.
-- **Nothing here proves all reuse is under 1% wrong.** None of 107 was wrong, which only shows it
-  is under about 5%.
+- **All reuse is under 1% wrong in our test, which isn't the same as with real customers.** Of 903
+  different cases, 2 were wrong, so the rate is under 0.7% with 95% confidence. Both were personal
+  questions typed with "m" for "my". The gate has not been changed since, so this hole is still
+  open. The test draws on the same bank of questions as the rest, and a wrong reply counts as wrong
+  by our own answer key.
 - **The gate was tested on made-up questions.** On two sets it was not tuned on, 4 of 370 personal
   questions got through: 1 of 300 on the newest and 3 of 70 on an older one. Its first version
   let through 9 of 200 and was rebuilt.

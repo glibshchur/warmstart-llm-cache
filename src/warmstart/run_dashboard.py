@@ -21,7 +21,7 @@ from warmstart.fakes import NoCache
 from warmstart.key import versions_of
 from warmstart.prompt import load_knowledge
 from warmstart.recording import RecordedModel, Recording
-from warmstart.replay import Row, percentile, replay, summarize
+from warmstart.replay import Row, percentile, replay
 from warmstart.routed import RoutedCache
 from warmstart.run_layers import clean_up, monthly_rent
 from warmstart.semantic import Embedder, Layers, SemanticCache
@@ -85,8 +85,6 @@ def collect(
         "usd now": a_month(rows, monthly_rent()),
         "reused": len(hits),
         "wrong": sum(r.verdict == "wrong" for r in rows),
-        # The highest rate that fits, with 95% confidence, counting repeats of one question once.
-        "wrong, could be": summarize(rows).false_hit_rate_below,
         "leaks": sum(r.verdict == "leak" for r in rows),
         "discounted": discounted,
         "ms now": percentile([r.ms for r in rows], 0.5),
@@ -134,7 +132,9 @@ def measure() -> dict:
 
 def main() -> None:
     argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
-    data = measure()
+    # `make proof` checks far more replies than this run reuses.
+    proof = json.loads(sorted(Path("results").glob("*-proof.json"))[-1].read_text())
+    data = measure() | {"bigger test": proof}
     path = Path("results") / f"{date.today()}-dashboard.json"
     path.write_text(json.dumps(data, indent=2) + "\n")
     PAGE.write_text(render(data))

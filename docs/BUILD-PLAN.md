@@ -21,7 +21,7 @@ customer-leak tests exist before the layers they judge.
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | done |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | done |
 | 12 | Sharing gate | A reply is shared only when the question is clearly general; scored on sealed questions | Steps 5 to 11 left both reuse layers over the 1% limit, because of personal questions the router let through. | $0 | done |
-| 13 | Bigger test | 20 new runs of 1,000 questions, pass mark committed first | 107 reused replies are too few to show that under 1% are wrong. | $0 | planned |
+| 13 | Bigger test | 20 new runs of 1,000 questions, pass mark committed first | 107 reused replies are too few to show that under 1% are wrong. | $0 | done |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -212,6 +212,18 @@ leaves room for three wrong ones. It printed no verdicts. The model's own check 
 questions is switched off, so only the rules and the gate stand guard. The questions come from the
 same bank as before.
 
+**It passed, with a known hole (step 13).** 2 of 903 cases were wrong, so the rate is under 0.7%.
+By plain count, 10 of 2,229 reused replies were wrong and no details leaked
+([results](../results/2026-12-24-proof.json)). Both cases are personal questions with "m" typed for
+"my": the gate takes a single letter for a known word. 456 different personal questions were asked,
+and these were the only 2 let in. The gate was left as it was, so the score belongs to the version
+in the repo. A fix would need its own unseen questions.
+
+**The report's card is written for a support lead (step 13).** It said "the true rate could be up
+to 4.5%", which its first reader had to ask about. It now says how many replies didn't fit, as "1
+in 220", next to the limit, "1 in 100". The headline never counts the saving from reuse, because no
+test here can show that reuse is safe with real customers.
+
 **A reply is shared only when we are sure (step 12).** The router lets through whatever its rules
 don't recognize as personal. On new, realistic questions that was 28% to 38% of the personal ones,
 far more than the 10% on Bitext's. A second gate now asks the opposite, and says no unless the
@@ -239,8 +251,7 @@ of 300 both times, and nobody has read the questions.
 
 **The report now says "not proven" (step 12).** With no wrong replies left, it first showed three
 green ticks and "nothing to do". But 0 of 107 only shows the rate is under 4.5%, not under 1%. So a
-check can now also be "good so far, not proven", and the headline leaves out the saving from reuse
-until it is.
+check can now also be "good so far, not proven", and the headline leaves out the saving from reuse.
 
 **The figures for steps 5 to 11 in this file are from before the gate.** Their results files are
 dated 2026-12-23. The README and the trade-off page use the newer ones, dated 2026-12-24.

@@ -12,18 +12,18 @@ but a careless one gives a customer the wrong answer, or somebody else's.
 
 **Result.** Over 1,000 replayed questions, the three layers cut the monthly bill from $648 to $99.
 The provider's own prefix cache does nearly all of it: $537. Reusing saved replies answered 11% of
-questions and saved about $13 more. None of those 107 replies was wrong, and no customer's details
-reached anyone else. Replies got about 9% slower, not faster.
+questions and saved about $13 more. None of those 107 replies was wrong. In a bigger test, 10 of
+2,229 were, about 1 in 220. No customer's details reached anyone else. Replies got about 9% slower,
+not faster.
 
 **Recommendation.** Turn on the prefix cache now: every reply is still written fresh, so none can
-reach the wrong customer. Reusing replies is safe enough to try, but it earns its place on speed
-for one customer in nine, not on money. Run it first in shadow mode, which is still to be built:
-measured on real questions, never shown to customers. Why, and what to measure, is in
-[docs/TRADEOFF.md](docs/TRADEOFF.md).
+reach the wrong customer. Reusing replies passed our 1% limit on made-up questions, but it earns
+its place on speed for one customer in nine, not on money. Run it first in shadow mode, which is
+still to be built: measured on real questions, never shown to customers. Why, and what to measure,
+is in [docs/TRADEOFF.md](docs/TRADEOFF.md).
 
-![The report for a support lead: the bill falls by 83% with the discount alone, reused replies are
-good so far but not proven, the cost of each step, and how reuse grows over 1,000
-questions](docs/images/dashboard.png)
+![The report for a support lead: the bill falls by 83% with the discount alone, all three checks
+pass, the cost of each step, and how reuse grows over 1,000 questions](docs/images/dashboard.png)
 
 This is the report a support lead gets. It is one file,
 [docs/dashboard.html](docs/dashboard.html): download it and open it in a browser.
@@ -153,9 +153,15 @@ flowchart TD
   Together that is 1.1%, and under 2.5% with 95% confidence. A first version of the gate let 9 of
   200 through, which was too many. Those questions were moved to tuning, and new ones written.
 
-**Not proven:** that all reuse together stays under 1% wrong. None of 107 was wrong, but 107 replies
-only show it is under about 5%. The 800 judged matches were collected before the gate was added,
-and cover matches by meaning only. Shadow mode on real questions is what would settle it.
+- [x] All reuse together is wrong less than 1% of the time. In 20 new runs of 1,000 questions, 2 of
+  903 different cases were wrong, which is under 0.7% with 95% confidence
+  ([results](results/2026-12-24-proof.json)). The size and the pass mark were committed before the
+  run. By plain count, 10 of 2,229 reused replies were wrong. All came from two personal questions
+  typed with "m" for "my", which the gate let through. They were checked against our own answer
+  key.
+
+**Not proven:** that any of this holds for real customers. The questions are made up, and the
+bigger test draws on the same bank of them. Shadow mode on real questions is what would settle it.
 
 ## All commands
 
@@ -164,6 +170,7 @@ make test           # the test suite; no key (Redis tests are skipped if Redis i
 make replay         # one perfect cache and several broken ones: does the test catch them?
 make router         # how well the rules spot personal questions
 make sharing        # do personal questions stay out of the shared cache?
+make proof          # are fewer than 1 in 100 reused replies wrong?
 
 make curve          # how often a match by meaning is right, at each threshold
 make chart          # redraw the precision curve

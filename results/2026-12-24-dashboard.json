@@ -6,13 +6,12 @@
   "usd now": 98.725824,
   "reused": 107,
   "wrong": 0,
-  "wrong, could be": 0.0450422581230141,
   "leaks": 0,
   "discounted": 1.0,
-  "ms now": 638.0300438031554,
-  "ms without": 587.3614586889744,
-  "ms saved": 1.0945424437522888,
-  "ms new": 649.851624853909,
+  "ms now": 638.0284586921334,
+  "ms without": 587.3614177107811,
+  "ms saved": 1.0479586198925972,
+  "ms new": 649.8483326286077,
   "blocks": [
     {
       "same words": 0,
@@ -136,5 +135,30 @@
       "wrong": 0,
       "personal": false
     }
-  ]
+  ],
+  "bigger test": {
+    "questions": 20000,
+    "reused": 2229,
+    "reused by layer": {
+      "exact": 1029,
+      "semantic": 1200
+    },
+    "wrong": 10,
+    "leaks": 0,
+    "cases": 903,
+    "wrong cases": 2,
+    "wrong, could be": 0.006955520516956167,
+    "different personal questions asked": 456,
+    "of them, let into the cache": 2,
+    "the wrong ones": [
+      [
+        "I got to find m package, where to do it?",
+        "I got to find m package, where to do it?"
+      ],
+      [
+        "can I see where m order is?",
+        "can I see where m order is?"
+      ]
+    ]
+  }
 }
