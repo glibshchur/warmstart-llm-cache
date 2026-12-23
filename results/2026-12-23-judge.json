@@ -67,5 +67,13 @@
     "cache mistakes": [
       771
     ]
+  },
+  "second-judge": {
+    "judged by both": 100,
+    "agreed": 100,
+    "differ": [],
+    "known bad": 30,
+    "known bad caught by the first": 24,
+    "known bad caught by the other": 24
   }
 }

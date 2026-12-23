@@ -50,7 +50,7 @@ rebuilt.
 
 - **The labels may still be wrong about as often as the cache is allowed to be.** The target is a
   false hit rate under 1%, and the sample can't rule out label errors at that level. So the final
-  rate comes from a judge model checked against labels made by hand, not from these labels alone.
+  rate comes from judge models that never saw these labels. No person has checked the verdicts.
 - **Bitext questions sound alike.** Many are one request with different padding ("can you help me",
   "where do I do it"), so they are easier to match than real customer messages.
 - **How often a question repeats is an assumption.** It decides the hit rate, and nothing in the data

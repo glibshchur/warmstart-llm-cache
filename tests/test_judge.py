@@ -55,8 +55,11 @@ def test_every_hit_and_known_bad_pair_is_judged_side_by_side():
 
 
 def test_agreement_only_counts_what_both_judged():
-    found = agreement({1: "good", 2: "bad", 3: "unsure"}, {2: "good", 3: "bad", 9: "bad"})
-    assert found == {"judged by both": 2, "agreed": 1, "differ": [2]}
+    one, other = {1: "good", 6: "bad", 3: "unsure"}, {6: "good", 3: "bad", 7: "bad"}
+    found = agreement(one, other, KEY)
+    assert (found["judged by both"], found["agreed"], found["differ"]) == (2, 1, [6])
+    assert (found["known bad caught by the first"], found["known bad"]) == (1, 1)
+    assert found["known bad caught by the other"] == 0
 
 
 def test_the_judges_sheet_gives_nothing_away():
@@ -70,13 +73,13 @@ def test_the_page_has_the_chosen_questions_and_no_answers(tmp_path, monkeypatch)
     page = run_judge.make_page().read_text()
     assert "/*ITEMS*/" not in page and "/*FACTS*/" not in page
     assert "known bad" not in page and "written_for" not in page
-    chosen = json.loads((run_judge.FOLDER / "by-hand.json").read_text())
+    chosen = json.loads((run_judge.FOLDER / "hundred.json").read_text())
     assert len(set(chosen)) == 100
     assert all(f'"id": {n},' in page for n in chosen)
 
 
 def test_labels_have_to_cover_every_question():
-    chosen = json.loads((run_judge.FOLDER / "by-hand.json").read_text())
+    chosen = json.loads((run_judge.FOLDER / "hundred.json").read_text())
     line = " ".join(f"{n}{'gbu'[i % 3]}" for i, n in enumerate(chosen))
     labels = {r["id"]: r["verdict"] for r in read_labels(line)}
     assert labels[chosen[1]] == "bad" and len(labels) == 100

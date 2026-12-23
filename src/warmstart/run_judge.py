@@ -39,7 +39,7 @@ from warmstart.traffic import Request, make_traffic
 FOLDER = Path("results") / "judge"
 PAGE = Path(".labels") / "label.html"  # not committed: it can be made again
 STREAMS, HITS, KNOWN_BAD = 60, 800, 150
-BY_HAND_HITS, BY_HAND_BAD = 70, 30
+AGAIN_HITS, AGAIN_BAD = 70, 30
 
 
 def recorded_replies() -> list[tuple[Request, str]]:
@@ -123,12 +123,13 @@ def make_sheets(judges: int) -> None:
         items.append({"id": n, "plan": now.ask.tier, "question": now.ask.text, "reply": reply})
         key.append({"id": n, "kind": kind, "written_for": first.ask.text, "answer": now.answer})
     by_kind = {kind: [k["id"] for k in key if k["kind"] == kind] for kind in ("hit", "known bad")}
-    mine = rng.sample(by_kind["hit"], BY_HAND_HITS) + rng.sample(by_kind["known bad"], BY_HAND_BAD)
-    rng.shuffle(mine)
+    hundred = rng.sample(by_kind["hit"], AGAIN_HITS)
+    hundred += rng.sample(by_kind["known bad"], AGAIN_BAD)
+    rng.shuffle(hundred)
     FOLDER.mkdir(parents=True, exist_ok=True)
     write(FOLDER / "items.jsonl", items)
     write(FOLDER / "key.jsonl", key)
-    (FOLDER / "by-hand.json").write_text(json.dumps(mine) + "\n")
+    (FOLDER / "hundred.json").write_text(json.dumps(hundred) + "\n")
     print(Counter(k["kind"] for k in key), f"{len(items)} items, about {len(items) // judges} each")
 
 
@@ -162,10 +163,20 @@ def score(verdicts: dict[int, str], key: list[dict]) -> dict:
     }
 
 
-def agreement(one: dict[int, str], other: dict[int, str]) -> dict:
+def agreement(one: dict[int, str], other: dict[int, str], key: list[dict]) -> dict:
+    """How far two judges agree. It gives no false hit rate: the 100 items leave out the original
+    questions, so a poor reply can't be told from a poor match."""
     both = sorted(one.keys() & other.keys())
     differ = [n for n in both if (one[n] == "good") != (other[n] == "good")]
-    return {"judged by both": len(both), "agreed": len(both) - len(differ), "differ": differ}
+    planted = [k["id"] for k in key if k["kind"] == "known bad" and k["id"] in both]
+    return {
+        "judged by both": len(both),
+        "agreed": len(both) - len(differ),
+        "differ": differ,
+        "known bad": len(planted),
+        "known bad caught by the first": sum(one[n] != "good" for n in planted),
+        "known bad caught by the other": sum(other[n] != "good" for n in planted),
+    }
 
 
 def pairs() -> list[dict]:
@@ -207,7 +218,7 @@ def score_pairs(verdicts: dict[int, str], key: list[dict]) -> dict:
 
 def make_page() -> Path:
     """A page for labelling by hand. It says nothing about which items are planted."""
-    chosen = json.loads((FOLDER / "by-hand.json").read_text())
+    chosen = json.loads((FOLDER / "hundred.json").read_text())
     items = {item["id"]: item for item in read(FOLDER / "items.jsonl")}
     known = load_knowledge()
     lines = [line.strip("#- ").replace("**", "") for line in known.system.splitlines()]
@@ -228,7 +239,7 @@ def read_labels(line: str) -> list[dict]:
     """The line the page gives at the end: "12g 45b 88u"."""
     words = {"g": "good", "b": "bad", "u": "unsure"}
     found = {int(part[:-1]): words[part[-1]] for part in line.split()}
-    if found.keys() != set(json.loads((FOLDER / "by-hand.json").read_text())):
+    if found.keys() != set(json.loads((FOLDER / "hundred.json").read_text())):
         raise ValueError("These aren't answers to all the questions on the page")
     return [{"id": n, "verdict": verdict} for n, verdict in sorted(found.items())]
 
@@ -256,9 +267,11 @@ def main() -> None:
     found = {"judge": score(verdicts, key)}
     side_by_side = {r["id"]: r["verdict"] for r in read(FOLDER / "pair-verdicts.jsonl")}
     found["side by side"] = score_pairs(side_by_side, key)
-    if (by_hand := FOLDER / "by-hand.jsonl").exists():
-        mine = {r["id"]: r["verdict"] for r in read(by_hand)}
-        found |= {"by hand": score(mine, key), "judge and hand": agreement(verdicts, mine)}
+    # The same 100 items, judged again by another model, and by a person if one has done it.
+    for name in ("second-judge", "by-hand"):
+        if (path := FOLDER / f"{name}.jsonl").exists():
+            again = {r["id"]: r["verdict"] for r in read(path)}
+            found[name] = agreement(verdicts, again, key)
     print(json.dumps(found, indent=2))
     if args.save:
         path = Path("results") / f"{date.today()}-judge.json"

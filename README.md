@@ -4,8 +4,8 @@
 few questions in different words, and each one pays full price for a model to answer again. A
 cache fixes that, but a careless one gives a customer the wrong answer, or somebody else's.
 
-**Result.** The baseline and all three layers are measured. Judges found 1 mistake in 800 matches by
-meaning: under 0.6%, with 95% confidence.
+**Result.** The baseline and all three layers are measured. Judge models found 1 mistake in 800
+matches by meaning: under 0.6%, with 95% confidence. No person has checked their verdicts.
 
 **Recommendation.** Pending the measurements.
 

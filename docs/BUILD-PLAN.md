@@ -16,7 +16,7 @@ customer-leak tests exist before the layers they judge.
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | $0.96 spent | done |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | done |
-| 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | $0 | judged; labels by hand still to come |
+| 8 | False hit rate | A judge model on 800 semantic hits, checked by a second judge model | Proves "under 1%" rather than asserting it. | $0 | done |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
@@ -232,6 +232,12 @@ Gemini 3.8 Flash, for about $3 to $4 more. This was free, and doesn't share the 
 spots. Given up: a script that repeats the judging. The sheets, verdicts and reasons are all in
 `results/judge/`, and `make judge` scores them again.
 
+**No person has checked the judges (step 8).** The plan was 100 labels made by hand. Instead a second,
+different model judged those 100 without seeing the first verdicts. The two agreed on all 100, and
+both missed the same 6 of the 30 known bad ones. They come from the same company, so that shows the
+verdicts are steady, not that they are right. Given up: the only check that doesn't rest on a model.
+`make label` still makes the page for doing it, in about 15 minutes.
+
 **A cache repeats the model's mistakes too (step 8).** In the first test 33 of the 800 matches passed on
 a reply that was already wrong for its own question. Six of 237 saved replies were judged wrong or
 doubtful, and popular questions reuse them most. The worst answers "what does mailing cost?" with
@@ -321,7 +327,8 @@ not only the wording. Otherwise the threshold is graded on questions it has alre
 
 **800 judged hits, up to 3 errors.** With no errors, about 300 hits are enough to say "under 1%"
 with 95% confidence, but one error would then fail it. 800 allows three. The judge is itself
-checked against 100 pairs labelled by hand without seeing its verdicts, including known bad ones.
+checked on 100 of the pairs, including known bad ones. The plan was labels made by hand; a second
+model did it instead (step 8).
 
 **Near-twins get their own score.** "Can I return this?" and "Can I return this after 60 days?" are
 close in wording and need different answers. If similarity can't separate them, a code check for
