@@ -1,0 +1,1187 @@
+{"id": 1, "kind": "known bad", "written_for": "My space is 8 inches wide, is the Hazel desk lamp too big?", "answer": "hazel-desk-lamp/fits-14"}
+{"id": 2, "kind": "original", "written_for": "Is the Alder desk lamp taller than the Hazel desk lamp?", "answer": "alder-desk-lamp+hazel-desk-lamp/taller"}
+{"id": 3, "kind": "original", "written_for": "i want a reimbursement i need assistance requesting it", "answer": "refund-request"}
+{"id": 4, "kind": "original", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 5, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 6, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 7, "kind": "hit", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 8, "kind": "original", "written_for": "i need information about the cost of mailing how could i get it", "answer": "shipping-cost"}
+{"id": 9, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 10, "kind": "hit", "written_for": "how can I get information about your return policy ?", "answer": "return-policy"}
+{"id": 11, "kind": "hit", "written_for": "I'd like to speak with a human agent how to do it", "answer": "contact-support"}
+{"id": 12, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 13, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 14, "kind": "original", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 15, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 16, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 17, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 18, "kind": "hit", "written_for": "im looking for information about ur return policy can i get some help", "answer": "return-policy"}
+{"id": 19, "kind": "original", "written_for": "Does the Aldous dining armchair weigh more than the Wren dining chair?", "answer": "aldous-armchair+wren-chair/heavier"}
+{"id": 20, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 21, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 22, "kind": "known bad", "written_for": "Price for 5 of the Hazel desk lamp?", "answer": "hazel-desk-lamp/price"}
+{"id": 23, "kind": "hit", "written_for": "What are you charging for the Marlow travel mug?", "answer": "marlow-travel-mug/price"}
+{"id": 24, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 25, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 26, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 27, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 28, "kind": "known bad", "written_for": "Can you give me the measurements of the Aldous dining armchair?", "answer": "aldous-chair/size"}
+{"id": 29, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 30, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 31, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 32, "kind": "hit", "written_for": "im looking for information about ur return policy help me", "answer": "return-policy"}
+{"id": 33, "kind": "known bad", "written_for": "Price for 4 of the Aldous dining armchair?", "answer": "aldous-chair/total-4"}
+{"id": 34, "kind": "original", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 35, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 36, "kind": "original", "written_for": "can ya tell me about ur return policy", "answer": "return-policy"}
+{"id": 37, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 38, "kind": "hit", "written_for": "I want to see your return policy, will you help me?", "answer": "return-policy"}
+{"id": 39, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 40, "kind": "hit", "written_for": "I'd like information about urreturn policy where could i get it", "answer": "return-policy"}
+{"id": 41, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 42, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 43, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 44, "kind": "original", "written_for": "Is the Marlow mug taller than the Tilly espresso cup?", "answer": "marlow-mug+tilly-espresso-cup/taller"}
+{"id": 45, "kind": "original", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 46, "kind": "original", "written_for": "I'd like to know moer about ur return policy could ya give me some information", "answer": "return-policy"}
+{"id": 47, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 48, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 49, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 50, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 51, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 52, "kind": "hit", "written_for": "where can i get information about the delivery time", "answer": "shipping-time"}
+{"id": 53, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 54, "kind": "known bad", "written_for": "How much does the Finch kettle cost?", "answer": "finch-mini-kettle/price"}
+{"id": 55, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 56, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 57, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 58, "kind": "original", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 59, "kind": "original", "written_for": "where do I download your app?", "answer": "app-use"}
+{"id": 60, "kind": "original", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 61, "kind": "original", "written_for": "Price for 5 of the Skye throw?", "answer": "skye-throw/total-5"}
+{"id": 62, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 63, "kind": "original", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 64, "kind": "hit", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 65, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 66, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 67, "kind": "hit", "written_for": "how to send a product back?", "answer": "return-how"}
+{"id": 68, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 69, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 70, "kind": "hit", "written_for": "I would like to see the costs of delivery, can I get some help?", "answer": "shipping-cost"}
+{"id": 71, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 72, "kind": "known bad", "written_for": "What do 5 of the Isla cotton throw cost altogether?", "answer": "isla-cotton-throw/price"}
+{"id": 73, "kind": "hit", "written_for": "How much does the Birch desk lamp cost?", "answer": "birch-desk-lamp/price"}
+{"id": 74, "kind": "hit", "written_for": "I would like to request a refund, could I get some help?", "answer": "refund-request"}
+{"id": 75, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 76, "kind": "known bad", "written_for": "Can I get the Rowan desk lamp in navy?", "answer": "rowan-floor-lamp/color-navy"}
+{"id": 77, "kind": "original", "written_for": "Price for 4 of the Skye throw?", "answer": "skye-throw/total-4"}
+{"id": 78, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 79, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 80, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 81, "kind": "original", "written_for": "Can I get the Wren dining chair in sage?", "answer": "wren-chair/color-sage"}
+{"id": 82, "kind": "original", "written_for": "I want to see your return policy, will you help me?", "answer": "return-policy"}
+{"id": 83, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 84, "kind": "hit", "written_for": "how can I return some items outside the return period?", "answer": "return-late"}
+{"id": 85, "kind": "original", "written_for": "Can I get the Rowan desk lamp in navy?", "answer": "rowan-desk-lamp/color-navy"}
+{"id": 86, "kind": "known bad", "written_for": "Which colors can I get the Finch kettle in?", "answer": "finch-mini-kettle/colors"}
+{"id": 87, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 88, "kind": "hit", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 89, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 90, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 91, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 92, "kind": "known bad", "written_for": "Is there a navy version of the Aldous dining chair?", "answer": "aldous-armchair/color-navy"}
+{"id": 93, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 94, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 95, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 96, "kind": "known bad", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-in-store"}
+{"id": 97, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 98, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 99, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 100, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 101, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 102, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 103, "kind": "original", "written_for": "What's the Isla wool throw made from?", "answer": "isla-wool-throw/material"}
+{"id": 104, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 105, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 106, "kind": "original", "written_for": "How much does the Isla cotton throw cost?", "answer": "isla-cotton-throw/price"}
+{"id": 107, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 108, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 109, "kind": "original", "written_for": "What do 5 of the Tilly espresso cup cost altogether?", "answer": "tilly-espresso-cup/total-5"}
+{"id": 110, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 111, "kind": "original", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 112, "kind": "hit", "written_for": "I'm looking for information about the mailing cost, help me", "answer": "shipping-cost"}
+{"id": 113, "kind": "known bad", "written_for": "wanna return a product i purchased onlien in store how can i do it", "answer": "return-how"}
+{"id": 114, "kind": "hit", "written_for": "I have to check your return policy, how could I do it?", "answer": "return-policy"}
+{"id": 115, "kind": "original", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 116, "kind": "hit", "written_for": "I'd like to speak with a human agent how to do it", "answer": "contact-support"}
+{"id": 117, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 118, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 119, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 120, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 121, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 122, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 123, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 124, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 125, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 126, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 127, "kind": "hit", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 128, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 129, "kind": "hit", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}
+{"id": 130, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 131, "kind": "original", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 132, "kind": "hit", "written_for": "im looking for information about ur return policy can i get some help", "answer": "return-policy"}
+{"id": 133, "kind": "original", "written_for": "Is the Birch desk lamp cheaper than the Rowan desk lamp?", "answer": "birch-desk-lamp+rowan-desk-lamp/cheaper"}
+{"id": 134, "kind": "hit", "written_for": "i got to send back an order could ya help me", "answer": "return-how"}
+{"id": 135, "kind": "known bad", "written_for": "What's the Aldous dining chair made from?", "answer": "aldous-armchair/material"}
+{"id": 136, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 137, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 138, "kind": "hit", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 139, "kind": "hit", "written_for": "What are you charging for the Rowan desk lamp?", "answer": "rowan-desk-lamp/price"}
+{"id": 140, "kind": "original", "written_for": "What size is the Alder desk lamp?", "answer": "alder-desk-lamp/size"}
+{"id": 141, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 142, "kind": "known bad", "written_for": "How much does the Rowan floor lamp weigh?", "answer": "rowan-desk-lamp/weight"}
+{"id": 143, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 144, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 145, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 146, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 147, "kind": "hit", "written_for": "could i check ur return policy", "answer": "return-policy"}
+{"id": 148, "kind": "known bad", "written_for": "Does the Isla wool throw weigh more than the Skye throw?", "answer": "isla-cotton-throw+skye-throw/heavier"}
+{"id": 149, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 150, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 151, "kind": "original", "written_for": "What color choices are there for the Finch mini kettle?", "answer": "finch-mini-kettle/colors"}
+{"id": 152, "kind": "known bad", "written_for": "Is the Birch desk lamp cheaper than the Rowan desk lamp?", "answer": "birch-floor-lamp+rowan-floor-lamp/cheaper"}
+{"id": 153, "kind": "hit", "written_for": "how much for the Alder floor lamp", "answer": "alder-floor-lamp/price"}
+{"id": 154, "kind": "known bad", "written_for": "Does the Birch floor lamp weigh more than the Rowan floor lamp?", "answer": "birch-desk-lamp+rowan-desk-lamp/heavier"}
+{"id": 155, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 156, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 157, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 158, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 159, "kind": "original", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 160, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 161, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 162, "kind": "known bad", "written_for": "wanna return an order online can i get some help", "answer": "return-in-store"}
+{"id": 163, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 164, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 165, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 166, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 167, "kind": "known bad", "written_for": "Does the Aldous dining chair weigh more than the Aldous dining armchair?", "answer": "aldous-chair+wren-chair/heavier"}
+{"id": 168, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 169, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 170, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 171, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 172, "kind": "hit", "written_for": "I'm looking for information about ur return policy where can i find it", "answer": "return-policy"}
+{"id": 173, "kind": "known bad", "written_for": "Can I buy the Birch desk lamp now or is it sold out?", "answer": "hazel-desk-lamp/stock"}
+{"id": 174, "kind": "original", "written_for": "How much does the Rowan floor lamp weigh?", "answer": "rowan-floor-lamp/weight"}
+{"id": 175, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 176, "kind": "known bad", "written_for": "How much does the Marlow travel mug weigh?", "answer": "marlow-mug/weight"}
+{"id": 177, "kind": "original", "written_for": "would it be possible to return some items if i opened them", "answer": "return-opened"}
+{"id": 178, "kind": "known bad", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "refund-policy"}
+{"id": 179, "kind": "hit", "written_for": "I want to return an item online, where to do it?", "answer": "return-how"}
+{"id": 180, "kind": "hit", "written_for": "wanna know about the mailing cost where can i get more information", "answer": "shipping-cost"}
+{"id": 181, "kind": "original", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 182, "kind": "original", "written_for": "How much does the Marlow travel mug weigh?", "answer": "marlow-travel-mug/weight"}
+{"id": 183, "kind": "hit", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 184, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 185, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 186, "kind": "original", "written_for": "Can I buy the Rowan floor lamp now or is it sold out?", "answer": "rowan-floor-lamp/stock"}
+{"id": 187, "kind": "original", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 188, "kind": "hit", "written_for": "I'd like to return an item online where do i do it", "answer": "return-how"}
+{"id": 189, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 190, "kind": "original", "written_for": "I'd like information about urreturn policy where could i get it", "answer": "return-policy"}
+{"id": 191, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 192, "kind": "original", "written_for": "Is the Aldous dining chair available to order?", "answer": "aldous-chair/stock"}
+{"id": 193, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 194, "kind": "hit", "written_for": "can ya give me information about the sales", "answer": "sales-overview"}
+{"id": 195, "kind": "original", "written_for": "How much does the Finch kettle cost?", "answer": "finch-kettle/price"}
+{"id": 196, "kind": "original", "written_for": "I have to check your return policy, how could I do it?", "answer": "return-policy"}
+{"id": 197, "kind": "original", "written_for": "What size is the Tilly mug?", "answer": "tilly-mug/size"}
+{"id": 198, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 199, "kind": "hit", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 200, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 201, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 202, "kind": "known bad", "written_for": "Isla cotton throw dimensions", "answer": "isla-wool-throw/size"}
+{"id": 203, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 204, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 205, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 206, "kind": "original", "written_for": "My space is 19 inches wide, is the Aldous dining armchair too big?", "answer": "aldous-armchair/fits-19"}
+{"id": 207, "kind": "original", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 208, "kind": "hit", "written_for": "where can i send a product back", "answer": "return-how"}
+{"id": 209, "kind": "original", "written_for": "Price for 8 of the Finch mini kettle?", "answer": "finch-mini-kettle/total-8"}
+{"id": 210, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 211, "kind": "hit", "written_for": "I'd like to know about ur return policy how do i get more information", "answer": "return-policy"}
+{"id": 212, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 213, "kind": "original", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 214, "kind": "hit", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}
+{"id": 215, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 216, "kind": "original", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 217, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 218, "kind": "hit", "written_for": "I want an refund, how can I request it?", "answer": "refund-request"}
+{"id": 219, "kind": "hit", "written_for": "how can i return some products without a receipt", "answer": "return-no-receipt"}
+{"id": 220, "kind": "original", "written_for": "I would like to request a refund, could I get some help?", "answer": "refund-request"}
+{"id": 221, "kind": "hit", "written_for": "i got to send back an order could ya help me", "answer": "return-how"}
+{"id": 222, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 223, "kind": "known bad", "written_for": "I'm trying to find information about the delivery time", "answer": "order-status"}
+{"id": 224, "kind": "hit", "written_for": "I would like to check your return poliucy, will you help me?", "answer": "return-policy"}
+{"id": 225, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 226, "kind": "original", "written_for": "I want an refund, how can I request it?", "answer": "refund-request"}
+{"id": 227, "kind": "hit", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 228, "kind": "known bad", "written_for": "Is the Aldous dining chair available to order?", "answer": "aldous-armchair/stock"}
+{"id": 229, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 230, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 231, "kind": "known bad", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-in-store"}
+{"id": 232, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 233, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 234, "kind": "original", "written_for": "where can i send a product back", "answer": "return-how"}
+{"id": 235, "kind": "original", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 236, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 237, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 238, "kind": "hit", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 239, "kind": "hit", "written_for": "I want to exchange what I uprchased", "answer": "exchange-how"}
+{"id": 240, "kind": "hit", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 241, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 242, "kind": "hit", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 243, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 244, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 245, "kind": "original", "written_for": "need to call customer support how to do it", "answer": "contact-support"}
+{"id": 246, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 247, "kind": "hit", "written_for": "I would like to see the costs of delivery, can I get some help?", "answer": "shipping-cost"}
+{"id": 248, "kind": "original", "written_for": "What's the Birch floor lamp made from?", "answer": "birch-floor-lamp/material"}
+{"id": 249, "kind": "hit", "written_for": "I'd like to know more about your return policy, find some information", "answer": "return-policy"}
+{"id": 250, "kind": "known bad", "written_for": "What's the Marlow mug made from?", "answer": "marlow-travel-mug/material"}
+{"id": 251, "kind": "original", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 252, "kind": "known bad", "written_for": "Does the Finch kettle weigh more than the Heron gooseneck kettle?", "answer": "finch-mini-kettle+heron-kettle/heavier"}
+{"id": 253, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 254, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 255, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 256, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 257, "kind": "original", "written_for": "Can I buy the Birch floor lamp now or is it sold out?", "answer": "birch-floor-lamp/stock"}
+{"id": 258, "kind": "original", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 259, "kind": "original", "written_for": "Is there a clay version of the Rowan desk lamp?", "answer": "rowan-desk-lamp/color-clay"}
+{"id": 260, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 261, "kind": "original", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 262, "kind": "original", "written_for": "What do 6 of the Marlow mug cost altogether?", "answer": "marlow-mug/total-6"}
+{"id": 263, "kind": "known bad", "written_for": "I need to see the delivery time, where to do it?", "answer": "order-status"}
+{"id": 264, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 265, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 266, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 267, "kind": "hit", "written_for": "i got to check ur return policy where could i do it", "answer": "return-policy"}
+{"id": 268, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 269, "kind": "known bad", "written_for": "Rowan desk lamp dimensions", "answer": "rowan-floor-lamp/size"}
+{"id": 270, "kind": "hit", "written_for": "I want to see your refund policy, will you help me?", "answer": "refund-policy"}
+{"id": 271, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 272, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 273, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 274, "kind": "original", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 275, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 276, "kind": "hit", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 277, "kind": "original", "written_for": "where to return oorders online?", "answer": "return-how"}
+{"id": 278, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 279, "kind": "known bad", "written_for": "Is the Marlow travel mug taller than the Tilly mug?", "answer": "marlow-mug+marlow-travel-mug/taller"}
+{"id": 280, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 281, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 282, "kind": "original", "written_for": "Is the Alder desk lamp available to order?", "answer": "alder-desk-lamp/stock"}
+{"id": 283, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 284, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 285, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 286, "kind": "original", "written_for": "My space is 22 inches wide, is the Wren dining chair too big?", "answer": "wren-chair/fits-22"}
+{"id": 287, "kind": "hit", "written_for": "I would like to check your return poliucy, will you help me?", "answer": "return-policy"}
+{"id": 288, "kind": "hit", "written_for": "I'd like to send a product back i need help", "answer": "return-how"}
+{"id": 289, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 290, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 291, "kind": "original", "written_for": "Does the Birch floor lamp weigh more than the Rowan floor lamp?", "answer": "birch-floor-lamp+rowan-floor-lamp/heavier"}
+{"id": 292, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 293, "kind": "known bad", "written_for": "I'm trying to find information about the delivery time", "answer": "order-status"}
+{"id": 294, "kind": "original", "written_for": "Is the Marlow travel mug safe for the dishwasher?", "answer": "marlow-travel-mug/dishwasher"}
+{"id": 295, "kind": "original", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 296, "kind": "known bad", "written_for": "Price for 8 of the Finch mini kettle?", "answer": "finch-kettle/total-8"}
+{"id": 297, "kind": "known bad", "written_for": "would it be possible to return some items if i opened them", "answer": "return-in-store"}
+{"id": 298, "kind": "original", "written_for": "What are your delivery fees?", "answer": "shipping-cost"}
+{"id": 299, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 300, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 301, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 302, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 303, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 304, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 305, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 306, "kind": "known bad", "written_for": "Price for 3 of the Aldous dining chair?", "answer": "aldous-chair/price"}
+{"id": 307, "kind": "hit", "written_for": "How much does the Isla cotton throw cost?", "answer": "isla-cotton-throw/price"}
+{"id": 308, "kind": "hit", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 309, "kind": "hit", "written_for": "I would like to see the costs of delivery, can I get some help?", "answer": "shipping-cost"}
+{"id": 310, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 311, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 312, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 313, "kind": "hit", "written_for": "I would like to see your refund policy, how to do it?", "answer": "refund-policy"}
+{"id": 314, "kind": "known bad", "written_for": "Can you give me the measurements of the Aldous dining armchair?", "answer": "aldous-chair/size"}
+{"id": 315, "kind": "original", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 316, "kind": "original", "written_for": "Can I get the Rowan floor lamp in navy?", "answer": "rowan-floor-lamp/color-navy"}
+{"id": 317, "kind": "known bad", "written_for": "Can I get the Wren dining chair in sage?", "answer": "aldous-chair/color-sage"}
+{"id": 318, "kind": "original", "written_for": "Is it OK to put the Finch kettle in the dishwasher?", "answer": "finch-kettle/dishwasher"}
+{"id": 319, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 320, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 321, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 322, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 323, "kind": "hit", "written_for": "Rowan desk lamp dimensions", "answer": "rowan-desk-lamp/size"}
+{"id": 324, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 325, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 326, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 327, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 328, "kind": "known bad", "written_for": "Which materials are used in the Rowan desk lamp?", "answer": "rowan-floor-lamp/material"}
+{"id": 329, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 330, "kind": "hit", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 331, "kind": "known bad", "written_for": "My space is 4 inches wide, is the Hazel desk lamp too big?", "answer": "hazel-desk-lamp/fits-11"}
+{"id": 332, "kind": "hit", "written_for": "how much for the Alder floor lamp", "answer": "alder-floor-lamp/price"}
+{"id": 333, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 334, "kind": "original", "written_for": "Which colors can I get the Marlow mug in?", "answer": "marlow-mug/colors"}
+{"id": 335, "kind": "hit", "written_for": "I'd like to speak with a human agent how to do it", "answer": "contact-support"}
+{"id": 336, "kind": "original", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 337, "kind": "original", "written_for": "Is the Marlow travel mug cheaper than the Tilly mug?", "answer": "marlow-travel-mug+tilly-mug/cheaper"}
+{"id": 338, "kind": "known bad", "written_for": "Can I buy the Birch desk lamp now or is it sold out?", "answer": "alder-desk-lamp/stock"}
+{"id": 339, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 340, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 341, "kind": "known bad", "written_for": "I'd like to know about ur return policy how do i get more information", "answer": "refund-policy"}
+{"id": 342, "kind": "hit", "written_for": "What are you charging for the Marlow travel mug?", "answer": "marlow-travel-mug/price"}
+{"id": 343, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 344, "kind": "original", "written_for": "Price for 4 of the Aldous dining armchair?", "answer": "aldous-armchair/total-4"}
+{"id": 345, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 346, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 347, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 348, "kind": "hit", "written_for": "price for express delivery", "answer": "shipping-express-cost"}
+{"id": 349, "kind": "original", "written_for": "im looking for information about ur return policy can i get some help", "answer": "return-policy"}
+{"id": 350, "kind": "original", "written_for": "What's your refund policy?", "answer": "refund-policy"}
+{"id": 351, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 352, "kind": "original", "written_for": "I need to return a product, could you help me ?", "answer": "return-how"}
+{"id": 353, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 354, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 355, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 356, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 357, "kind": "original", "written_for": "I would like to return an item I bought online in syore, I need assistance", "answer": "return-in-store"}
+{"id": 358, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 359, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 360, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 361, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 362, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 363, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 364, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 365, "kind": "original", "written_for": "im looking for information about ur return policy help me", "answer": "return-policy"}
+{"id": 366, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 367, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 368, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 369, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 370, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 371, "kind": "original", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 372, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 373, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 374, "kind": "original", "written_for": "how much for the Alder floor lamp", "answer": "alder-floor-lamp/price"}
+{"id": 375, "kind": "original", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 376, "kind": "original", "written_for": "i got to see ur return policy where do i do it", "answer": "return-policy"}
+{"id": 377, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 378, "kind": "known bad", "written_for": "Between the Marlow travel mug and the Tilly espresso cup, which costs less?", "answer": "marlow-mug+tilly-espresso-cup/cheaper"}
+{"id": 379, "kind": "original", "written_for": "i got to see the mailing cost i need help", "answer": "shipping-cost"}
+{"id": 380, "kind": "hit", "written_for": "I want an refund, how can I request it?", "answer": "refund-request"}
+{"id": 381, "kind": "hit", "written_for": "im looking for information about ur return policy help me", "answer": "return-policy"}
+{"id": 382, "kind": "original", "written_for": "What are you charging for the Rowan desk lamp?", "answer": "rowan-desk-lamp/price"}
+{"id": 383, "kind": "original", "written_for": "What's the weight of the Marlow mug?", "answer": "marlow-mug/weight"}
+{"id": 384, "kind": "original", "written_for": "I'd like to check your return policy, how do I do it?", "answer": "return-policy"}
+{"id": 385, "kind": "original", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 386, "kind": "original", "written_for": "I'd like to know more about products can ufind some information", "answer": "product-details"}
+{"id": 387, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 388, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 389, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 390, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 391, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 392, "kind": "hit", "written_for": "check the delivery time", "answer": "shipping-time"}
+{"id": 393, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 394, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 395, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 396, "kind": "original", "written_for": "Can I buy the Birch desk lamp now or is it sold out?", "answer": "birch-desk-lamp/stock"}
+{"id": 397, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 398, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 399, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 400, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 401, "kind": "known bad", "written_for": "im looking for information about ur return policy help me", "answer": "refund-policy"}
+{"id": 402, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 403, "kind": "original", "written_for": "Does the Isla cotton throw weigh more than the Skye throw?", "answer": "isla-cotton-throw+skye-throw/heavier"}
+{"id": 404, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 405, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 406, "kind": "hit", "written_for": "I would like to see your refund policy, how to do it?", "answer": "refund-policy"}
+{"id": 407, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 408, "kind": "known bad", "written_for": "Is the Marlow mug taller than the Tilly mug?", "answer": "marlow-mug+tilly-espresso-cup/taller"}
+{"id": 409, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 410, "kind": "hit", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 411, "kind": "hit", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}
+{"id": 412, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 413, "kind": "known bad", "written_for": "What's the Birch desk lamp made from?", "answer": "birch-floor-lamp/material"}
+{"id": 414, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 415, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 416, "kind": "known bad", "written_for": "Can you give me the measurements of the Finch kettle?", "answer": "finch-mini-kettle/size"}
+{"id": 417, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 418, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 419, "kind": "hit", "written_for": "I'd like to check ur return policy could ya help me", "answer": "return-policy"}
+{"id": 420, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 421, "kind": "original", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 422, "kind": "hit", "written_for": "I'd like to speak with a human agent how to do it", "answer": "contact-support"}
+{"id": 423, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 424, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 425, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 426, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 427, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 428, "kind": "hit", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 429, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 430, "kind": "hit", "written_for": "I'd like to return an item online where do i do it", "answer": "return-how"}
+{"id": 431, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 432, "kind": "original", "written_for": "Does the Aldous dining chair weigh more than the Aldous dining armchair?", "answer": "aldous-chair+aldous-armchair/heavier"}
+{"id": 433, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 434, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 435, "kind": "original", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 436, "kind": "original", "written_for": "Does the Birch desk lamp weigh more than the Hazel desk lamp?", "answer": "birch-desk-lamp+hazel-desk-lamp/heavier"}
+{"id": 437, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 438, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 439, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 440, "kind": "known bad", "written_for": "Does the Birch desk lamp weigh more than the Hazel desk lamp?", "answer": "alder-desk-lamp+hazel-desk-lamp/heavier"}
+{"id": 441, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 442, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 443, "kind": "hit", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 444, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 445, "kind": "known bad", "written_for": "Is the Marlow travel mug safe for the dishwasher?", "answer": "marlow-mug/dishwasher"}
+{"id": 446, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 447, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 448, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 449, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 450, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 451, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 452, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 453, "kind": "original", "written_for": "i got to check ur return policy where could i do it", "answer": "return-policy"}
+{"id": 454, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 455, "kind": "hit", "written_for": "i got to see the mailing cost i need help", "answer": "shipping-cost"}
+{"id": 456, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 457, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 458, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 459, "kind": "hit", "written_for": "i need information about the shipping cost how can i find it", "answer": "shipping-cost"}
+{"id": 460, "kind": "original", "written_for": "check the delivery time", "answer": "shipping-time"}
+{"id": 461, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 462, "kind": "original", "written_for": "the app doesnt work on my pc could ya help me report a problem", "answer": "app-not-working"}
+{"id": 463, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 464, "kind": "hit", "written_for": "I would like to see your return policy, where to do it?", "answer": "return-policy"}
+{"id": 465, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 466, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 467, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 468, "kind": "hit", "written_for": "Isla wool throw dimensions", "answer": "isla-wool-throw/size"}
+{"id": 469, "kind": "original", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 470, "kind": "original", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 471, "kind": "original", "written_for": "Can you give me the measurements of the Finch kettle?", "answer": "finch-kettle/size"}
+{"id": 472, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 473, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 474, "kind": "hit", "written_for": "can you help me exchanging the items?", "answer": "exchange-how"}
+{"id": 475, "kind": "known bad", "written_for": "My space is 22 inches wide, is the Wren dining chair too big?", "answer": "wren-chair/fits-13"}
+{"id": 476, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 477, "kind": "original", "written_for": "Price for 5 of the Marlow travel mug?", "answer": "marlow-travel-mug/total-5"}
+{"id": 478, "kind": "known bad", "written_for": "How much does the Rowan floor lamp weigh?", "answer": "rowan-desk-lamp/weight"}
+{"id": 479, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 480, "kind": "original", "written_for": "I'd like to know about ur return policy how do i get more information", "answer": "return-policy"}
+{"id": 481, "kind": "hit", "written_for": "I'd like to check your return policy, how do I do it?", "answer": "return-policy"}
+{"id": 482, "kind": "original", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 483, "kind": "original", "written_for": "I'm looking for information about ur return policy where can i find it", "answer": "return-policy"}
+{"id": 484, "kind": "known bad", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-how"}
+{"id": 485, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 486, "kind": "hit", "written_for": "i need information about the cost of mailing how could i get it", "answer": "shipping-cost"}
+{"id": 487, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 488, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 489, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 490, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 491, "kind": "hit", "written_for": "What are your delivery fees?", "answer": "shipping-cost"}
+{"id": 492, "kind": "known bad", "written_for": "Is the Alder desk lamp taller than the Hazel desk lamp?", "answer": "birch-desk-lamp+hazel-desk-lamp/taller"}
+{"id": 493, "kind": "hit", "written_for": "check the delivery time", "answer": "shipping-time"}
+{"id": 494, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 495, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 496, "kind": "original", "written_for": "What's the weight of the Alder desk lamp?", "answer": "alder-desk-lamp/weight"}
+{"id": 497, "kind": "original", "written_for": "What are you charging for the Aldous dining armchair?", "answer": "aldous-armchair/price"}
+{"id": 498, "kind": "hit", "written_for": "I'd like to know about the delivery time will ya give me some information", "answer": "shipping-time"}
+{"id": 499, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 500, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 501, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 502, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 503, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 504, "kind": "hit", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 505, "kind": "known bad", "written_for": "Is the Birch desk lamp taller than the Hazel desk lamp?", "answer": "alder-desk-lamp+hazel-desk-lamp/taller"}
+{"id": 506, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 507, "kind": "hit", "written_for": "where to return oorders online?", "answer": "return-how"}
+{"id": 508, "kind": "known bad", "written_for": "Price for 4 of the Skye throw?", "answer": "skye-throw/total-3"}
+{"id": 509, "kind": "original", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 510, "kind": "hit", "written_for": "I would like to see your refund policy, how to do it?", "answer": "refund-policy"}
+{"id": 511, "kind": "hit", "written_for": "What size is the Tilly mug?", "answer": "tilly-mug/size"}
+{"id": 512, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 513, "kind": "hit", "written_for": "wanna return an order online can i get some help", "answer": "return-how"}
+{"id": 514, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 515, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 516, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 517, "kind": "hit", "written_for": "I'm looking for information about the mailing cost, help me", "answer": "shipping-cost"}
+{"id": 518, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 519, "kind": "original", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 520, "kind": "original", "written_for": "My space is 8 inches wide, is the Hazel desk lamp too big?", "answer": "hazel-desk-lamp/fits-8"}
+{"id": 521, "kind": "hit", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 522, "kind": "original", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 523, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 524, "kind": "hit", "written_for": "i got to check ur return policy where could i do it", "answer": "return-policy"}
+{"id": 525, "kind": "hit", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 526, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 527, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 528, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 529, "kind": "original", "written_for": "I'd like to know about the delivery time will ya give me some information", "answer": "shipping-time"}
+{"id": 530, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 531, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 532, "kind": "hit", "written_for": "im looking for information about ur return policy can i get some help", "answer": "return-policy"}
+{"id": 533, "kind": "original", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 534, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 535, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 536, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 537, "kind": "hit", "written_for": "What are you charging for the Aldous dining armchair?", "answer": "aldous-armchair/price"}
+{"id": 538, "kind": "original", "written_for": "wanna know about the mailing cost where can i get more information", "answer": "shipping-cost"}
+{"id": 539, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 540, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 541, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 542, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 543, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 544, "kind": "hit", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 545, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 546, "kind": "hit", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 547, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 548, "kind": "original", "written_for": "Which colors can I get the Marlow travel mug in?", "answer": "marlow-travel-mug/colors"}
+{"id": 549, "kind": "hit", "written_for": "I want an refund, how can I request it?", "answer": "refund-request"}
+{"id": 550, "kind": "original", "written_for": "My space is 8 inches wide, is the Alder floor lamp too big?", "answer": "alder-floor-lamp/fits-8"}
+{"id": 551, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 552, "kind": "known bad", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-how"}
+{"id": 553, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 554, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 555, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 556, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 557, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 558, "kind": "original", "written_for": "i need information about the shipping cost how can i find it", "answer": "shipping-cost"}
+{"id": 559, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 560, "kind": "original", "written_for": "Price for 3 of the Birch floor lamp?", "answer": "birch-floor-lamp/total-3"}
+{"id": 561, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 562, "kind": "hit", "written_for": "i got to see ur return policy where do i do it", "answer": "return-policy"}
+{"id": 563, "kind": "known bad", "written_for": "Price for 3 of the Wren dining chair?", "answer": "wren-chair/total-2"}
+{"id": 564, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 565, "kind": "original", "written_for": "Is the Marlow mug cheaper than the Tilly espresso cup?", "answer": "marlow-mug+tilly-espresso-cup/cheaper"}
+{"id": 566, "kind": "hit", "written_for": "the app doesnt work on my pc could ya help me report a problem", "answer": "app-not-working"}
+{"id": 567, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 568, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 569, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 570, "kind": "hit", "written_for": "I'm looking for information about your return policy, can you help me?", "answer": "return-policy"}
+{"id": 571, "kind": "original", "written_for": "Can I get the Isla wool throw in black?", "answer": "isla-wool-throw/color-black"}
+{"id": 572, "kind": "original", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 573, "kind": "known bad", "written_for": "Is the Aldous dining armchair available to order?", "answer": "aldous-chair/stock"}
+{"id": 574, "kind": "original", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 575, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 576, "kind": "original", "written_for": "My space is 4 inches wide, is the Hazel desk lamp too big?", "answer": "hazel-desk-lamp/fits-4"}
+{"id": 577, "kind": "original", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 578, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 579, "kind": "known bad", "written_for": "What's the weight of the Marlow mug?", "answer": "marlow-travel-mug/weight"}
+{"id": 580, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 581, "kind": "hit", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 582, "kind": "known bad", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-in-store"}
+{"id": 583, "kind": "known bad", "written_for": "Price for 5 of the Skye throw?", "answer": "skye-throw/total-4"}
+{"id": 584, "kind": "known bad", "written_for": "My space is 3 inches wide, is the Finch mini kettle too big?", "answer": "finch-mini-kettle/fits-5"}
+{"id": 585, "kind": "original", "written_for": "I would like to check your return poliucy, will you help me?", "answer": "return-policy"}
+{"id": 586, "kind": "hit", "written_for": "can ya tell me about ur return policy", "answer": "return-policy"}
+{"id": 587, "kind": "hit", "written_for": "how can i return some products without a receipt", "answer": "return-no-receipt"}
+{"id": 588, "kind": "known bad", "written_for": "Does the Marlow mug weigh more than the Tilly espresso cup?", "answer": "marlow-travel-mug+tilly-espresso-cup/heavier"}
+{"id": 589, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 590, "kind": "original", "written_for": "Price for 3 of the Wren dining chair?", "answer": "wren-chair/total-3"}
+{"id": 591, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 592, "kind": "known bad", "written_for": "What's the Isla wool throw made from?", "answer": "isla-cotton-throw/material"}
+{"id": 593, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 594, "kind": "hit", "written_for": "I'd like to know about the delivery time will ya give me some information", "answer": "shipping-time"}
+{"id": 595, "kind": "hit", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 596, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 597, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 598, "kind": "original", "written_for": "Can you give me the measurements of the Birch desk lamp?", "answer": "birch-desk-lamp/size"}
+{"id": 599, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 600, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 601, "kind": "hit", "written_for": "where do I download your app?", "answer": "app-use"}
+{"id": 602, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 603, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 604, "kind": "hit", "written_for": "I'm looking for information about the mailing cost, help me", "answer": "shipping-cost"}
+{"id": 605, "kind": "original", "written_for": "check the delivery time", "answer": "shipping-time"}
+{"id": 606, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 607, "kind": "hit", "written_for": "can you help me exchanging the items?", "answer": "exchange-how"}
+{"id": 608, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 609, "kind": "hit", "written_for": "wanna know about the mailing cost where can i get more information", "answer": "shipping-cost"}
+{"id": 610, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 611, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 612, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 613, "kind": "hit", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 614, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 615, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 616, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 617, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 618, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 619, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 620, "kind": "known bad", "written_for": "Can I buy the Rowan floor lamp now or is it sold out?", "answer": "rowan-desk-lamp/stock"}
+{"id": 621, "kind": "hit", "written_for": "im looking for information about ur return policy help me", "answer": "return-policy"}
+{"id": 622, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 623, "kind": "original", "written_for": "Is the Birch desk lamp taller than the Hazel desk lamp?", "answer": "birch-desk-lamp+hazel-desk-lamp/taller"}
+{"id": 624, "kind": "hit", "written_for": "I got to request a refund, how do I do it?", "answer": "refund-request"}
+{"id": 625, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 626, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 627, "kind": "known bad", "written_for": "Is there a clay version of the Rowan desk lamp?", "answer": "birch-desk-lamp/color-clay"}
+{"id": 628, "kind": "original", "written_for": "Isla wool throw dimensions", "answer": "isla-wool-throw/size"}
+{"id": 629, "kind": "original", "written_for": "I would like to see your refund policy, how to do it?", "answer": "refund-policy"}
+{"id": 630, "kind": "hit", "written_for": "i want a reimbursement i need assistance requesting it", "answer": "refund-request"}
+{"id": 631, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 632, "kind": "hit", "written_for": "I'd like to check your return policy, how do I do it?", "answer": "return-policy"}
+{"id": 633, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 634, "kind": "known bad", "written_for": "Is the Isla wool throw available to order?", "answer": "isla-cotton-throw/stock"}
+{"id": 635, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 636, "kind": "original", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 637, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 638, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 639, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 640, "kind": "hit", "written_for": "could you help me see the availability of products online ?", "answer": "stock-check"}
+{"id": 641, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 642, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 643, "kind": "known bad", "written_for": "My space is 5 inches wide, is the Rowan desk lamp too big?", "answer": "rowan-desk-lamp/fits-14"}
+{"id": 644, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 645, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 646, "kind": "hit", "written_for": "how to send a product back?", "answer": "return-how"}
+{"id": 647, "kind": "hit", "written_for": "I'm looking for information about the mailing cost, help me", "answer": "shipping-cost"}
+{"id": 648, "kind": "original", "written_for": "how can i return some products without a receipt", "answer": "return-no-receipt"}
+{"id": 649, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 650, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 651, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 652, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 653, "kind": "original", "written_for": "What's the weight of the Birch floor lamp?", "answer": "birch-floor-lamp/weight"}
+{"id": 654, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 655, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 656, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 657, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 658, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 659, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 660, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 661, "kind": "original", "written_for": "i need information about the shipping cost how can i find it", "answer": "shipping-cost"}
+{"id": 662, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 663, "kind": "known bad", "written_for": "Does the Tilly mug weigh more than the Tilly espresso cup?", "answer": "marlow-mug+tilly-espresso-cup/heavier"}
+{"id": 664, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 665, "kind": "original", "written_for": "I would like to see the costs of delivery, can I get some help?", "answer": "shipping-cost"}
+{"id": 666, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 667, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 668, "kind": "hit", "written_for": "I got to request a refund, how do I do it?", "answer": "refund-request"}
+{"id": 669, "kind": "known bad", "written_for": "Is it OK to put the Finch kettle in the dishwasher?", "answer": "finch-mini-kettle/dishwasher"}
+{"id": 670, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 671, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 672, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 673, "kind": "original", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 674, "kind": "hit", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 675, "kind": "hit", "written_for": "id like to check ur return policy how do i do it", "answer": "return-policy"}
+{"id": 676, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 677, "kind": "original", "written_for": "can you help me exchanging the items?", "answer": "exchange-how"}
+{"id": 678, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 679, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 680, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 681, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 682, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 683, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 684, "kind": "original", "written_for": "would ya give me information about the delivery time", "answer": "shipping-time"}
+{"id": 685, "kind": "original", "written_for": "need to see ur return policy will uhelp me", "answer": "return-policy"}
+{"id": 686, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 687, "kind": "known bad", "written_for": "I'd like to know moer about ur return policy could ya give me some information", "answer": "refund-policy"}
+{"id": 688, "kind": "hit", "written_for": "I want to see your refund policy, will you help me?", "answer": "refund-policy"}
+{"id": 689, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 690, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 691, "kind": "known bad", "written_for": "What color choices are there for the Finch mini kettle?", "answer": "finch-kettle/colors"}
+{"id": 692, "kind": "hit", "written_for": "I want an refund, how can I request it?", "answer": "refund-request"}
+{"id": 693, "kind": "known bad", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "refund-policy"}
+{"id": 694, "kind": "hit", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 695, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 696, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 697, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 698, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 699, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 700, "kind": "known bad", "written_for": "What color choices are there for the Aldous dining armchair?", "answer": "aldous-chair/colors"}
+{"id": 701, "kind": "hit", "written_for": "I have to check your return policy, how could I do it?", "answer": "return-policy"}
+{"id": 702, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 703, "kind": "original", "written_for": "can ya give me information about the sales", "answer": "sales-overview"}
+{"id": 704, "kind": "hit", "written_for": "I'd like to know more about products can ufind some information", "answer": "product-details"}
+{"id": 705, "kind": "hit", "written_for": "How much does the Birch desk lamp cost?", "answer": "birch-desk-lamp/price"}
+{"id": 706, "kind": "hit", "written_for": "I would like to see the costs of delivery, can I get some help?", "answer": "shipping-cost"}
+{"id": 707, "kind": "known bad", "written_for": "Is the Birch desk lamp cheaper than the Rowan desk lamp?", "answer": "rowan-desk-lamp+hazel-desk-lamp/cheaper"}
+{"id": 708, "kind": "hit", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 709, "kind": "known bad", "written_for": "how can I get information about your return policy ?", "answer": "refund-policy"}
+{"id": 710, "kind": "original", "written_for": "Price for 4 of the Isla wool throw?", "answer": "isla-wool-throw/total-4"}
+{"id": 711, "kind": "hit", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 712, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 713, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 714, "kind": "original", "written_for": "I'd like to check ur return policy could ya help me", "answer": "return-policy"}
+{"id": 715, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 716, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 717, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 718, "kind": "known bad", "written_for": "Is the Alder desk lamp available to order?", "answer": "alder-floor-lamp/stock"}
+{"id": 719, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 720, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 721, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 722, "kind": "original", "written_for": "Hazel desk lamp dimensions", "answer": "hazel-desk-lamp/size"}
+{"id": 723, "kind": "known bad", "written_for": "i have to check the delivery time i need help", "answer": "order-status"}
+{"id": 724, "kind": "original", "written_for": "How much does the Finch kettle weigh?", "answer": "finch-kettle/weight"}
+{"id": 725, "kind": "hit", "written_for": "I want to return an item online, where to do it?", "answer": "return-how"}
+{"id": 726, "kind": "known bad", "written_for": "Is the Marlow travel mug cheaper than the Tilly mug?", "answer": "marlow-mug+tilly-mug/cheaper"}
+{"id": 727, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 728, "kind": "hit", "written_for": "I'm looking for information about your return policy, can you help me?", "answer": "return-policy"}
+{"id": 729, "kind": "known bad", "written_for": "I need assistance to see your return policy", "answer": "refund-policy"}
+{"id": 730, "kind": "hit", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 731, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 732, "kind": "original", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 733, "kind": "hit", "written_for": "where can i get information about the delivery time", "answer": "shipping-time"}
+{"id": 734, "kind": "known bad", "written_for": "Is the Finch mini kettle safe for the dishwasher?", "answer": "finch-kettle/dishwasher"}
+{"id": 735, "kind": "original", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 736, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 737, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 738, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 739, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 740, "kind": "original", "written_for": "I'd like information about urreturn policy where could i get it", "answer": "return-policy"}
+{"id": 741, "kind": "known bad", "written_for": "What's the weight of the Marlow mug?", "answer": "marlow-travel-mug/weight"}
+{"id": 742, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 743, "kind": "known bad", "written_for": "Which colors can I get the Marlow travel mug in?", "answer": "marlow-mug/colors"}
+{"id": 744, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 745, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 746, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 747, "kind": "known bad", "written_for": "My space is 8 inches wide, is the Alder floor lamp too big?", "answer": "alder-floor-lamp/fits-14"}
+{"id": 748, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 749, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 750, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 751, "kind": "original", "written_for": "how to send a product back?", "answer": "return-how"}
+{"id": 752, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 753, "kind": "original", "written_for": "What color choices are there for the Aldous dining armchair?", "answer": "aldous-armchair/colors"}
+{"id": 754, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 755, "kind": "hit", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 756, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 757, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 758, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 759, "kind": "original", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 760, "kind": "known bad", "written_for": "Can I buy the Birch floor lamp now or is it sold out?", "answer": "birch-desk-lamp/stock"}
+{"id": 761, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 762, "kind": "original", "written_for": "Can I get the Rowan desk lamp in sage?", "answer": "rowan-desk-lamp/color-sage"}
+{"id": 763, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 764, "kind": "known bad", "written_for": "Can you give me the measurements of the Aldous dining chair?", "answer": "aldous-armchair/size"}
+{"id": 765, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 766, "kind": "original", "written_for": "I'd like to check the shipping costs, will you help me?", "answer": "shipping-cost"}
+{"id": 767, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 768, "kind": "known bad", "written_for": "Can I buy the Birch desk lamp now or is it sold out?", "answer": "birch-floor-lamp/stock"}
+{"id": 769, "kind": "known bad", "written_for": "Which materials are used in the Finch mini kettle?", "answer": "finch-kettle/material"}
+{"id": 770, "kind": "original", "written_for": "Which materials are used in the Rowan desk lamp?", "answer": "rowan-desk-lamp/material"}
+{"id": 771, "kind": "hit", "written_for": "would it be possible to return some items if i opened them", "answer": "return-opened"}
+{"id": 772, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 773, "kind": "known bad", "written_for": "Can you tell me the price of the Rowan floor lamp?", "answer": "rowan-desk-lamp/price"}
+{"id": 774, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 775, "kind": "hit", "written_for": "i got to see ur return policy where do i do it", "answer": "return-policy"}
+{"id": 776, "kind": "original", "written_for": "I got to request a refund, how do I do it?", "answer": "refund-request"}
+{"id": 777, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 778, "kind": "known bad", "written_for": "I'm trying to find information about the delivery time", "answer": "order-status"}
+{"id": 779, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 780, "kind": "known bad", "written_for": "Is the Aldous dining chair cheaper than the Aldous dining armchair?", "answer": "aldous-armchair+wren-chair/cheaper"}
+{"id": 781, "kind": "known bad", "written_for": "Does the Isla cotton throw weigh more than the Skye throw?", "answer": "isla-wool-throw+isla-cotton-throw/heavier"}
+{"id": 782, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 783, "kind": "hit", "written_for": "would ya give me information about the delivery time", "answer": "shipping-time"}
+{"id": 784, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 785, "kind": "hit", "written_for": "I would like to return an item I bought online in syore, I need assistance", "answer": "return-in-store"}
+{"id": 786, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 787, "kind": "original", "written_for": "I'm looking for information about your return policy, can you help me?", "answer": "return-policy"}
+{"id": 788, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 789, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 790, "kind": "original", "written_for": "Price for 4 of the Hazel desk lamp?", "answer": "hazel-desk-lamp/total-4"}
+{"id": 791, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 792, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 793, "kind": "known bad", "written_for": "What color choices are there for the Aldous dining armchair?", "answer": "aldous-chair/colors"}
+{"id": 794, "kind": "hit", "written_for": "how can i return some products without a receipt", "answer": "return-no-receipt"}
+{"id": 795, "kind": "hit", "written_for": "need to see ur return policy will uhelp me", "answer": "return-policy"}
+{"id": 796, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 797, "kind": "known bad", "written_for": "i have to check the delivery time i need help", "answer": "order-status"}
+{"id": 798, "kind": "hit", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 799, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 800, "kind": "known bad", "written_for": "Is the Marlow mug cheaper than the Tilly espresso cup?", "answer": "marlow-travel-mug+tilly-espresso-cup/cheaper"}
+{"id": 801, "kind": "known bad", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "refund-policy"}
+{"id": 802, "kind": "original", "written_for": "Is the Marlow mug taller than the Tilly mug?", "answer": "marlow-mug+tilly-mug/taller"}
+{"id": 803, "kind": "known bad", "written_for": "Which colors can I get the Marlow mug in?", "answer": "marlow-travel-mug/colors"}
+{"id": 804, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 805, "kind": "hit", "written_for": "need to see ur return policy will uhelp me", "answer": "return-policy"}
+{"id": 806, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 807, "kind": "hit", "written_for": "need to see ur return policy could ya help me", "answer": "return-policy"}
+{"id": 808, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 809, "kind": "original", "written_for": "I'd like to speak with a person, how can I do it?", "answer": "contact-support"}
+{"id": 810, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 811, "kind": "known bad", "written_for": "What do 5 of the Tilly espresso cup cost altogether?", "answer": "tilly-espresso-cup/total-6"}
+{"id": 812, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 813, "kind": "original", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 814, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 815, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 816, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 817, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 818, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 819, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 820, "kind": "original", "written_for": "I'd like to return an item online where do i do it", "answer": "return-how"}
+{"id": 821, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 822, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 823, "kind": "hit", "written_for": "I'm looking for information about ur return policy where can i find it", "answer": "return-policy"}
+{"id": 824, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 825, "kind": "original", "written_for": "I want to return an item online, where to do it?", "answer": "return-how"}
+{"id": 826, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 827, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 828, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 829, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 830, "kind": "hit", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 831, "kind": "original", "written_for": "Which materials are used in the Rowan floor lamp?", "answer": "rowan-floor-lamp/material"}
+{"id": 832, "kind": "original", "written_for": "Is there a navy version of the Aldous dining chair?", "answer": "aldous-chair/color-navy"}
+{"id": 833, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 834, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 835, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 836, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 837, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 838, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 839, "kind": "hit", "written_for": "how can I return some items outside the return period?", "answer": "return-late"}
+{"id": 840, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 841, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 842, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 843, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 844, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 845, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 846, "kind": "hit", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}
+{"id": 847, "kind": "known bad", "written_for": "Does the Finch mini kettle weigh more than the Heron gooseneck kettle?", "answer": "finch-mini-kettle+heron-kettle/taller"}
+{"id": 848, "kind": "original", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 849, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 850, "kind": "original", "written_for": "What color choices are there for the Alder floor lamp?", "answer": "alder-floor-lamp/colors"}
+{"id": 851, "kind": "original", "written_for": "My space is 11 inches wide, is the Finch kettle too big?", "answer": "finch-kettle/fits-11"}
+{"id": 852, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 853, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 854, "kind": "known bad", "written_for": "My space is 11 inches wide, is the Finch kettle too big?", "answer": "finch-kettle/fits-7"}
+{"id": 855, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 856, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 857, "kind": "known bad", "written_for": "Is the Marlow mug cheaper than the Tilly espresso cup?", "answer": "marlow-travel-mug+tilly-mug/cheaper"}
+{"id": 858, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 859, "kind": "known bad", "written_for": "How much does the Finch kettle weigh?", "answer": "finch-mini-kettle/weight"}
+{"id": 860, "kind": "original", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 861, "kind": "hit", "written_for": "I'd like information about urreturn policy where could i get it", "answer": "return-policy"}
+{"id": 862, "kind": "hit", "written_for": "I would like to check your return policy, I need assistance", "answer": "return-policy"}
+{"id": 863, "kind": "original", "written_for": "What's the Marlow mug made from?", "answer": "marlow-mug/material"}
+{"id": 864, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 865, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 866, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 867, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 868, "kind": "original", "written_for": "Is the Finch mini kettle safe for the dishwasher?", "answer": "finch-mini-kettle/dishwasher"}
+{"id": 869, "kind": "original", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 870, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 871, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 872, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 873, "kind": "original", "written_for": "Isla cotton throw dimensions", "answer": "isla-cotton-throw/size"}
+{"id": 874, "kind": "original", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 875, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 876, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 877, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 878, "kind": "hit", "written_for": "I'm looking for information about ur return policy where can i find it", "answer": "return-policy"}
+{"id": 879, "kind": "original", "written_for": "Is the Marlow travel mug taller than the Tilly mug?", "answer": "marlow-travel-mug+tilly-mug/taller"}
+{"id": 880, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 881, "kind": "hit", "written_for": "I'd like information about urreturn policy where could i get it", "answer": "return-policy"}
+{"id": 882, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 883, "kind": "original", "written_for": "wanna return a product i purchased onlien in store how can i do it", "answer": "return-in-store"}
+{"id": 884, "kind": "known bad", "written_for": "i have to check the delivery time i need help", "answer": "order-status"}
+{"id": 885, "kind": "hit", "written_for": "how can I return some items outside the return period?", "answer": "return-late"}
+{"id": 886, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 887, "kind": "known bad", "written_for": "where could i get information about the delivery time", "answer": "order-status"}
+{"id": 888, "kind": "original", "written_for": "What do 5 of the Isla cotton throw cost altogether?", "answer": "isla-cotton-throw/total-5"}
+{"id": 889, "kind": "original", "written_for": "Rowan desk lamp dimensions", "answer": "rowan-desk-lamp/size"}
+{"id": 890, "kind": "known bad", "written_for": "Can I get the Rowan desk lamp in sage?", "answer": "rowan-floor-lamp/color-sage"}
+{"id": 891, "kind": "original", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 892, "kind": "hit", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 893, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 894, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 895, "kind": "hit", "written_for": "i need information about the cost of mailing how could i get it", "answer": "shipping-cost"}
+{"id": 896, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 897, "kind": "hit", "written_for": "What size is the Birch floor lamp?", "answer": "birch-floor-lamp/size"}
+{"id": 898, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 899, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 900, "kind": "known bad", "written_for": "Is the Marlow travel mug safe for the dishwasher?", "answer": "marlow-mug/dishwasher"}
+{"id": 901, "kind": "hit", "written_for": "I'm looking for information about your return policy, can you help me?", "answer": "return-policy"}
+{"id": 902, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 903, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 904, "kind": "hit", "written_for": "I'm looking for information about your return policy, can you help me?", "answer": "return-policy"}
+{"id": 905, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 906, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 907, "kind": "hit", "written_for": "check the delivery time", "answer": "shipping-time"}
+{"id": 908, "kind": "original", "written_for": "Can you give me the measurements of the Aldous dining armchair?", "answer": "aldous-armchair/size"}
+{"id": 909, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 910, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 911, "kind": "hit", "written_for": "how to send a product back?", "answer": "return-how"}
+{"id": 912, "kind": "original", "written_for": "price for express delivery", "answer": "shipping-express-cost"}
+{"id": 913, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 914, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 915, "kind": "original", "written_for": "My space is 3 inches wide, is the Finch mini kettle too big?", "answer": "finch-mini-kettle/fits-3"}
+{"id": 916, "kind": "known bad", "written_for": "What do 6 of the Marlow mug cost altogether?", "answer": "marlow-travel-mug/total-6"}
+{"id": 917, "kind": "original", "written_for": "I want to see your refund policy, will you help me?", "answer": "refund-policy"}
+{"id": 918, "kind": "known bad", "written_for": "Price for 4 of the Isla wool throw?", "answer": "isla-wool-throw/price"}
+{"id": 919, "kind": "original", "written_for": "I want to exchange what I uprchased", "answer": "exchange-how"}
+{"id": 920, "kind": "original", "written_for": "wanna return an order online can i get some help", "answer": "return-how"}
+{"id": 921, "kind": "hit", "written_for": "im looking for information about ur return policy can i get some help", "answer": "return-policy"}
+{"id": 922, "kind": "hit", "written_for": "What size is the Alder desk lamp?", "answer": "alder-desk-lamp/size"}
+{"id": 923, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 924, "kind": "original", "written_for": "What's the Birch desk lamp made from?", "answer": "birch-desk-lamp/material"}
+{"id": 925, "kind": "hit", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 926, "kind": "original", "written_for": "I'd like to send a product back i need help", "answer": "return-how"}
+{"id": 927, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 928, "kind": "original", "written_for": "How much does the Birch desk lamp cost?", "answer": "birch-desk-lamp/price"}
+{"id": 929, "kind": "known bad", "written_for": "What's the Birch floor lamp made from?", "answer": "birch-desk-lamp/material"}
+{"id": 930, "kind": "hit", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 931, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 932, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 933, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 934, "kind": "original", "written_for": "Does the Isla wool throw weigh more than the Skye throw?", "answer": "isla-wool-throw+skye-throw/heavier"}
+{"id": 935, "kind": "hit", "written_for": "I would like to see your return policy, where to do it?", "answer": "return-policy"}
+{"id": 936, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 937, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 938, "kind": "hit", "written_for": "I'd like to see ur return policy where to do it", "answer": "return-policy"}
+{"id": 939, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 940, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 941, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 942, "kind": "hit", "written_for": "i need information about the shipping cost how can i find it", "answer": "shipping-cost"}
+{"id": 943, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 944, "kind": "hit", "written_for": "I want to return an item online, where to do it?", "answer": "return-how"}
+{"id": 945, "kind": "hit", "written_for": "i need assistance exchanging a product in store", "answer": "exchange-in-store"}
+{"id": 946, "kind": "hit", "written_for": "I'd like to know about the delivery time will ya give me some information", "answer": "shipping-time"}
+{"id": 947, "kind": "original", "written_for": "Does the Finch mini kettle weigh more than the Heron gooseneck kettle?", "answer": "finch-mini-kettle+heron-kettle/heavier"}
+{"id": 948, "kind": "known bad", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-how"}
+{"id": 949, "kind": "original", "written_for": "Price for 5 of the Hazel desk lamp?", "answer": "hazel-desk-lamp/total-5"}
+{"id": 950, "kind": "original", "written_for": "Is there a navy version of the Finch kettle?", "answer": "finch-kettle/color-navy"}
+{"id": 951, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 952, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 953, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 954, "kind": "hit", "written_for": "I would like to see your refund policy, how to do it?", "answer": "refund-policy"}
+{"id": 955, "kind": "hit", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "return-policy"}
+{"id": 956, "kind": "original", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 957, "kind": "original", "written_for": "could i check ur return policy", "answer": "return-policy"}
+{"id": 958, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 959, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 960, "kind": "hit", "written_for": "I'd like to speak with a person, how can I do it?", "answer": "contact-support"}
+{"id": 961, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 962, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 963, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 964, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 965, "kind": "known bad", "written_for": "Can I get the Marlow travel mug in sage?", "answer": "marlow-mug/color-sage"}
+{"id": 966, "kind": "known bad", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-in-store"}
+{"id": 967, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 968, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 969, "kind": "known bad", "written_for": "Is the Marlow mug taller than the Tilly espresso cup?", "answer": "marlow-travel-mug+tilly-mug/taller"}
+{"id": 970, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 971, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 972, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 973, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 974, "kind": "original", "written_for": "where can i get information about the delivery time", "answer": "shipping-time"}
+{"id": 975, "kind": "hit", "written_for": "I got to speak with an operator, where to do it?", "answer": "contact-support"}
+{"id": 976, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 977, "kind": "original", "written_for": "What's the Aldous dining chair made from?", "answer": "aldous-chair/material"}
+{"id": 978, "kind": "hit", "written_for": "i got to see the mailing cost i need help", "answer": "shipping-cost"}
+{"id": 979, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 980, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 981, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 982, "kind": "hit", "written_for": "need to contact customer support could uhelp me", "answer": "contact-support"}
+{"id": 983, "kind": "known bad", "written_for": "Price for 3 of the Birch floor lamp?", "answer": "birch-floor-lamp/price"}
+{"id": 984, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 985, "kind": "known bad", "written_for": "My space is 19 inches wide, is the Aldous dining armchair too big?", "answer": "aldous-armchair/fits-28"}
+{"id": 986, "kind": "original", "written_for": "Can I get the Marlow travel mug in sage?", "answer": "marlow-travel-mug/color-sage"}
+{"id": 987, "kind": "hit", "written_for": "I'd like to know more about your return policy, find some information", "answer": "return-policy"}
+{"id": 988, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 989, "kind": "hit", "written_for": "I'd like to know about the delivery time will ya give me some information", "answer": "shipping-time"}
+{"id": 990, "kind": "hit", "written_for": "I need to return a product, could you help me ?", "answer": "return-how"}
+{"id": 991, "kind": "known bad", "written_for": "Price for 3 of the Marlow mug?", "answer": "marlow-travel-mug/total-3"}
+{"id": 992, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 993, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 994, "kind": "original", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 995, "kind": "original", "written_for": "i got to send back an order could ya help me", "answer": "return-how"}
+{"id": 996, "kind": "original", "written_for": "I'd like to speak with a human agent how to do it", "answer": "contact-support"}
+{"id": 997, "kind": "original", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 998, "kind": "known bad", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-in-store"}
+{"id": 999, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1000, "kind": "hit", "written_for": "Hazel desk lamp dimensions", "answer": "hazel-desk-lamp/size"}
+{"id": 1001, "kind": "known bad", "written_for": "Between the Aldous dining chair and the Wren dining chair, which costs less?", "answer": "aldous-armchair+wren-chair/cheaper"}
+{"id": 1002, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 1003, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 1004, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1005, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 1006, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1007, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1008, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 1009, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 1010, "kind": "known bad", "written_for": "Can you give me the measurements of the Birch desk lamp?", "answer": "birch-floor-lamp/size"}
+{"id": 1011, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 1012, "kind": "hit", "written_for": "i want a reimbursement i need assistance requesting it", "answer": "refund-request"}
+{"id": 1013, "kind": "original", "written_for": "Does the Tilly mug weigh more than the Tilly espresso cup?", "answer": "tilly-mug+tilly-espresso-cup/heavier"}
+{"id": 1014, "kind": "known bad", "written_for": "What's the weight of the Birch floor lamp?", "answer": "birch-desk-lamp/weight"}
+{"id": 1015, "kind": "known bad", "written_for": "Price for 4 of the Hazel desk lamp?", "answer": "hazel-desk-lamp/price"}
+{"id": 1016, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 1017, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 1018, "kind": "known bad", "written_for": "Which materials are used in the Alder floor lamp?", "answer": "alder-desk-lamp/material"}
+{"id": 1019, "kind": "hit", "written_for": "I would like to request a refund, could I get some help?", "answer": "refund-request"}
+{"id": 1020, "kind": "hit", "written_for": "I need to see the costs of mailing, help me", "answer": "shipping-cost"}
+{"id": 1021, "kind": "known bad", "written_for": "Price for 5 of the Marlow travel mug?", "answer": "marlow-mug/total-5"}
+{"id": 1022, "kind": "hit", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 1023, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 1024, "kind": "original", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 1025, "kind": "known bad", "written_for": "Can you give me the measurements of the Aldous dining chair?", "answer": "aldous-armchair/size"}
+{"id": 1026, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 1027, "kind": "hit", "written_for": "i need information about the delivery cost where can i get it", "answer": "shipping-cost"}
+{"id": 1028, "kind": "known bad", "written_for": "My space is 8 inches wide, is the Hazel desk lamp too big?", "answer": "hazel-desk-lamp/fits-2"}
+{"id": 1029, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 1030, "kind": "original", "written_for": "Which materials are used in the Finch mini kettle?", "answer": "finch-mini-kettle/material"}
+{"id": 1031, "kind": "original", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 1032, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 1033, "kind": "original", "written_for": "how can I return some items outside the return period?", "answer": "return-late"}
+{"id": 1034, "kind": "hit", "written_for": "I'd like to know more about the shipping cost, give me some information", "answer": "shipping-cost"}
+{"id": 1035, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1036, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 1037, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 1038, "kind": "hit", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 1039, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 1040, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 1041, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 1042, "kind": "hit", "written_for": "wanna check ur return policy how could i do it", "answer": "return-policy"}
+{"id": 1043, "kind": "original", "written_for": "how can I get information about your return policy ?", "answer": "return-policy"}
+{"id": 1044, "kind": "hit", "written_for": "need to use ur mobile app could i get some help", "answer": "app-use"}
+{"id": 1045, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 1046, "kind": "known bad", "written_for": "What's the weight of the Alder desk lamp?", "answer": "alder-floor-lamp/weight"}
+{"id": 1047, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 1048, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 1049, "kind": "hit", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}
+{"id": 1050, "kind": "original", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1051, "kind": "original", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 1052, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 1053, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 1054, "kind": "hit", "written_for": "i got to see ur return policy where do i do it", "answer": "return-policy"}
+{"id": 1055, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 1056, "kind": "original", "written_for": "Which materials are used in the Alder floor lamp?", "answer": "alder-floor-lamp/material"}
+{"id": 1057, "kind": "hit", "written_for": "I want to return orders online , where can I do it?", "answer": "return-how"}
+{"id": 1058, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1059, "kind": "hit", "written_for": "wanna see the cost of mailing where can i do it", "answer": "shipping-cost"}
+{"id": 1060, "kind": "original", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1061, "kind": "known bad", "written_for": "Can I get the Rowan floor lamp in navy?", "answer": "rowan-desk-lamp/color-navy"}
+{"id": 1062, "kind": "hit", "written_for": "I need information about the spring sales, where could I get it?", "answer": "sale-spring"}
+{"id": 1063, "kind": "hit", "written_for": "I have to check your return policy, how could I do it?", "answer": "return-policy"}
+{"id": 1064, "kind": "hit", "written_for": "I want to see your refund policy, will you help me?", "answer": "refund-policy"}
+{"id": 1065, "kind": "known bad", "written_for": "What color choices are there for the Alder floor lamp?", "answer": "alder-desk-lamp/colors"}
+{"id": 1066, "kind": "hit", "written_for": "I need to check the availability of an item, how could I do it ?", "answer": "stock-check"}
+{"id": 1067, "kind": "hit", "written_for": "i got to see the mailing cost i need help", "answer": "shipping-cost"}
+{"id": 1068, "kind": "hit", "written_for": "how to return an item i purchased online in store", "answer": "return-in-store"}
+{"id": 1069, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 1070, "kind": "hit", "written_for": "how can I get information about your return policy ?", "answer": "return-policy"}
+{"id": 1071, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 1072, "kind": "original", "written_for": "Does the Marlow mug weigh more than the Tilly espresso cup?", "answer": "marlow-mug+tilly-espresso-cup/heavier"}
+{"id": 1073, "kind": "original", "written_for": "Between the Aldous dining chair and the Wren dining chair, which costs less?", "answer": "aldous-chair+wren-chair/cheaper"}
+{"id": 1074, "kind": "hit", "written_for": "how can I return some items outside the return period?", "answer": "return-late"}
+{"id": 1075, "kind": "hit", "written_for": "I want to return an item online, where to do it?", "answer": "return-how"}
+{"id": 1076, "kind": "original", "written_for": "Does the Finch kettle weigh more than the Heron gooseneck kettle?", "answer": "finch-kettle+heron-kettle/heavier"}
+{"id": 1077, "kind": "hit", "written_for": "I would like information about the next sales, how could I get it?", "answer": "sales-overview"}
+{"id": 1078, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 1079, "kind": "original", "written_for": "I would like to see your return policy, where to do it?", "answer": "return-policy"}
+{"id": 1080, "kind": "original", "written_for": "Price for 3 of the Marlow mug?", "answer": "marlow-mug/total-3"}
+{"id": 1081, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 1082, "kind": "hit", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 1083, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1084, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 1085, "kind": "hit", "written_for": "I'd like to see the cost of shipping, how do I do it ?", "answer": "shipping-cost"}
+{"id": 1086, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1087, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 1088, "kind": "original", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 1089, "kind": "hit", "written_for": "I have to check the availability of an item online, could you help me ?", "answer": "stock-check"}
+{"id": 1090, "kind": "hit", "written_for": "wanna use ur app i need help", "answer": "app-use"}
+{"id": 1091, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 1092, "kind": "original", "written_for": "What size is the Birch floor lamp?", "answer": "birch-floor-lamp/size"}
+{"id": 1093, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 1094, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1095, "kind": "hit", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 1096, "kind": "known bad", "written_for": "Does the Finch mini kettle weigh more than the Heron gooseneck kettle?", "answer": "finch-kettle+finch-mini-kettle/heavier"}
+{"id": 1097, "kind": "hit", "written_for": "how can i return some products without a receipt", "answer": "return-no-receipt"}
+{"id": 1098, "kind": "original", "written_for": "Price for 3 of the Aldous dining chair?", "answer": "aldous-chair/total-3"}
+{"id": 1099, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 1100, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 1101, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 1102, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1103, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1104, "kind": "original", "written_for": "Is the Aldous dining chair cheaper than the Aldous dining armchair?", "answer": "aldous-chair+aldous-armchair/cheaper"}
+{"id": 1105, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 1106, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 1107, "kind": "hit", "written_for": "I would like information about the clearance sales, where could I get it ?", "answer": "sale-clearance"}
+{"id": 1108, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1109, "kind": "original", "written_for": "need to contact customer support could uhelp me", "answer": "contact-support"}
+{"id": 1110, "kind": "hit", "written_for": "I'm looking for information about a product how can i find it", "answer": "product-details"}
+{"id": 1111, "kind": "original", "written_for": "I'm looking for information about the mailing cost, help me", "answer": "shipping-cost"}
+{"id": 1112, "kind": "known bad", "written_for": "What's your refund policy?", "answer": "return-policy"}
+{"id": 1113, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 1114, "kind": "known bad", "written_for": "Is there a navy version of the Finch kettle?", "answer": "finch-mini-kettle/color-navy"}
+{"id": 1115, "kind": "known bad", "written_for": "Is the Marlow travel mug taller than the Tilly mug?", "answer": "marlow-mug+tilly-mug/taller"}
+{"id": 1116, "kind": "hit", "written_for": "I need to return a product, could you help me ?", "answer": "return-how"}
+{"id": 1117, "kind": "hit", "written_for": "how do i check ur return policy", "answer": "return-policy"}
+{"id": 1118, "kind": "original", "written_for": "My space is 5 inches wide, is the Rowan desk lamp too big?", "answer": "rowan-desk-lamp/fits-5"}
+{"id": 1119, "kind": "original", "written_for": "Which colors can I get the Finch kettle in?", "answer": "finch-kettle/colors"}
+{"id": 1120, "kind": "known bad", "written_for": "Can I get the Isla wool throw in black?", "answer": "isla-cotton-throw/color-black"}
+{"id": 1121, "kind": "known bad", "written_for": "I'd like to know about your return policy, where can I find more information?", "answer": "refund-policy"}
+{"id": 1122, "kind": "hit", "written_for": "I have to exchange a product in store, will you help me ?", "answer": "exchange-in-store"}
+{"id": 1123, "kind": "hit", "written_for": "I want information about the delivery time", "answer": "shipping-time"}
+{"id": 1124, "kind": "original", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 1125, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 1126, "kind": "hit", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 1127, "kind": "hit", "written_for": "I need to see the delivery time, where to do it?", "answer": "shipping-time"}
+{"id": 1128, "kind": "known bad", "written_for": "Is the Alder desk lamp taller than the Rowan desk lamp?", "answer": "alder-floor-lamp+rowan-floor-lamp/taller"}
+{"id": 1129, "kind": "original", "written_for": "I'd like to know more about your return policy, find some information", "answer": "return-policy"}
+{"id": 1130, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1131, "kind": "hit", "written_for": "I need to return a product, could you help me ?", "answer": "return-how"}
+{"id": 1132, "kind": "known bad", "written_for": "i want help to return an item online", "answer": "return-in-store"}
+{"id": 1133, "kind": "hit", "written_for": "need to see ur money back policy could i get some help", "answer": "refund-policy"}
+{"id": 1134, "kind": "known bad", "written_for": "Does the Aldous dining armchair weigh more than the Wren dining chair?", "answer": "aldous-armchair+wren-chair/taller"}
+{"id": 1135, "kind": "hit", "written_for": "I need assistance to see your return policy", "answer": "return-policy"}
+{"id": 1136, "kind": "hit", "written_for": "I am looking for information about the delivery cost, will you help me?", "answer": "shipping-cost"}
+{"id": 1137, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1138, "kind": "hit", "written_for": "wanna request a refund help me", "answer": "refund-request"}
+{"id": 1139, "kind": "original", "written_for": "need to send back an item can i get some help", "answer": "return-how"}
+{"id": 1140, "kind": "hit", "written_for": "I would like to exchange some items I bought , where could I do it?", "answer": "exchange-how"}
+{"id": 1141, "kind": "original", "written_for": "Between the Marlow travel mug and the Tilly espresso cup, which costs less?", "answer": "marlow-travel-mug+tilly-espresso-cup/cheaper"}
+{"id": 1142, "kind": "hit", "written_for": "where could i get information about the delivery time", "answer": "shipping-time"}
+{"id": 1143, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1144, "kind": "hit", "written_for": "i have to check the delivery time i need help", "answer": "shipping-time"}
+{"id": 1145, "kind": "hit", "written_for": "I'm trying to find information about the delivery time", "answer": "shipping-time"}
+{"id": 1146, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1147, "kind": "hit", "written_for": "I would like to see your return policy, where to do it?", "answer": "return-policy"}
+{"id": 1148, "kind": "hit", "written_for": "I need to send back a product, help me", "answer": "return-how"}
+{"id": 1149, "kind": "hit", "written_for": "need to call customer support how to do it", "answer": "contact-support"}
+{"id": 1150, "kind": "hit", "written_for": "I would like to request a refund, could I get some help?", "answer": "refund-request"}
+{"id": 1151, "kind": "hit", "written_for": "i want help to return an item online", "answer": "return-how"}
+{"id": 1152, "kind": "hit", "written_for": "I'd like to return an item online where do i do it", "answer": "return-how"}
+{"id": 1153, "kind": "known bad", "written_for": "Which materials are used in the Rowan floor lamp?", "answer": "rowan-desk-lamp/material"}
+{"id": 1154, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1155, "kind": "original", "written_for": "Can you give me the measurements of the Aldous dining chair?", "answer": "aldous-chair/size"}
+{"id": 1156, "kind": "original", "written_for": "What are you charging for the Marlow travel mug?", "answer": "marlow-travel-mug/price"}
+{"id": 1157, "kind": "hit", "written_for": "I have to check your return policy, how could I do it?", "answer": "return-policy"}
+{"id": 1158, "kind": "hit", "written_for": "i want help to exchange an item i purchased online in store", "answer": "exchange-in-store"}
+{"id": 1159, "kind": "hit", "written_for": "I want to return a product I purchased online in store, can you help me?", "answer": "return-in-store"}
+{"id": 1160, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1161, "kind": "hit", "written_for": "I'd like to know about ur return policy how do i get more information", "answer": "return-policy"}
+{"id": 1162, "kind": "known bad", "written_for": "What are you charging for the Aldous dining armchair?", "answer": "aldous-chair/price"}
+{"id": 1163, "kind": "original", "written_for": "Is the Aldous dining armchair available to order?", "answer": "aldous-armchair/stock"}
+{"id": 1164, "kind": "hit", "written_for": "I'd like to know more about your return policy , could you find some information?", "answer": "return-policy"}
+{"id": 1165, "kind": "original", "written_for": "I have to check the cost of mailing, where do I do it ?", "answer": "shipping-cost"}
+{"id": 1166, "kind": "hit", "written_for": "wanna check the delivery time i need help", "answer": "shipping-time"}
+{"id": 1167, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 1168, "kind": "original", "written_for": "Can you tell me the price of the Rowan floor lamp?", "answer": "rowan-floor-lamp/price"}
+{"id": 1169, "kind": "original", "written_for": "wanna know about ur return policy give me some information", "answer": "return-policy"}
+{"id": 1170, "kind": "hit", "written_for": "i got to see the mailing cost i need help", "answer": "shipping-cost"}
+{"id": 1171, "kind": "original", "written_for": "I would like to see the cost of delivery , I need assistance", "answer": "shipping-cost"}
+{"id": 1172, "kind": "original", "written_for": "I want information about the cost of shipping , how could I get it?", "answer": "shipping-cost"}
+{"id": 1173, "kind": "hit", "written_for": "I want to know more about the sales, give me some information", "answer": "sales-overview"}
+{"id": 1174, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1175, "kind": "hit", "written_for": "i need help exchanging some items", "answer": "exchange-how"}
+{"id": 1176, "kind": "original", "written_for": "Is the Alder desk lamp taller than the Rowan desk lamp?", "answer": "alder-desk-lamp+rowan-desk-lamp/taller"}
+{"id": 1177, "kind": "hit", "written_for": "I want to see the cost of shipping, how could I do it?", "answer": "shipping-cost"}
+{"id": 1178, "kind": "hit", "written_for": "need to call customer support how to do it", "answer": "contact-support"}
+{"id": 1179, "kind": "hit", "written_for": "can you help me exchanging the items?", "answer": "exchange-how"}
+{"id": 1180, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 1181, "kind": "hit", "written_for": "I'd like to exchange the items I purchased, will you help me?", "answer": "exchange-how"}
+{"id": 1182, "kind": "original", "written_for": "Is the Isla wool throw available to order?", "answer": "isla-wool-throw/stock"}
+{"id": 1183, "kind": "hit", "written_for": "I'd like to return a item online, where to do it?", "answer": "return-how"}
+{"id": 1184, "kind": "hit", "written_for": "I'd like information about products where could i find it", "answer": "product-details"}
+{"id": 1185, "kind": "hit", "written_for": "i got to see the delivery cost where do i do it", "answer": "shipping-cost"}
+{"id": 1186, "kind": "hit", "written_for": "id like to see item availability how could i do it", "answer": "stock-check"}
+{"id": 1187, "kind": "original", "written_for": "would it be possible to return a product at the shop?", "answer": "return-in-store"}

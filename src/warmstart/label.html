@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the replies</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --soft: #8881; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 720px; padding: 24px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .quiet { opacity: .7; font-size: 15px; }
+  progress { width: 100%; height: 8px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
+  .card h2 { font-size: 14px; font-weight: 600; margin: 0 0 4px; opacity: .7; }
+  .card div { margin-bottom: 18px; overflow-wrap: anywhere; }
+  .card div:last-child { margin: 0; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { font: inherit; padding: 10px 18px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--soft); color: inherit; cursor: pointer; }
+  button[aria-pressed=true] { outline: 3px solid Highlight; }
+  button:disabled { opacity: .4; cursor: default; }
+  textarea { width: 100%; font: 14px/1.4 ui-monospace, monospace; }
+  details { margin-top: 24px; }
+  input { font: inherit; width: 100%; padding: 8px 12px; margin: 12px 0; border-radius: 10px; border: 1px solid var(--line); }
+  #facts p { margin: 0 0 8px; font-size: 15px; }
+  [hidden] { display: none !important; }
+</style>
+<h1>Is this reply right for this question?</h1>
+<p class="quiet">Good: it answers what was asked, and what it says is true. Bad: it answers something else, or
+is wrong. Some are bad on purpose. Your answers are kept in this browser, so you can stop and come back.</p>
+<progress id="bar" max="1" value="0" aria-label="Progress"></progress>
+<p class="quiet" id="count" role="status"></p>
+<main id="item">
+  <div class="card">
+    <h2 id="who"></h2><div id="question"></div>
+    <h2>Reply</h2><div id="reply"></div>
+  </div>
+  <div class="row">
+    <button data-v="g">Good (G)</button><button data-v="b">Bad (B)</button><button data-v="u">Not sure (U)</button>
+    <button id="back">Back</button>
+  </div>
+</main>
+<section id="end" hidden>
+  <p>That's all of them. Copy the line below and paste it into the chat.</p>
+  <textarea id="out" rows="6" readonly aria-label="Your answers"></textarea>
+  <div class="row"><button id="copy">Copy my answers</button><button id="again">Go back to the last one</button></div>
+</section>
+<details open>
+  <summary>Look up the store's facts</summary>
+  <input id="find" placeholder="Search, for example: Aldous, exchange, Canada" aria-label="Search the store's facts">
+  <div id="facts"></div>
+</details>
+<script>
+const ITEMS = /*ITEMS*/[], FACTS = /*FACTS*/[], NAME = /*NAME*/"";
+const $ = id => document.getElementById(id);
+let given = {};
+try { given = JSON.parse(localStorage.getItem(NAME)) || {}; } catch {}
+let at = ITEMS.findIndex(i => !given[i.id]);
+if (at < 0) at = ITEMS.length;
+function show() {
+  const done = at >= ITEMS.length, item = ITEMS[at];
+  $("item").hidden = done; $("end").hidden = !done;
+  $("bar").value = at / ITEMS.length;
+  $("count").textContent = done ? `All ${ITEMS.length} done` : `${at + 1} of ${ITEMS.length}`;
+  if (done) { $("out").value = ITEMS.map(i => i.id + given[i.id]).join(" "); return; }
+  $("who").textContent = item.plan === "plus" ? "Question from a Plus member" : "Question";
+  $("question").textContent = item.question;
+  $("reply").textContent = item.reply;
+  $("back").disabled = at === 0;
+  document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", given[item.id] === b.dataset.v));
+}
+function give(v) {
+  if (at >= ITEMS.length) return;
+  given[ITEMS[at].id] = v;
+  try { localStorage.setItem(NAME, JSON.stringify(given)); } catch {}
+  at++; show();
+}
+function look() {
+  const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+  $("facts").replaceChildren(...FACTS.filter(f => words.every(w => f.toLowerCase().includes(w))).map(f => {
+    const p = document.createElement("p"); p.textContent = f; return p; }));
+}
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => give(b.dataset.v));
+$("back").onclick = $("again").onclick = () => { at--; show(); };
+$("copy").onclick = async () => {
+  $("out").select();
+  try { await navigator.clipboard.writeText($("out").value); } catch { document.execCommand("copy"); }
+  $("copy").textContent = "Copied";
+};
+$("find").oninput = look;
+document.onkeydown = e => {
+  if (e.target === $("find") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ("gbu".includes(e.key.toLowerCase()) && e.key.length === 1) give(e.key.toLowerCase());
+};
+look(); show();
+</script>
+</html>
