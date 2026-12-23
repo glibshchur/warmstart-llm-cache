@@ -1,0 +1,51 @@
+{
+  "store": {
+    "personal": 157,
+    "missed": 0,
+    "missed_below": 0.018900205511968693,
+    "general": 3858,
+    "blocked": 20,
+    "reasons": {
+      "general": 3838,
+      "asks us to look them up": 2,
+      "talks about something that already happened to them": 4,
+      "unsure: theirs, but not something we explain how to do": 11,
+      "asks if or when something happened": 3,
+      "unsure: can't read it": 1,
+      "asks for past orders": 154,
+      "asks what we hold on them": 2
+    },
+    "ms_each": 0.061918290362114624
+  },
+  "product": {
+    "personal": 0,
+    "missed": 0,
+    "missed_below": null,
+    "general": 975,
+    "blocked": 0,
+    "reasons": {
+      "general": 975
+    },
+    "ms_each": 0.057346769250356235
+  },
+  "hard": {
+    "personal": 70,
+    "missed": 3,
+    "missed_below": 0.1070552253053857,
+    "general": 70,
+    "blocked": 9,
+    "reasons": {
+      "holds a personal detail": 7,
+      "unsure: theirs, but not something we explain how to do": 4,
+      "unsure: can't read it": 9,
+      "talks about something that already happened to them": 29,
+      "asks us to look them up": 9,
+      "asks if or when something happened": 10,
+      "asks where something is": 2,
+      "asks what we hold on them": 2,
+      "general": 64,
+      "asks for past orders": 4
+    },
+    "ms_each": 0.054813948060785024
+  }
+}

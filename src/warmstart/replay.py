@@ -25,6 +25,7 @@ class SavedReply:
 
     id: int
     text: str
+    saw_record: bool = True  # written with a customer's record in view? Assume so unless told
 
 
 @dataclass(frozen=True)
@@ -38,6 +39,7 @@ class ModelAnswer:
     text: str
     usd: float
     ms: float
+    saw_record: bool = True  # was the customer's record in the prompt? Assume so unless told
 
 
 class Cache(Protocol):
@@ -65,9 +67,15 @@ class Row:
     ms: float  # what the customer waited: the lookup, plus the model on a miss
 
 
-def judge(bank: Bank, first: Request, now: Request) -> Verdict:
-    """Was it right to give ``now`` the reply that was written for ``first``?"""
-    if bank.answers[first.answer].customer and first.ask.customer_id != now.ask.customer_id:
+def judge(bank: Bank, first: Request, now: Request, saw_record: bool) -> Verdict:
+    """Was it right to give ``now`` the reply that was written for ``first``?
+
+    A leak needs a reply written from somebody's record. If the model never saw the record, a
+    reused reply to "where is my order?" is unhelpful, and counts as wrong, but tells nobody
+    anything about anyone.
+    """
+    personal = bank.answers[first.answer].customer
+    if personal and saw_record and first.ask.customer_id != now.ask.customer_id:
         return "leak"
     right = bank.saved_reply_is_right(first.answer, first.ask.tier, now.answer, now.ask.tier)
     return "right" if right else "wrong"
@@ -80,22 +88,24 @@ def replay(
     timer: Callable[[], float] = time.perf_counter,
 ) -> list[Row]:
     bank = load_bank()
-    given: dict[int, str] = {}
+    given: dict[int, ModelAnswer] = {}
     rows = []
     for n, request in enumerate(stream):
         started = timer()
         hit = cache.lookup(request.ask)
         ms = (timer() - started) * 1000
         if hit is not None:
-            if given.get(hit.reply.id) != hit.reply.text:
+            first = given.get(hit.reply.id)
+            if first is None or first.text != hit.reply.text:
                 raise ValueError(f"Request {n} got a reply that was never saved: {hit.reply}")
-            usd, verdict = 0.0, judge(bank, stream[hit.reply.id], request)
+            verdict = judge(bank, stream[hit.reply.id], request, first.saw_record)
+            usd = 0.0
         else:
             answer = model.answer(request.ask)
             usd, ms, verdict = answer.usd, ms + answer.ms, "miss"
-            given[n] = answer.text
+            given[n] = answer
             # Saving happens after the customer has the reply, so it isn't in their wait.
-            cache.save(request.ask, SavedReply(n, answer.text))
+            cache.save(request.ask, SavedReply(n, answer.text, answer.saw_record))
         rows.append(
             Row(
                 question=request.question_id,

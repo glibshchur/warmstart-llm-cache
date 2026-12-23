@@ -11,8 +11,8 @@ customer-leak tests exist before the layers they judge.
 | 0 | Scaffold | uv project, ruff, pytest, CI, this plan | CI is green from commit one, so every later step proves it didn't break the last one. | $0 | done |
 | 1 | Store and questions | Policies, products, customers, questions labelled by the answer they need, near-twins | A cache can't be scored without an answer key. | $0 | done |
 | 2 | Replay harness | Replays traffic through any cache; reports hit rate, cost, p50 and p95 latency, false hits. Tested on fake caches, including a deliberately bad one | It has to catch a bad cache before it is trusted to approve a good one. | $0 | done |
-| 3 | No-cache baseline | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$1.70 | built and tested; paid run not made yet |
-| 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | |
+| 3 | No-cache baseline (the paid run follows step 4) | Model client, recorder, spend limit, the "before" numbers | Every saving claimed later is a difference from this run. | ~$1.70 | built and tested; paid run not made yet |
+| 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | ~$1 | |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
@@ -76,8 +76,31 @@ mistake then gives a generic answer, not somebody else's order. An unsure router
 Given up: hits on repeat questions from the same customer. Would change if those turned out to be
 common, and then only with a cache scoped to one customer.
 
+**Two checks, because the first one isn't good enough (step 4).** Rules decide the route before the
+cache, in about 0.06 ms. On questions they were not tuned on, they miss a lot:
+
+| Unseen questions | Personal | Missed | General | Wrongly kept out |
+|---|---|---|---|---|
+| Store questions | 464 | 48 (10%) | 2,671 | 14 (0.5%) |
+| Product questions | 0 | - | 1,018 | 0 |
+| Hard ones, written without sight of the rules | 70 | 28 (40%) | 70 | 10 (14%) |
+
+On the hard ones used for tuning the same rules missed 3 of 70, so that score was mostly
+memorizing. A missed question is not a leak, because the model gets it without the record. The
+model is told to answer NEEDS_RECORD in that case. The question is then asked again with the
+record, and nothing is saved. How often the model does this is measured in the paid baseline run.
+
+What is still open: a missed question could match a saved general reply in the semantic layer. Step
+7 computes an embedding of every question anyway, so it will try using that to route as well. The
+unseen questions have been scored once and not read.
+
+**A leak means a reply written from someone's record (step 4).** The harness used to call any reused
+reply to a personal question a leak. If the model never saw a record there is nothing private in
+it. It is still a wrong reply, and counts against the 1% target.
+
 **Versions in the key are fingerprints of the content.** The key holds the model, its settings,
-the tools, the customer tier, and the prompt, policy and catalogue versions. Each version is a hash
+the customer tier, and the prompt, policy and catalogue versions. (The assistant has no tools; if it
+gets any, their definitions belong in the key too.) Each version is a hash
 of the text itself, so nobody can forget to bump a number. Given up: keeping answers that a small
 edit didn't affect. Any change empties everything that depended on it.
 

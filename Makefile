@@ -1,9 +1,10 @@
-.PHONY: help install test lint fmt replay baseline-price baseline bitext
+.PHONY: help install test lint fmt replay router baseline-price baseline bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
 	@echo "make test      run the test suite (no API keys, no services needed)"
 	@echo "make replay    replay 1,000 questions through the fake caches (no API keys)"
+	@echo "make router    score the router on the tuning questions (no API keys)"
 	@echo "make baseline-price   what the no-cache run would cost (needs a key, spends nothing)"
 	@echo "make baseline  the paid no-cache run: make baseline MAX_USD=3"
 	@echo "make lint      ruff lint + format check, same as CI"
@@ -26,6 +27,9 @@ fmt:
 
 replay:
 	uv run python -m warmstart.run_fakes
+
+router:
+	uv run python -m warmstart.run_router
 
 baseline-price:
 	uv run python -m warmstart.baseline

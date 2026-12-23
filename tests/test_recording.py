@@ -1,11 +1,12 @@
 """Paid replies are kept, never paid for twice, and a run can't overspend."""
 
 from collections import Counter
+from dataclasses import replace
 from threading import Lock
 
 import pytest
 
-from warmstart.baseline import spent_so_far, with_everything
+from warmstart.baseline import spent_so_far
 from warmstart.client import Finish, ModelReply, Settings, SpendLimit, SpendLimitReached, price_for
 from warmstart.fakes import NoCache
 from warmstart.recording import (
@@ -14,9 +15,12 @@ from warmstart.recording import (
     RecordedModel,
     Recording,
     record,
+    record_traffic,
 )
-from warmstart.replay import replay, summarize
-from warmstart.traffic import make_traffic
+from warmstart.replay import Hit, SavedReply, replay, summarize
+from warmstart.routed import RoutedCache, routed_request
+from warmstart.router import Route
+from warmstart.traffic import Ask, make_traffic
 
 
 class ScriptedClient:
@@ -48,7 +52,7 @@ def stream():
 
 @pytest.fixture
 def requests(stream):
-    return [with_everything(r.ask) for r in stream]
+    return [routed_request(r.ask) for r in stream]
 
 
 def open_recording(tmp_path, settings=None):
@@ -63,7 +67,7 @@ def test_a_recorded_run_plays_back_through_the_harness(tmp_path, stream, request
     assert client.calls == len(stream)
 
     # Read back from the file, as a later run would.
-    model = RecordedModel(open_recording(tmp_path), with_everything)
+    model = RecordedModel(open_recording(tmp_path))
     summary = summarize(replay(stream, NoCache(), model))
     assert summary.hits == 0
     assert summary.usd == pytest.approx(300 * COST)
@@ -120,7 +124,7 @@ def test_other_settings_cannot_be_mixed_into_a_recording(tmp_path):
 
 
 def test_playing_back_an_unknown_question_never_calls_a_model(tmp_path, stream):
-    model = RecordedModel(open_recording(tmp_path), with_everything)
+    model = RecordedModel(open_recording(tmp_path))
     with pytest.raises(NotRecorded):
         model.answer(stream[0].ask)
 
@@ -134,3 +138,44 @@ def test_earlier_runs_count_towards_the_project_limit(tmp_path, requests):
         allow_cached=False,
     )
     assert spent_so_far(tmp_path) == pytest.approx(50 * COST)
+
+
+class AsksForTheRecord(ScriptedClient):
+    """Says it needs the record whenever a refund comes up without one, as the rules tell it to."""
+
+    def generate(self, request):
+        reply = super().generate(request)
+        needs = "refund" in request.prompt and not request.has_record
+        return replace(reply, text="NEEDS_RECORD" if needs else f"for {request.prompt}")
+
+
+def test_a_question_the_router_misses_is_asked_again_with_the_record(tmp_path):
+    text = "Is my kettle refund lost in space or what, folks"
+    asks = [Ask(text, c, "standard") for c in ("c01", "c02")]
+    # Pretend the router missed it, whatever its rules say today.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("warmstart.routed.route", lambda ask: Route(False, "missed"))
+        client, recording = AsksForTheRecord(), open_recording(tmp_path)
+        record_traffic(asks, client, recording, SpendLimit(10), allow_cached=False)
+        assert client.calls == 4
+
+        model, cache = RecordedModel(recording), RoutedCache(NeverForgets())
+        for n, (ask, email) in enumerate(zip(asks, ["maya@", "tomas@"], strict=True)):
+            assert cache.lookup(ask) is None
+            answer = model.answer(ask)
+            assert email in answer.text and answer.saw_record
+            assert answer.usd == pytest.approx(2 * COST)
+            assert answer.ms > 2000  # the customer waited for both calls
+            cache.save(ask, SavedReply(n, answer.text, answer.saw_record))
+        assert cache.shared.saved == []
+
+
+class NeverForgets:
+    def __init__(self):
+        self.saved = []
+
+    def lookup(self, ask):
+        return Hit(self.saved[-1], "any") if self.saved else None
+
+    def save(self, ask, reply):
+        self.saved.append(reply)

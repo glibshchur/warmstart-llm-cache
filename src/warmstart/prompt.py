@@ -7,12 +7,15 @@ get this wrong: at the top of the prompt, it would empty the provider's cache ev
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import cache
 
 from warmstart.client import ModelRequest
 from warmstart.questions import number
 from warmstart.store import Category, Customer, Product, load_store
 from warmstart.traffic import Ask
+
+NEEDS_RECORD = "NEEDS_RECORD"  # the word the rules below tell the model to use
 
 RULES = """\
 You are the support assistant for Larkmere Home, an online homeware store with a few shops.
@@ -23,9 +26,10 @@ the contact options.
 - Each question says whether the customer is a standard or a Plus member. Give the rule for \
 that membership only.
 - Name the product when the question is about one.
-- If a question needs the customer's own order, refund or account details and there is no \
-customer record with it, say you can't see their account here and that it is under Account > \
-Orders. Never guess.
+- If a question can only be answered from this customer's own order, refund, payment or account \
+details, and there is no customer record with it, reply with exactly NEEDS_RECORD and nothing \
+else. Never guess.
+- If there is a record but it doesn't hold the detail, say so and point to Account > Orders.
 - Only use a customer record for a question about that customer."""
 
 
@@ -51,11 +55,24 @@ def catalogue_text(categories: tuple[Category, ...]) -> str:
     return "\n\n".join(parts)
 
 
+@dataclass(frozen=True)
+class Knowledge:
+    """What the assistant knows at one moment. A new policy or catalogue makes a new one."""
+
+    rules: str
+    policies: str
+    catalogue: str
+
+    @property
+    def system(self) -> str:
+        return f"{self.rules}\n\n{self.policies}\n\n{self.catalogue}\n"
+
+
 @cache
-def system_prompt() -> str:
+def load_knowledge() -> Knowledge:
     store = load_store()
-    policies = [text.strip() for text in store.policies.values()]
-    return "\n\n".join([RULES, *policies, catalogue_text(store.categories)]) + "\n"
+    policies = "\n\n".join(text.strip() for text in store.policies.values())
+    return Knowledge(RULES, policies, catalogue_text(store.categories))
 
 
 def record_text(customer: Customer) -> str:
@@ -75,11 +92,11 @@ def record_text(customer: Customer) -> str:
     return "Customer record\n" + "\n".join(lines)
 
 
-def request_for(ask: Ask, *, with_record: bool) -> ModelRequest:
+def request_for(ask: Ask, *, with_record: bool, knowledge: Knowledge | None = None) -> ModelRequest:
     """``with_record`` adds the customer's own details. Such a reply must never be shared."""
     parts = [f"Membership: {'Plus' if ask.tier == 'plus' else 'standard'}"]
     if with_record:
         customer = next(c for c in load_store().customers if c.id == ask.customer_id)
         parts.append(record_text(customer))
     parts.append(f"Question: {ask.text}")
-    return ModelRequest(system_prompt(), "\n\n".join(parts))
+    return ModelRequest((knowledge or load_knowledge()).system, "\n\n".join(parts), with_record)

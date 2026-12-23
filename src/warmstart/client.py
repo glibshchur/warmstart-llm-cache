@@ -35,6 +35,7 @@ class ModelRequest:
 
     system: str
     prompt: str
+    has_record: bool = False  # does the prompt hold this customer's own record?
 
     def key(self, settings: Settings) -> str:
         """A fingerprint of the call, used to find its recorded reply."""

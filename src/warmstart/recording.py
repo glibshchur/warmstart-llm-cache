@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict, deque
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
@@ -27,6 +27,7 @@ from warmstart.client import (
     price_for,
 )
 from warmstart.replay import ModelAnswer
+from warmstart.routed import routed_request, second_request
 from warmstart.traffic import Ask
 
 
@@ -119,18 +120,43 @@ def record(
         future.result()
 
 
+def record_traffic(
+    asks: Sequence[Ask], client: ModelClient, recording: Recording, limit: SpendLimit, **options
+) -> None:
+    """Record every call these questions need, including the ones the model asks for."""
+    firsts = [routed_request(ask) for ask in asks]
+    record(firsts, client, recording, limit, **options)
+    seconds = []
+    for ask, first in zip(asks, firsts, strict=True):
+        # A repeated question has several replies. If any needs a record, all askers get one, so
+        # a later replay that reuses the replies in another order still finds what it needs.
+        for reply in recording.replies[first.key(recording.settings)]:
+            if second := second_request(ask, first, reply.text):
+                seconds.append(second)
+                break
+    record(seconds, client, recording, limit, **options)
+
+
 class RecordedModel:
     """Plays a recording back through the replay harness. It has no way to call a model."""
 
-    def __init__(self, recording: Recording, request_for: Callable[[Ask], ModelRequest]):
+    def __init__(self, recording: Recording):
         self._settings = recording.settings
         self._price = price_for(recording.settings.model)
-        self._request_for = request_for
         self._left = {key: deque(found) for key, found in recording.replies.items()}
 
-    def answer(self, ask: Ask) -> ModelAnswer:
-        left = self._left.get(self._request_for(ask).key(self._settings))
+    def _next(self, request: ModelRequest) -> ModelReply:
+        left = self._left.get(request.key(self._settings))
         if not left:
-            raise NotRecorded(f"No recorded reply left for {ask}")
-        reply = left.popleft()
-        return ModelAnswer(reply.text, self._price.usd(reply), reply.ms)
+            raise NotRecorded(f"No recorded reply left for {request.prompt!r}")
+        return left.popleft()
+
+    def answer(self, ask: Ask) -> ModelAnswer:
+        request = routed_request(ask)
+        reply = self._next(request)
+        usd, ms = self._price.usd(reply), reply.ms
+        if second := second_request(ask, request, reply.text):
+            request, reply = second, self._next(second)
+            # The customer waits for both calls, and both are paid for.
+            usd, ms = usd + self._price.usd(reply), ms + reply.ms
+        return ModelAnswer(reply.text, usd, ms, request.has_record)

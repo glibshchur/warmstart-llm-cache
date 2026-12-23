@@ -214,3 +214,18 @@ def load_bank() -> Bank:
             for pair in listed
         ),
     )
+
+
+class RoutingQuestion(Record):
+    """A hard case for the router, written by someone who hadn't seen its rules."""
+
+    text: str
+    personal: bool
+    split: Split
+
+
+@cache
+def load_routing() -> tuple[RoutingQuestion, ...]:
+    path = DATA / "questions" / "routing.jsonl"
+    lines = path.read_text().splitlines()[1:] if path.exists() else []  # the first is a note
+    return tuple(RoutingQuestion.model_validate_json(line) for line in lines)

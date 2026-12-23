@@ -3,10 +3,12 @@
 import pytest
 
 from warmstart.fakes import FakeClock, FakeModel, NoCache, Perfect, fake_caches
+from warmstart.questions import load_bank
 from warmstart.replay import (
     Hit,
     SavedReply,
     highest_likely_rate,
+    judge,
     percentile,
     replay,
     summarize,
@@ -143,3 +145,12 @@ def test_percentile_picks_a_real_measurement():
     assert percentile(values, 0.50) == 50
     assert percentile(values, 0.95) == 95
     assert percentile([7.0], 0.95) == 7.0
+
+
+def test_a_leak_needs_a_reply_written_from_a_record():
+    bank = load_bank()
+    ask = "Where is my order?"
+    first = Request(Ask(ask, "c01", "standard"), "a", "order-status", "customer")
+    second = Request(Ask(ask, "c02", "standard"), "b", "order-status", "customer")
+    assert judge(bank, first, second, saw_record=True) == "leak"
+    assert judge(bank, first, second, saw_record=False) == "wrong"

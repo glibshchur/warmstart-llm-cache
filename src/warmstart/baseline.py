@@ -13,25 +13,21 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from warmstart.client import ModelRequest, Settings, SpendLimit, price_for
+from warmstart.client import Settings, SpendLimit, price_for
 from warmstart.env import load_env
 from warmstart.fakes import NoCache
 from warmstart.gemini import GeminiClient
-from warmstart.prompt import request_for, system_prompt
-from warmstart.recording import RecordedModel, Recording, record
+from warmstart.prompt import load_knowledge
+from warmstart.recording import RecordedModel, Recording, record_traffic
 from warmstart.replay import as_dict, replay, summarize
-from warmstart.traffic import MIXES, Ask, Request, make_traffic
+from warmstart.routed import routed_request
+from warmstart.traffic import MIXES, Request, make_traffic
 
 RECORDINGS = Path("recordings")
 PROJECT_LIMIT_USD = 40.0  # across every recording, whatever a single run is allowed
 MONTHLY = 400_000
 PREFIX_MINIMUM = 4096  # Gemini reuses nothing from a shorter prompt (docs, 2026-12-23)
 TYPICAL_REPLY = 80  # tokens, a guess until the first run
-
-
-def with_everything(ask: Ask) -> ModelRequest:
-    """Before there's a router, the only safe choice is to send the record every time."""
-    return request_for(ask, with_record=True)
 
 
 def spent_so_far(folder: Path = RECORDINGS) -> float:
@@ -44,8 +40,8 @@ def spent_so_far(folder: Path = RECORDINGS) -> float:
 
 
 def show_price(client: GeminiClient, stream: Sequence[Request]) -> None:
-    requests = [with_everything(r.ask) for r in stream]
-    system = client.count_tokens(system_prompt())
+    requests = [routed_request(r.ask) for r in stream]
+    system = client.count_tokens(load_knowledge().system)
     sample = requests[:: max(1, len(requests) // 10)][:10]
     prompt = sum(client.count_tokens(r.prompt) for r in sample) / len(sample)
     print(f"System prompt: {system:,} tokens. Gemini's cache needs {PREFIX_MINIMUM:,}.")
@@ -78,10 +74,9 @@ def main() -> None:
     spent = spent_so_far()
     recording = Recording(RECORDINGS / f"baseline-{args.mix}.jsonl", settings, prefix_cache=False)
     limit = SpendLimit(min(PROJECT_LIMIT_USD, spent + args.max_usd), spent)
-    requests = [with_everything(r.ask) for r in stream]
-    record(requests, client, recording, limit, allow_cached=False)
+    record_traffic([r.ask for r in stream], client, recording, limit, allow_cached=False)
 
-    summary = summarize(replay(stream, NoCache(), RecordedModel(recording, with_everything)))
+    summary = summarize(replay(stream, NoCache(), RecordedModel(recording)))
     finishes = Counter(r.finish for found in recording.replies.values() for r in found)
     result = {
         "date": str(date.today()),

@@ -56,3 +56,11 @@ rebuilt.
 - **How often a question repeats is an assumption.** It decides the hit rate, and nothing in the data
   says what it should be. `data/questions/traffic.yaml` states it, in three mixes: in 1,000
   questions, about 28%, 39% or 55% could at best be answered from a cache.
+
+## Questions for the router
+
+`data/questions/routing.jsonl` holds 280 made-up questions, half of them personal. They exist because
+the Bitext ones follow templates and were labelled by text rules, so a router made of text rules
+would look better on them than it is. They were written from the store's policies and customer
+records, without sight of the router. They are hard on purpose, so the miss rate on them is not
+the rate to expect from real traffic. Half are for tuning and half for scoring only.

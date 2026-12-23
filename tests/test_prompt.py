@@ -2,14 +2,14 @@
 
 import pytest
 
-from warmstart.prompt import request_for, system_prompt
+from warmstart.prompt import load_knowledge, request_for
 from warmstart.questions import number
 from warmstart.store import load_store
 from warmstart.traffic import Ask, make_traffic
 
 
 def test_system_prompt_holds_every_policy_and_product():
-    text = system_prompt()
+    text = load_knowledge().system
     for policy in load_store().policies.values():
         assert policy.strip() in text
     for product in load_store().products.values():
@@ -25,11 +25,11 @@ def test_system_prompt_holds_every_policy_and_product():
 def test_system_prompt_is_the_same_for_every_request():
     stream = make_traffic(200)
     systems = {request_for(r.ask, with_record=w).system for r in stream for w in (True, False)}
-    assert systems == {system_prompt()}
+    assert systems == {load_knowledge().system}
 
 
 def test_system_prompt_holds_no_date_and_no_customer():
-    text = system_prompt()
+    text = load_knowledge().system
     assert str(load_store().today) not in text
     for customer in load_store().customers:
         for private in (customer.name, customer.email, customer.address, customer.order.id):
