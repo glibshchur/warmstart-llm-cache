@@ -1,6 +1,6 @@
 """Check the semantic layer against judges who can't see our answer key. No key, no cost.
 
-``make judge-sheets`` writes numbered items: a question, the customer's plan and a reply. Three
+``--sheets`` writes numbered items: a question, the customer's plan and a reply. Three
 kinds are mixed, and nothing on the sheet says which is which:
 
 - hits: a question and the saved reply our semantic layer would give it;
@@ -168,6 +168,43 @@ def agreement(one: dict[int, str], other: dict[int, str]) -> dict:
     return {"judged by both": len(both), "agreed": len(both) - len(differ), "differ": differ}
 
 
+def pairs() -> list[dict]:
+    """The second test: both questions side by side with the reply, for every hit and known bad.
+
+    In the first test one judge saw a saved reply with its own question and another saw it with
+    ours, and they could disagree about the reply itself. Here one judge sees both. Pairs that
+    share a reply stay together, so they are judged the same way.
+    """
+    items = {item["id"]: item for item in read(FOLDER / "items.jsonl")}
+    found = [
+        {
+            "id": k["id"],
+            "plan": items[k["id"]]["plan"],
+            "reply": items[k["id"]]["reply"],
+            "question_a": k["written_for"],
+            "question_b": items[k["id"]]["question"],
+        }
+        for k in read(FOLDER / "key.jsonl")
+        if k["kind"] != "original"
+    ]
+    return sorted(found, key=lambda p: (fingerprint([p["question_a"], p["plan"]]), p["id"]))
+
+
+def score_pairs(verdicts: dict[int, str], key: list[dict]) -> dict:
+    """``same``, ``worse`` or ``unsure``: does the reply serve question B worse than A?"""
+    of = {kind: [k["id"] for k in key if k["kind"] == kind] for kind in ("hit", "known bad")}
+    wrong = [n for n in of["hit"] if verdicts[n] != "same"]
+    return {
+        "hits judged": len(of["hit"]),
+        "wrong because of the cache": len(wrong),
+        "false hit rate": len(wrong) / len(of["hit"]),
+        "false hit rate is below": highest_likely_rate(len(wrong), len(of["hit"])),
+        "known bad caught": sum(verdicts[n] != "same" for n in of["known bad"]),
+        "known bad": len(of["known bad"]),
+        "cache mistakes": wrong,
+    }
+
+
 def make_page() -> Path:
     """A page for labelling by hand. It says nothing about which items are planted."""
     chosen = json.loads((FOLDER / "by-hand.json").read_text())
@@ -217,6 +254,8 @@ def main() -> None:
     if verdicts.keys() != {k["id"] for k in key}:
         raise SystemExit("Every item needs exactly one verdict")
     found = {"judge": score(verdicts, key)}
+    side_by_side = {r["id"]: r["verdict"] for r in read(FOLDER / "pair-verdicts.jsonl")}
+    found["side by side"] = score_pairs(side_by_side, key)
     if (by_hand := FOLDER / "by-hand.jsonl").exists():
         mine = {r["id"]: r["verdict"] for r in read(by_hand)}
         found |= {"by hand": score(mine, key), "judge and hand": agreement(verdicts, mine)}

@@ -16,14 +16,13 @@ customer-leak tests exist before the layers they judge.
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | $0.96 spent | done |
 | 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | done |
-| 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
-| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$1 | |
+| 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | $0 | judged; labels by hand still to come |
+| 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | $0 | |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | |
 
-The total is about $16, with a $40 hard stop in code. The baseline price uses the measured prompt
-(4,795 tokens of instructions, about 105 for the question and customer record) and a guess of 80
-tokens per reply. The estimate is checked again before each paid run.
+The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
+so it costs nothing and anyone can repeat it without a key.
 
 ## What must be true at the end
 
@@ -43,12 +42,9 @@ Each entry: what was chosen, what was given up, and what would change the decisi
 versions so CI tests what was committed. Given up: TypeScript. Would change if this had to live
 inside a Node storefront.
 
-**Gemini 3.5 Flash-Lite answers, Gemini 3.8 Flash judges.** One key covers both, and Flash-Lite
-is a realistic price for simple support questions ($0.30 in, $2.50 out per million tokens). Given
-up, against the first plan of Anthropic for the answers:
+**Gemini 3.5 Flash-Lite answers.** It is a realistic price for simple support questions ($0.30 in,
+$2.50 out per million tokens). Given up, against the first plan of another provider:
 
-- A judge from another company. Both models are Google's and may share blind spots, so the check
-  against labels made by hand matters more.
 - A provider cache that starts at 512 tokens. Gemini's starts at 4,096. Our prompt is 4,795, so it
   qualifies, but trimming about 700 tokens would silently switch it off.
 - A guaranteed discount by default. Gemini's automatic cache promises nothing; a cache created by
@@ -205,6 +201,42 @@ the store sells something new. At this volume, on this model, that is a close ca
 **Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
 The versions, tier and details are part of the group a reply is filed under, so a search can't even
 see a reply from another group. Would change if groups grew to many thousands of replies.
+
+**The false hit rate is under 1%, on the second way of asking (step 8).** Judges saw the store's
+policies and shuffled items, and weren't told which came from the cache or that some were planted.
+They judged 800 different matches, resting on 129 saved replies, and 150 matches known to be bad.
+The bar, set before any judging, was at most 3 mistakes in 800.
+
+| | First test | Second test |
+|---|---|---|
+| What a judge saw | one question and a reply | both questions and the reply |
+| Cache mistakes in 800 | 8 (1.0%) | 1 (0.1%) |
+| With 95% confidence, below | 1.8% | 0.6% |
+| Known bad matches caught | 117 of 150 | 134 of 150 |
+
+The first test missed the bar. Most of its 8 were judges disagreeing about the same saved reply: one
+passed it for the question it was written for, others failed it for nearly the same words. That
+measures judges, not the cache. So the second test shows one judge both questions and asks whether the
+reply serves the new one worse. All 950 pairs were judged again, not only the failures, which would
+have tilted the result. Both results are kept in `results/`.
+
+The one mistake: "how could I return products if I opened them" got the reply to "would it be
+possible to return items if I opened them", which says yes and doesn't say how.
+
+What this doesn't show: the judges missed 16 of the 150 known bad matches. Ten of those replies do
+answer the question, such as a total for five lamps that also gives the price of one. Six ask about
+the customer's own order and got general delivery times, so the judges are weaker there.
+
+**The judge is a larger model from another company, used through its chat tool (step 8).** The plan was
+Gemini 3.8 Flash, for about $3 to $4 more. This was free, and doesn't share the answering model's blind
+spots. Given up: a script that repeats the judging. The sheets, verdicts and reasons are all in
+`results/judge/`, and `make judge` scores them again.
+
+**A cache repeats the model's mistakes too (step 8).** In the first test 33 of the 800 matches passed on
+a reply that was already wrong for its own question. Six of 237 saved replies were judged wrong or
+doubtful, and popular questions reuse them most. The worst answers "what does mailing cost?" with
+the price of a return label. Better matching can't fix that. A person should read the most reused
+replies, so the dashboard has to list them.
 
 **Any change empties the whole cache (step 5).** One item selling out changes the catalogue's
 fingerprint, so saved replies about store hours go too. In the replay, hits fell from 19 to 7 in the

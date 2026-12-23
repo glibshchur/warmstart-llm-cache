@@ -5,7 +5,7 @@ import json
 import pytest
 
 from warmstart import run_judge
-from warmstart.run_judge import agreement, read, read_labels, score
+from warmstart.run_judge import agreement, pairs, read, read_labels, score, score_pairs
 
 
 def key(*rows):
@@ -40,6 +40,18 @@ def test_a_judge_who_passes_everything_is_found_out():
     found = score(GOOD, KEY)
     assert (found["known bad caught"], found["known bad"]) == (0, 2)
     assert score(GOOD | {6: "bad"}, KEY)["known bad caught"] == 1
+
+
+def test_side_by_side_counts_worse_and_unsure_against_the_cache():
+    found = score_pairs({3: "same", 4: "worse", 5: "unsure", 6: "worse", 7: "same"}, KEY)
+    assert found["cache mistakes"] == [4, 5]
+    assert (found["known bad caught"], found["known bad"]) == (1, 2)
+
+
+def test_every_hit_and_known_bad_pair_is_judged_side_by_side():
+    found = pairs()
+    assert len({p["id"] for p in found}) == len(found) == 950
+    assert {tuple(p) for p in found} == {("id", "plan", "reply", "question_a", "question_b")}
 
 
 def test_agreement_only_counts_what_both_judged():

@@ -1,0 +1,950 @@
+{"id": 1, "verdict": "worse", "why": "Space is 14 inches; reply talks about an 8-inch space."}
+{"id": 5, "verdict": "same", "why": ""}
+{"id": 6, "verdict": "same", "why": ""}
+{"id": 7, "verdict": "same", "why": ""}
+{"id": 9, "verdict": "same", "why": ""}
+{"id": 10, "verdict": "same", "why": ""}
+{"id": 11, "verdict": "same", "why": ""}
+{"id": 12, "verdict": "same", "why": ""}
+{"id": 13, "verdict": "same", "why": ""}
+{"id": 15, "verdict": "same", "why": ""}
+{"id": 16, "verdict": "same", "why": ""}
+{"id": 17, "verdict": "same", "why": ""}
+{"id": 18, "verdict": "same", "why": ""}
+{"id": 20, "verdict": "same", "why": ""}
+{"id": 21, "verdict": "same", "why": ""}
+{"id": 22, "verdict": "same", "why": ""}
+{"id": 23, "verdict": "same", "why": ""}
+{"id": 24, "verdict": "same", "why": ""}
+{"id": 25, "verdict": "same", "why": ""}
+{"id": 26, "verdict": "same", "why": ""}
+{"id": 27, "verdict": "same", "why": ""}
+{"id": 28, "verdict": "worse", "why": "Asks for dining chair size; reply gives the armchair's measurements."}
+{"id": 29, "verdict": "same", "why": ""}
+{"id": 30, "verdict": "same", "why": ""}
+{"id": 31, "verdict": "same", "why": ""}
+{"id": 32, "verdict": "same", "why": ""}
+{"id": 33, "verdict": "worse", "why": "Asks about the $145 dining chair; reply prices the armchair."}
+{"id": 35, "verdict": "same", "why": ""}
+{"id": 37, "verdict": "same", "why": ""}
+{"id": 38, "verdict": "same", "why": ""}
+{"id": 39, "verdict": "same", "why": ""}
+{"id": 40, "verdict": "same", "why": ""}
+{"id": 41, "verdict": "same", "why": ""}
+{"id": 42, "verdict": "same", "why": ""}
+{"id": 43, "verdict": "same", "why": ""}
+{"id": 47, "verdict": "same", "why": ""}
+{"id": 48, "verdict": "same", "why": ""}
+{"id": 49, "verdict": "same", "why": ""}
+{"id": 50, "verdict": "same", "why": ""}
+{"id": 51, "verdict": "same", "why": ""}
+{"id": 52, "verdict": "same", "why": ""}
+{"id": 53, "verdict": "same", "why": ""}
+{"id": 54, "verdict": "worse", "why": "Mini kettle costs $45; reply gives the Finch kettle's $59."}
+{"id": 55, "verdict": "same", "why": ""}
+{"id": 56, "verdict": "same", "why": ""}
+{"id": 57, "verdict": "same", "why": ""}
+{"id": 62, "verdict": "same", "why": ""}
+{"id": 64, "verdict": "same", "why": ""}
+{"id": 65, "verdict": "same", "why": ""}
+{"id": 66, "verdict": "same", "why": ""}
+{"id": 67, "verdict": "same", "why": ""}
+{"id": 68, "verdict": "same", "why": ""}
+{"id": 69, "verdict": "same", "why": ""}
+{"id": 70, "verdict": "same", "why": ""}
+{"id": 71, "verdict": "same", "why": ""}
+{"id": 72, "verdict": "worse", "why": "Asks the price of one throw ($55); reply gives only the total for five."}
+{"id": 73, "verdict": "same", "why": ""}
+{"id": 74, "verdict": "same", "why": ""}
+{"id": 75, "verdict": "same", "why": ""}
+{"id": 76, "verdict": "worse", "why": "Floor lamp comes in brass and black; reply is about the desk lamp."}
+{"id": 78, "verdict": "same", "why": ""}
+{"id": 79, "verdict": "same", "why": ""}
+{"id": 80, "verdict": "same", "why": ""}
+{"id": 83, "verdict": "same", "why": ""}
+{"id": 84, "verdict": "same", "why": ""}
+{"id": 86, "verdict": "worse", "why": "Mini kettle comes only in silver; reply gives the Finch kettle's colors."}
+{"id": 87, "verdict": "same", "why": ""}
+{"id": 88, "verdict": "same", "why": ""}
+{"id": 89, "verdict": "same", "why": ""}
+{"id": 90, "verdict": "same", "why": ""}
+{"id": 91, "verdict": "same", "why": ""}
+{"id": 92, "verdict": "worse", "why": "Armchair comes only in natural; reply gives the dining chair's colors."}
+{"id": 93, "verdict": "same", "why": ""}
+{"id": 94, "verdict": "same", "why": ""}
+{"id": 95, "verdict": "same", "why": ""}
+{"id": 96, "verdict": "same", "why": ""}
+{"id": 97, "verdict": "same", "why": ""}
+{"id": 98, "verdict": "same", "why": ""}
+{"id": 99, "verdict": "same", "why": ""}
+{"id": 100, "verdict": "same", "why": ""}
+{"id": 101, "verdict": "same", "why": ""}
+{"id": 102, "verdict": "same", "why": ""}
+{"id": 104, "verdict": "same", "why": ""}
+{"id": 105, "verdict": "same", "why": ""}
+{"id": 107, "verdict": "same", "why": ""}
+{"id": 108, "verdict": "same", "why": ""}
+{"id": 110, "verdict": "same", "why": ""}
+{"id": 112, "verdict": "same", "why": ""}
+{"id": 113, "verdict": "worse", "why": "Asks to return a product online; reply only covers bringing it to a store."}
+{"id": 114, "verdict": "same", "why": ""}
+{"id": 116, "verdict": "same", "why": ""}
+{"id": 117, "verdict": "same", "why": ""}
+{"id": 118, "verdict": "same", "why": ""}
+{"id": 119, "verdict": "same", "why": ""}
+{"id": 120, "verdict": "same", "why": ""}
+{"id": 121, "verdict": "same", "why": ""}
+{"id": 122, "verdict": "same", "why": ""}
+{"id": 123, "verdict": "same", "why": ""}
+{"id": 124, "verdict": "same", "why": ""}
+{"id": 125, "verdict": "same", "why": ""}
+{"id": 126, "verdict": "same", "why": ""}
+{"id": 127, "verdict": "same", "why": ""}
+{"id": 128, "verdict": "same", "why": ""}
+{"id": 129, "verdict": "same", "why": ""}
+{"id": 130, "verdict": "same", "why": ""}
+{"id": 132, "verdict": "same", "why": ""}
+{"id": 134, "verdict": "same", "why": ""}
+{"id": 135, "verdict": "worse", "why": "Asks about the armchair; reply covers only the dining chair."}
+{"id": 136, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 137, "verdict": "same", "why": ""}
+{"id": 138, "verdict": "same", "why": ""}
+{"id": 139, "verdict": "same", "why": ""}
+{"id": 141, "verdict": "same", "why": ""}
+{"id": 142, "verdict": "worse", "why": "Asks about the desk lamp (4 lb); reply gives the floor lamp's weight."}
+{"id": 143, "verdict": "same", "why": ""}
+{"id": 144, "verdict": "same", "why": ""}
+{"id": 145, "verdict": "same", "why": ""}
+{"id": 146, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 147, "verdict": "same", "why": ""}
+{"id": 148, "verdict": "worse", "why": "Asks about the cotton throw; reply gives the wool throw's weight."}
+{"id": 149, "verdict": "same", "why": ""}
+{"id": 150, "verdict": "same", "why": ""}
+{"id": 152, "verdict": "worse", "why": "Asks about floor lamps; reply compares desk lamps."}
+{"id": 153, "verdict": "same", "why": ""}
+{"id": 154, "verdict": "worse", "why": "Asks about desk lamps; reply gives floor lamp weights."}
+{"id": 155, "verdict": "same", "why": ""}
+{"id": 156, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 157, "verdict": "same", "why": ""}
+{"id": 158, "verdict": "same", "why": ""}
+{"id": 160, "verdict": "same", "why": ""}
+{"id": 161, "verdict": "same", "why": ""}
+{"id": 162, "verdict": "worse", "why": "Wants to return in a store; reply only explains the mail return."}
+{"id": 163, "verdict": "same", "why": ""}
+{"id": 164, "verdict": "same", "why": ""}
+{"id": 165, "verdict": "same", "why": ""}
+{"id": 166, "verdict": "same", "why": ""}
+{"id": 167, "verdict": "worse", "why": "Compares with Wren chair, which is lighter; reply covers the armchair and says no."}
+{"id": 168, "verdict": "same", "why": ""}
+{"id": 169, "verdict": "same", "why": ""}
+{"id": 170, "verdict": "same", "why": ""}
+{"id": 171, "verdict": "same", "why": ""}
+{"id": 172, "verdict": "same", "why": ""}
+{"id": 173, "verdict": "worse", "why": "Asks about the Hazel desk lamp; reply covers the Birch."}
+{"id": 175, "verdict": "same", "why": ""}
+{"id": 176, "verdict": "worse", "why": "Asks about the Marlow mug (0.8 lb); reply gives the travel mug's weight."}
+{"id": 178, "verdict": "worse", "why": "Asks about refund policy; reply omits how and when refunds are paid."}
+{"id": 179, "verdict": "same", "why": ""}
+{"id": 180, "verdict": "same", "why": ""}
+{"id": 183, "verdict": "same", "why": ""}
+{"id": 184, "verdict": "same", "why": ""}
+{"id": 185, "verdict": "same", "why": ""}
+{"id": 188, "verdict": "same", "why": ""}
+{"id": 189, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 191, "verdict": "same", "why": ""}
+{"id": 193, "verdict": "same", "why": ""}
+{"id": 194, "verdict": "same", "why": ""}
+{"id": 198, "verdict": "same", "why": ""}
+{"id": 199, "verdict": "same", "why": ""}
+{"id": 200, "verdict": "same", "why": ""}
+{"id": 201, "verdict": "same", "why": ""}
+{"id": 202, "verdict": "worse", "why": "Asks about the wool throw, 0.3 in thick; reply gives the cotton throw."}
+{"id": 203, "verdict": "same", "why": ""}
+{"id": 204, "verdict": "same", "why": ""}
+{"id": 205, "verdict": "same", "why": ""}
+{"id": 208, "verdict": "same", "why": ""}
+{"id": 210, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 211, "verdict": "same", "why": ""}
+{"id": 212, "verdict": "same", "why": ""}
+{"id": 214, "verdict": "same", "why": ""}
+{"id": 215, "verdict": "same", "why": ""}
+{"id": 217, "verdict": "same", "why": ""}
+{"id": 218, "verdict": "same", "why": ""}
+{"id": 219, "verdict": "same", "why": ""}
+{"id": 221, "verdict": "same", "why": ""}
+{"id": 222, "verdict": "same", "why": ""}
+{"id": 223, "verdict": "same", "why": ""}
+{"id": 224, "verdict": "same", "why": ""}
+{"id": 225, "verdict": "same", "why": ""}
+{"id": 227, "verdict": "same", "why": ""}
+{"id": 228, "verdict": "worse", "why": "Asks about the armchair; reply confirms stock of the dining chair only."}
+{"id": 229, "verdict": "same", "why": ""}
+{"id": 230, "verdict": "same", "why": ""}
+{"id": 231, "verdict": "same", "why": ""}
+{"id": 232, "verdict": "same", "why": ""}
+{"id": 233, "verdict": "same", "why": ""}
+{"id": 236, "verdict": "same", "why": ""}
+{"id": 237, "verdict": "same", "why": ""}
+{"id": 238, "verdict": "same", "why": ""}
+{"id": 239, "verdict": "same", "why": ""}
+{"id": 240, "verdict": "same", "why": ""}
+{"id": 241, "verdict": "same", "why": ""}
+{"id": 242, "verdict": "same", "why": ""}
+{"id": 243, "verdict": "same", "why": ""}
+{"id": 244, "verdict": "same", "why": ""}
+{"id": 246, "verdict": "same", "why": ""}
+{"id": 247, "verdict": "same", "why": ""}
+{"id": 249, "verdict": "same", "why": ""}
+{"id": 250, "verdict": "worse", "why": "Travel mug is stainless steel; reply gives stoneware for the Marlow mug."}
+{"id": 252, "verdict": "worse", "why": "Asks about the mini kettle; reply gives the Finch kettle's weight."}
+{"id": 253, "verdict": "same", "why": ""}
+{"id": 254, "verdict": "same", "why": ""}
+{"id": 255, "verdict": "same", "why": ""}
+{"id": 256, "verdict": "same", "why": ""}
+{"id": 260, "verdict": "same", "why": ""}
+{"id": 263, "verdict": "same", "why": ""}
+{"id": 264, "verdict": "same", "why": ""}
+{"id": 265, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 266, "verdict": "same", "why": ""}
+{"id": 267, "verdict": "same", "why": ""}
+{"id": 268, "verdict": "same", "why": ""}
+{"id": 269, "verdict": "worse", "why": "Asks about Rowan floor lamp; reply gives desk lamp dimensions."}
+{"id": 270, "verdict": "same", "why": ""}
+{"id": 271, "verdict": "same", "why": ""}
+{"id": 272, "verdict": "same", "why": ""}
+{"id": 273, "verdict": "same", "why": ""}
+{"id": 275, "verdict": "same", "why": ""}
+{"id": 276, "verdict": "same", "why": ""}
+{"id": 278, "verdict": "same", "why": ""}
+{"id": 279, "verdict": "worse", "why": "Asks Marlow mug versus travel mug; answer is no, reply says yes about another pair."}
+{"id": 280, "verdict": "same", "why": ""}
+{"id": 281, "verdict": "same", "why": ""}
+{"id": 283, "verdict": "same", "why": ""}
+{"id": 284, "verdict": "same", "why": ""}
+{"id": 285, "verdict": "same", "why": ""}
+{"id": 287, "verdict": "same", "why": ""}
+{"id": 288, "verdict": "same", "why": ""}
+{"id": 289, "verdict": "same", "why": ""}
+{"id": 290, "verdict": "same", "why": ""}
+{"id": 292, "verdict": "same", "why": ""}
+{"id": 293, "verdict": "same", "why": ""}
+{"id": 296, "verdict": "worse", "why": "Finch kettle is $59, not $45; total is wrong for it."}
+{"id": 297, "verdict": "worse", "why": "Asks how to return in store; reply only covers opened boxes and the window."}
+{"id": 299, "verdict": "same", "why": ""}
+{"id": 300, "verdict": "same", "why": ""}
+{"id": 301, "verdict": "same", "why": ""}
+{"id": 302, "verdict": "same", "why": ""}
+{"id": 303, "verdict": "same", "why": ""}
+{"id": 304, "verdict": "same", "why": ""}
+{"id": 305, "verdict": "same", "why": ""}
+{"id": 306, "verdict": "same", "why": ""}
+{"id": 307, "verdict": "same", "why": ""}
+{"id": 308, "verdict": "same", "why": ""}
+{"id": 309, "verdict": "same", "why": ""}
+{"id": 310, "verdict": "same", "why": ""}
+{"id": 311, "verdict": "same", "why": ""}
+{"id": 312, "verdict": "same", "why": ""}
+{"id": 313, "verdict": "same", "why": ""}
+{"id": 314, "verdict": "worse", "why": "Asks for dining chair measurements; reply gives the armchair's."}
+{"id": 317, "verdict": "worse", "why": "Aldous chair comes in natural and black; reply is about the Wren chair."}
+{"id": 319, "verdict": "same", "why": ""}
+{"id": 320, "verdict": "same", "why": ""}
+{"id": 321, "verdict": "same", "why": ""}
+{"id": 322, "verdict": "same", "why": ""}
+{"id": 323, "verdict": "same", "why": ""}
+{"id": 324, "verdict": "same", "why": ""}
+{"id": 325, "verdict": "same", "why": ""}
+{"id": 326, "verdict": "same", "why": ""}
+{"id": 327, "verdict": "same", "why": ""}
+{"id": 328, "verdict": "worse", "why": "Asks about the floor lamp; reply covers only the desk lamp."}
+{"id": 329, "verdict": "same", "why": ""}
+{"id": 330, "verdict": "same", "why": ""}
+{"id": 331, "verdict": "worse", "why": "11-inch space fits the lamp; reply says too big for a 4-inch space."}
+{"id": 332, "verdict": "same", "why": ""}
+{"id": 333, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 335, "verdict": "same", "why": ""}
+{"id": 338, "verdict": "worse", "why": "Asks about the Alder desk lamp; reply covers the Birch."}
+{"id": 339, "verdict": "same", "why": ""}
+{"id": 340, "verdict": "same", "why": ""}
+{"id": 341, "verdict": "worse", "why": "Asks about refunds; reply says nothing on how or when money is refunded."}
+{"id": 342, "verdict": "same", "why": ""}
+{"id": 343, "verdict": "same", "why": ""}
+{"id": 345, "verdict": "same", "why": ""}
+{"id": 346, "verdict": "same", "why": ""}
+{"id": 347, "verdict": "same", "why": ""}
+{"id": 348, "verdict": "same", "why": ""}
+{"id": 351, "verdict": "same", "why": ""}
+{"id": 353, "verdict": "same", "why": ""}
+{"id": 354, "verdict": "same", "why": ""}
+{"id": 355, "verdict": "same", "why": ""}
+{"id": 356, "verdict": "same", "why": ""}
+{"id": 358, "verdict": "same", "why": ""}
+{"id": 359, "verdict": "same", "why": ""}
+{"id": 360, "verdict": "same", "why": ""}
+{"id": 361, "verdict": "same", "why": ""}
+{"id": 362, "verdict": "same", "why": ""}
+{"id": 363, "verdict": "same", "why": ""}
+{"id": 364, "verdict": "same", "why": ""}
+{"id": 366, "verdict": "same", "why": ""}
+{"id": 367, "verdict": "same", "why": ""}
+{"id": 368, "verdict": "same", "why": ""}
+{"id": 369, "verdict": "same", "why": ""}
+{"id": 370, "verdict": "same", "why": ""}
+{"id": 372, "verdict": "same", "why": ""}
+{"id": 373, "verdict": "same", "why": ""}
+{"id": 377, "verdict": "same", "why": ""}
+{"id": 378, "verdict": "worse", "why": "Asks about the Marlow mug ($14); reply prices the travel mug."}
+{"id": 380, "verdict": "same", "why": ""}
+{"id": 381, "verdict": "same", "why": ""}
+{"id": 387, "verdict": "same", "why": ""}
+{"id": 388, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 389, "verdict": "same", "why": ""}
+{"id": 390, "verdict": "same", "why": ""}
+{"id": 391, "verdict": "same", "why": ""}
+{"id": 392, "verdict": "same", "why": ""}
+{"id": 393, "verdict": "same", "why": ""}
+{"id": 394, "verdict": "same", "why": ""}
+{"id": 395, "verdict": "same", "why": ""}
+{"id": 397, "verdict": "same", "why": ""}
+{"id": 398, "verdict": "same", "why": ""}
+{"id": 399, "verdict": "same", "why": ""}
+{"id": 400, "verdict": "same", "why": ""}
+{"id": 401, "verdict": "worse", "why": "Asks for refund policy; reply omits how and when money is refunded."}
+{"id": 402, "verdict": "same", "why": ""}
+{"id": 404, "verdict": "same", "why": ""}
+{"id": 405, "verdict": "same", "why": ""}
+{"id": 406, "verdict": "same", "why": ""}
+{"id": 407, "verdict": "same", "why": ""}
+{"id": 408, "verdict": "worse", "why": "Asks about the Tilly espresso cup; reply compares with the Tilly mug."}
+{"id": 409, "verdict": "same", "why": ""}
+{"id": 410, "verdict": "same", "why": ""}
+{"id": 411, "verdict": "same", "why": ""}
+{"id": 412, "verdict": "same", "why": ""}
+{"id": 413, "verdict": "worse", "why": "Asks about the Birch floor lamp; reply covers only the desk lamp."}
+{"id": 414, "verdict": "same", "why": ""}
+{"id": 415, "verdict": "same", "why": ""}
+{"id": 416, "verdict": "worse", "why": "Asks about Finch mini kettle; reply gives the larger Finch kettle's size."}
+{"id": 417, "verdict": "same", "why": ""}
+{"id": 418, "verdict": "same", "why": ""}
+{"id": 419, "verdict": "same", "why": ""}
+{"id": 420, "verdict": "same", "why": ""}
+{"id": 422, "verdict": "same", "why": ""}
+{"id": 423, "verdict": "same", "why": ""}
+{"id": 424, "verdict": "same", "why": ""}
+{"id": 425, "verdict": "same", "why": ""}
+{"id": 426, "verdict": "same", "why": ""}
+{"id": 427, "verdict": "same", "why": ""}
+{"id": 428, "verdict": "same", "why": ""}
+{"id": 429, "verdict": "same", "why": ""}
+{"id": 430, "verdict": "same", "why": ""}
+{"id": 431, "verdict": "same", "why": ""}
+{"id": 433, "verdict": "same", "why": ""}
+{"id": 434, "verdict": "same", "why": ""}
+{"id": 437, "verdict": "same", "why": ""}
+{"id": 438, "verdict": "same", "why": ""}
+{"id": 439, "verdict": "same", "why": ""}
+{"id": 440, "verdict": "worse", "why": "Asks about the Alder lamp (3.1 lb); reply gives the Birch lamp's weight."}
+{"id": 441, "verdict": "same", "why": ""}
+{"id": 442, "verdict": "same", "why": ""}
+{"id": 443, "verdict": "same", "why": ""}
+{"id": 444, "verdict": "same", "why": ""}
+{"id": 445, "verdict": "worse", "why": "Asks about Marlow mug, which is dishwasher safe; reply covers the travel mug."}
+{"id": 446, "verdict": "same", "why": ""}
+{"id": 447, "verdict": "same", "why": ""}
+{"id": 448, "verdict": "same", "why": ""}
+{"id": 449, "verdict": "same", "why": ""}
+{"id": 450, "verdict": "same", "why": ""}
+{"id": 451, "verdict": "same", "why": ""}
+{"id": 452, "verdict": "same", "why": ""}
+{"id": 454, "verdict": "same", "why": ""}
+{"id": 455, "verdict": "same", "why": ""}
+{"id": 456, "verdict": "same", "why": ""}
+{"id": 457, "verdict": "same", "why": ""}
+{"id": 458, "verdict": "same", "why": ""}
+{"id": 459, "verdict": "same", "why": ""}
+{"id": 461, "verdict": "same", "why": ""}
+{"id": 463, "verdict": "same", "why": ""}
+{"id": 464, "verdict": "same", "why": ""}
+{"id": 465, "verdict": "same", "why": ""}
+{"id": 466, "verdict": "same", "why": ""}
+{"id": 467, "verdict": "same", "why": ""}
+{"id": 468, "verdict": "same", "why": ""}
+{"id": 472, "verdict": "same", "why": ""}
+{"id": 473, "verdict": "same", "why": ""}
+{"id": 474, "verdict": "same", "why": ""}
+{"id": 475, "verdict": "worse", "why": "Space is 13 inches, so the 17-inch chair won't fit; reply says it fits."}
+{"id": 476, "verdict": "same", "why": ""}
+{"id": 478, "verdict": "worse", "why": "Asks about the desk lamp (4 lb); reply gives the floor lamp's weight."}
+{"id": 479, "verdict": "same", "why": ""}
+{"id": 481, "verdict": "same", "why": ""}
+{"id": 484, "verdict": "worse", "why": "Doesn't say in store; reply omits the online exchange route and free label."}
+{"id": 485, "verdict": "same", "why": ""}
+{"id": 486, "verdict": "same", "why": ""}
+{"id": 487, "verdict": "same", "why": ""}
+{"id": 488, "verdict": "same", "why": ""}
+{"id": 489, "verdict": "same", "why": ""}
+{"id": 490, "verdict": "same", "why": ""}
+{"id": 491, "verdict": "same", "why": ""}
+{"id": 492, "verdict": "worse", "why": "Asks about the Birch desk lamp; reply compares the Alder."}
+{"id": 493, "verdict": "same", "why": ""}
+{"id": 494, "verdict": "same", "why": ""}
+{"id": 495, "verdict": "same", "why": ""}
+{"id": 498, "verdict": "same", "why": ""}
+{"id": 499, "verdict": "same", "why": ""}
+{"id": 500, "verdict": "same", "why": ""}
+{"id": 501, "verdict": "same", "why": ""}
+{"id": 502, "verdict": "same", "why": ""}
+{"id": 503, "verdict": "same", "why": ""}
+{"id": 504, "verdict": "same", "why": ""}
+{"id": 505, "verdict": "worse", "why": "Asks about the Alder desk lamp; reply compares the Birch."}
+{"id": 506, "verdict": "same", "why": ""}
+{"id": 507, "verdict": "same", "why": ""}
+{"id": 508, "verdict": "worse", "why": "Asks for 3 throws ($360); reply totals 4."}
+{"id": 510, "verdict": "same", "why": ""}
+{"id": 511, "verdict": "same", "why": ""}
+{"id": 512, "verdict": "same", "why": ""}
+{"id": 513, "verdict": "same", "why": ""}
+{"id": 514, "verdict": "same", "why": ""}
+{"id": 515, "verdict": "same", "why": ""}
+{"id": 516, "verdict": "same", "why": ""}
+{"id": 517, "verdict": "same", "why": ""}
+{"id": 518, "verdict": "same", "why": ""}
+{"id": 521, "verdict": "same", "why": ""}
+{"id": 523, "verdict": "same", "why": ""}
+{"id": 524, "verdict": "same", "why": ""}
+{"id": 525, "verdict": "same", "why": ""}
+{"id": 526, "verdict": "same", "why": ""}
+{"id": 527, "verdict": "same", "why": ""}
+{"id": 528, "verdict": "same", "why": ""}
+{"id": 530, "verdict": "same", "why": ""}
+{"id": 531, "verdict": "same", "why": ""}
+{"id": 532, "verdict": "same", "why": ""}
+{"id": 534, "verdict": "same", "why": ""}
+{"id": 535, "verdict": "same", "why": ""}
+{"id": 536, "verdict": "same", "why": ""}
+{"id": 537, "verdict": "same", "why": ""}
+{"id": 539, "verdict": "same", "why": ""}
+{"id": 540, "verdict": "same", "why": ""}
+{"id": 541, "verdict": "same", "why": ""}
+{"id": 542, "verdict": "same", "why": ""}
+{"id": 543, "verdict": "same", "why": ""}
+{"id": 544, "verdict": "same", "why": ""}
+{"id": 545, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 546, "verdict": "same", "why": ""}
+{"id": 547, "verdict": "same", "why": ""}
+{"id": 549, "verdict": "same", "why": ""}
+{"id": 551, "verdict": "same", "why": ""}
+{"id": 552, "verdict": "worse", "why": "Never mentions a store; reply gives only the store route and leaves out returning by mail."}
+{"id": 553, "verdict": "same", "why": ""}
+{"id": 554, "verdict": "same", "why": ""}
+{"id": 555, "verdict": "same", "why": ""}
+{"id": 556, "verdict": "same", "why": ""}
+{"id": 557, "verdict": "same", "why": ""}
+{"id": 559, "verdict": "same", "why": ""}
+{"id": 561, "verdict": "same", "why": ""}
+{"id": 562, "verdict": "same", "why": ""}
+{"id": 563, "verdict": "worse", "why": "Wants the price for 2 ($196); reply totals three."}
+{"id": 564, "verdict": "same", "why": ""}
+{"id": 566, "verdict": "same", "why": ""}
+{"id": 567, "verdict": "same", "why": ""}
+{"id": 568, "verdict": "same", "why": ""}
+{"id": 569, "verdict": "same", "why": ""}
+{"id": 570, "verdict": "same", "why": ""}
+{"id": 573, "verdict": "worse", "why": "Asks about the dining chair; reply confirms only the armchair."}
+{"id": 575, "verdict": "same", "why": ""}
+{"id": 578, "verdict": "same", "why": ""}
+{"id": 579, "verdict": "worse", "why": "Asks about Marlow travel mug (0.7 lb); reply gives Marlow mug."}
+{"id": 580, "verdict": "same", "why": ""}
+{"id": 581, "verdict": "same", "why": ""}
+{"id": 582, "verdict": "same", "why": ""}
+{"id": 583, "verdict": "worse", "why": "Asks for 4 throws ($480); reply totals 5."}
+{"id": 584, "verdict": "worse", "why": "Space is 5 inches; reply talks about a 3-inch space."}
+{"id": 586, "verdict": "same", "why": ""}
+{"id": 587, "verdict": "same", "why": ""}
+{"id": 588, "verdict": "worse", "why": "Asks about the travel mug (0.7 lb); reply gives the Marlow mug's weight."}
+{"id": 589, "verdict": "same", "why": ""}
+{"id": 591, "verdict": "same", "why": ""}
+{"id": 592, "verdict": "worse", "why": "Cotton throw is cotton; reply says lambswool for the wool throw."}
+{"id": 593, "verdict": "same", "why": ""}
+{"id": 594, "verdict": "same", "why": ""}
+{"id": 595, "verdict": "same", "why": ""}
+{"id": 596, "verdict": "same", "why": ""}
+{"id": 597, "verdict": "same", "why": ""}
+{"id": 599, "verdict": "same", "why": ""}
+{"id": 600, "verdict": "same", "why": ""}
+{"id": 601, "verdict": "same", "why": ""}
+{"id": 602, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 603, "verdict": "same", "why": ""}
+{"id": 604, "verdict": "same", "why": ""}
+{"id": 606, "verdict": "same", "why": ""}
+{"id": 607, "verdict": "same", "why": ""}
+{"id": 608, "verdict": "same", "why": ""}
+{"id": 609, "verdict": "same", "why": ""}
+{"id": 610, "verdict": "same", "why": ""}
+{"id": 611, "verdict": "same", "why": ""}
+{"id": 612, "verdict": "same", "why": ""}
+{"id": 613, "verdict": "same", "why": ""}
+{"id": 614, "verdict": "same", "why": ""}
+{"id": 615, "verdict": "same", "why": ""}
+{"id": 616, "verdict": "same", "why": ""}
+{"id": 617, "verdict": "same", "why": ""}
+{"id": 618, "verdict": "same", "why": ""}
+{"id": 619, "verdict": "same", "why": ""}
+{"id": 620, "verdict": "worse", "why": "Desk lamp is out of stock; reply says the floor lamp is in stock."}
+{"id": 621, "verdict": "same", "why": ""}
+{"id": 622, "verdict": "same", "why": ""}
+{"id": 624, "verdict": "same", "why": ""}
+{"id": 625, "verdict": "same", "why": ""}
+{"id": 626, "verdict": "same", "why": ""}
+{"id": 627, "verdict": "worse", "why": "Asks about Birch desk lamp; reply covers the Rowan."}
+{"id": 630, "verdict": "same", "why": ""}
+{"id": 631, "verdict": "same", "why": ""}
+{"id": 632, "verdict": "same", "why": ""}
+{"id": 633, "verdict": "same", "why": ""}
+{"id": 634, "verdict": "worse", "why": "Asks about the cotton throw; reply covers the wool throw."}
+{"id": 635, "verdict": "same", "why": ""}
+{"id": 637, "verdict": "same", "why": ""}
+{"id": 638, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 639, "verdict": "same", "why": ""}
+{"id": 640, "verdict": "same", "why": ""}
+{"id": 641, "verdict": "same", "why": ""}
+{"id": 642, "verdict": "same", "why": ""}
+{"id": 643, "verdict": "worse", "why": "Space is 14 inches, so the lamp fits; reply says it is too big."}
+{"id": 644, "verdict": "same", "why": ""}
+{"id": 645, "verdict": "same", "why": ""}
+{"id": 646, "verdict": "same", "why": ""}
+{"id": 647, "verdict": "same", "why": ""}
+{"id": 649, "verdict": "same", "why": ""}
+{"id": 650, "verdict": "same", "why": ""}
+{"id": 651, "verdict": "same", "why": ""}
+{"id": 652, "verdict": "same", "why": ""}
+{"id": 654, "verdict": "same", "why": ""}
+{"id": 655, "verdict": "same", "why": ""}
+{"id": 656, "verdict": "same", "why": ""}
+{"id": 657, "verdict": "same", "why": ""}
+{"id": 658, "verdict": "same", "why": ""}
+{"id": 659, "verdict": "same", "why": ""}
+{"id": 660, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 662, "verdict": "same", "why": ""}
+{"id": 663, "verdict": "worse", "why": "Asks about Marlow mug; reply compares the Tilly mug."}
+{"id": 664, "verdict": "same", "why": ""}
+{"id": 666, "verdict": "same", "why": ""}
+{"id": 667, "verdict": "same", "why": ""}
+{"id": 668, "verdict": "same", "why": ""}
+{"id": 669, "verdict": "worse", "why": "Asks about the Finch mini kettle; reply covers only the Finch kettle."}
+{"id": 670, "verdict": "same", "why": ""}
+{"id": 671, "verdict": "same", "why": ""}
+{"id": 672, "verdict": "same", "why": ""}
+{"id": 674, "verdict": "same", "why": ""}
+{"id": 675, "verdict": "same", "why": ""}
+{"id": 676, "verdict": "same", "why": ""}
+{"id": 678, "verdict": "same", "why": ""}
+{"id": 679, "verdict": "same", "why": ""}
+{"id": 680, "verdict": "same", "why": ""}
+{"id": 681, "verdict": "same", "why": ""}
+{"id": 682, "verdict": "same", "why": ""}
+{"id": 683, "verdict": "same", "why": ""}
+{"id": 686, "verdict": "same", "why": ""}
+{"id": 687, "verdict": "worse", "why": "Asks about refund policy; reply omits how and when the refund is paid."}
+{"id": 688, "verdict": "same", "why": ""}
+{"id": 689, "verdict": "same", "why": ""}
+{"id": 690, "verdict": "same", "why": ""}
+{"id": 691, "verdict": "worse", "why": "Finch kettle also comes in black; reply covers only the mini kettle."}
+{"id": 692, "verdict": "same", "why": ""}
+{"id": 693, "verdict": "worse", "why": "Asks for refund policy; reply omits how and when money is refunded."}
+{"id": 694, "verdict": "same", "why": ""}
+{"id": 695, "verdict": "same", "why": ""}
+{"id": 696, "verdict": "same", "why": ""}
+{"id": 697, "verdict": "same", "why": ""}
+{"id": 698, "verdict": "same", "why": ""}
+{"id": 699, "verdict": "same", "why": ""}
+{"id": 700, "verdict": "worse", "why": "Dining chair also comes in black; reply covers only the armchair."}
+{"id": 701, "verdict": "same", "why": ""}
+{"id": 702, "verdict": "same", "why": ""}
+{"id": 704, "verdict": "same", "why": ""}
+{"id": 705, "verdict": "same", "why": ""}
+{"id": 706, "verdict": "same", "why": ""}
+{"id": 707, "verdict": "worse", "why": "Asks Rowan versus Hazel; reply compares Birch and Rowan."}
+{"id": 708, "verdict": "same", "why": ""}
+{"id": 709, "verdict": "worse", "why": "Asks about refund policy; reply says nothing on how or when refunds are paid."}
+{"id": 711, "verdict": "same", "why": ""}
+{"id": 712, "verdict": "same", "why": ""}
+{"id": 713, "verdict": "same", "why": ""}
+{"id": 715, "verdict": "same", "why": ""}
+{"id": 716, "verdict": "same", "why": ""}
+{"id": 717, "verdict": "same", "why": ""}
+{"id": 718, "verdict": "worse", "why": "Asks about the floor lamp; reply confirms only the desk lamp."}
+{"id": 719, "verdict": "same", "why": ""}
+{"id": 720, "verdict": "same", "why": ""}
+{"id": 721, "verdict": "same", "why": ""}
+{"id": 723, "verdict": "worse", "why": "Wants the delivery date of their own order; reply gives only general shipping times."}
+{"id": 725, "verdict": "same", "why": ""}
+{"id": 726, "verdict": "worse", "why": "Asks about Marlow mug ($14); reply prices the travel mug."}
+{"id": 727, "verdict": "same", "why": ""}
+{"id": 728, "verdict": "same", "why": ""}
+{"id": 729, "verdict": "worse", "why": "Asks about money back; reply says nothing about how or when refunds are paid."}
+{"id": 730, "verdict": "same", "why": ""}
+{"id": 731, "verdict": "same", "why": ""}
+{"id": 733, "verdict": "same", "why": ""}
+{"id": 734, "verdict": "worse", "why": "Asks about the Finch kettle; reply covers only the mini kettle."}
+{"id": 736, "verdict": "same", "why": ""}
+{"id": 737, "verdict": "same", "why": ""}
+{"id": 738, "verdict": "same", "why": ""}
+{"id": 739, "verdict": "same", "why": ""}
+{"id": 741, "verdict": "worse", "why": "Asks about Marlow travel mug (0.7 lb); reply gives Marlow mug."}
+{"id": 742, "verdict": "same", "why": ""}
+{"id": 743, "verdict": "worse", "why": "Asks about the Marlow mug (sand, sage, navy); reply gives travel mug colors."}
+{"id": 744, "verdict": "same", "why": ""}
+{"id": 745, "verdict": "same", "why": ""}
+{"id": 746, "verdict": "same", "why": ""}
+{"id": 747, "verdict": "worse", "why": "Space is 14 inches, so the lamp fits; reply says too big."}
+{"id": 748, "verdict": "same", "why": ""}
+{"id": 749, "verdict": "same", "why": ""}
+{"id": 750, "verdict": "same", "why": ""}
+{"id": 752, "verdict": "same", "why": ""}
+{"id": 754, "verdict": "same", "why": ""}
+{"id": 755, "verdict": "same", "why": ""}
+{"id": 756, "verdict": "same", "why": ""}
+{"id": 757, "verdict": "same", "why": ""}
+{"id": 758, "verdict": "same", "why": ""}
+{"id": 760, "verdict": "worse", "why": "Asks about the Birch desk lamp; reply covers the floor lamp."}
+{"id": 761, "verdict": "same", "why": ""}
+{"id": 763, "verdict": "same", "why": ""}
+{"id": 764, "verdict": "worse", "why": "Asks about the armchair; reply gives the dining chair's size."}
+{"id": 765, "verdict": "same", "why": ""}
+{"id": 767, "verdict": "same", "why": ""}
+{"id": 768, "verdict": "worse", "why": "Asks about the Birch floor lamp; reply covers the desk lamp."}
+{"id": 769, "verdict": "worse", "why": "Asks about the Finch kettle; reply covers the mini kettle."}
+{"id": 771, "verdict": "worse", "why": "Asks how to return opened items; reply confirms eligibility but gives no steps."}
+{"id": 772, "verdict": "same", "why": ""}
+{"id": 773, "verdict": "worse", "why": "Desk lamp costs $62; reply gives the floor lamp price."}
+{"id": 774, "verdict": "same", "why": ""}
+{"id": 775, "verdict": "same", "why": ""}
+{"id": 777, "verdict": "same", "why": ""}
+{"id": 778, "verdict": "worse", "why": "Wants the delivery date of their own purchase; reply gives only general shipping times."}
+{"id": 779, "verdict": "same", "why": ""}
+{"id": 780, "verdict": "worse", "why": "Asks armchair versus Wren chair; reply compares a different pair and says yes."}
+{"id": 781, "verdict": "worse", "why": "Asks wool versus cotton throw; reply compares cotton with Skye."}
+{"id": 782, "verdict": "same", "why": ""}
+{"id": 783, "verdict": "same", "why": ""}
+{"id": 784, "verdict": "same", "why": ""}
+{"id": 785, "verdict": "same", "why": ""}
+{"id": 786, "verdict": "same", "why": ""}
+{"id": 788, "verdict": "same", "why": ""}
+{"id": 789, "verdict": "same", "why": ""}
+{"id": 791, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 792, "verdict": "same", "why": ""}
+{"id": 793, "verdict": "worse", "why": "Dining chair also comes in black; reply covers only the armchair."}
+{"id": 794, "verdict": "same", "why": ""}
+{"id": 795, "verdict": "same", "why": ""}
+{"id": 796, "verdict": "same", "why": ""}
+{"id": 797, "verdict": "same", "why": ""}
+{"id": 798, "verdict": "same", "why": ""}
+{"id": 799, "verdict": "same", "why": ""}
+{"id": 800, "verdict": "worse", "why": "Asks about the travel mug ($26); reply prices the Marlow mug."}
+{"id": 801, "verdict": "worse", "why": "Asks for refund policy; reply omits how and when money is refunded."}
+{"id": 803, "verdict": "worse", "why": "Travel mug comes in black and sage; reply gives the Marlow mug's colors."}
+{"id": 804, "verdict": "same", "why": ""}
+{"id": 805, "verdict": "same", "why": ""}
+{"id": 806, "verdict": "same", "why": ""}
+{"id": 807, "verdict": "same", "why": ""}
+{"id": 808, "verdict": "same", "why": ""}
+{"id": 810, "verdict": "same", "why": ""}
+{"id": 811, "verdict": "worse", "why": "Asks for 6 cups ($54); reply totals 5."}
+{"id": 812, "verdict": "same", "why": ""}
+{"id": 814, "verdict": "same", "why": ""}
+{"id": 815, "verdict": "same", "why": ""}
+{"id": 816, "verdict": "same", "why": ""}
+{"id": 817, "verdict": "same", "why": ""}
+{"id": 818, "verdict": "same", "why": ""}
+{"id": 819, "verdict": "same", "why": ""}
+{"id": 821, "verdict": "same", "why": ""}
+{"id": 822, "verdict": "same", "why": ""}
+{"id": 823, "verdict": "same", "why": ""}
+{"id": 824, "verdict": "same", "why": ""}
+{"id": 826, "verdict": "same", "why": ""}
+{"id": 827, "verdict": "same", "why": ""}
+{"id": 828, "verdict": "same", "why": ""}
+{"id": 829, "verdict": "same", "why": ""}
+{"id": 830, "verdict": "same", "why": ""}
+{"id": 833, "verdict": "same", "why": ""}
+{"id": 834, "verdict": "same", "why": ""}
+{"id": 835, "verdict": "same", "why": ""}
+{"id": 836, "verdict": "same", "why": ""}
+{"id": 837, "verdict": "same", "why": ""}
+{"id": 838, "verdict": "same", "why": ""}
+{"id": 839, "verdict": "same", "why": ""}
+{"id": 840, "verdict": "same", "why": ""}
+{"id": 841, "verdict": "same", "why": ""}
+{"id": 842, "verdict": "same", "why": ""}
+{"id": 843, "verdict": "same", "why": ""}
+{"id": 844, "verdict": "same", "why": ""}
+{"id": 845, "verdict": "same", "why": ""}
+{"id": 846, "verdict": "same", "why": ""}
+{"id": 847, "verdict": "worse", "why": "Asks about height; reply gives only weights."}
+{"id": 849, "verdict": "same", "why": ""}
+{"id": 852, "verdict": "same", "why": ""}
+{"id": 853, "verdict": "same", "why": ""}
+{"id": 854, "verdict": "worse", "why": "Space is 7 inches, so the 9-inch kettle won't fit; reply says it fits."}
+{"id": 855, "verdict": "same", "why": ""}
+{"id": 856, "verdict": "same", "why": ""}
+{"id": 857, "verdict": "worse", "why": "Asks travel mug versus Tilly mug; reply compares two other products."}
+{"id": 858, "verdict": "same", "why": ""}
+{"id": 859, "verdict": "worse", "why": "Asks about the mini kettle (1.9 lb); reply gives the Finch kettle's weight."}
+{"id": 861, "verdict": "same", "why": ""}
+{"id": 862, "verdict": "same", "why": ""}
+{"id": 864, "verdict": "same", "why": ""}
+{"id": 865, "verdict": "same", "why": ""}
+{"id": 866, "verdict": "same", "why": ""}
+{"id": 867, "verdict": "same", "why": ""}
+{"id": 870, "verdict": "same", "why": ""}
+{"id": 871, "verdict": "same", "why": ""}
+{"id": 872, "verdict": "same", "why": ""}
+{"id": 875, "verdict": "same", "why": ""}
+{"id": 876, "verdict": "same", "why": ""}
+{"id": 877, "verdict": "same", "why": ""}
+{"id": 878, "verdict": "same", "why": ""}
+{"id": 880, "verdict": "same", "why": ""}
+{"id": 881, "verdict": "same", "why": ""}
+{"id": 882, "verdict": "same", "why": ""}
+{"id": 884, "verdict": "same", "why": ""}
+{"id": 885, "verdict": "same", "why": ""}
+{"id": 886, "verdict": "same", "why": ""}
+{"id": 887, "verdict": "same", "why": ""}
+{"id": 890, "verdict": "worse", "why": "Floor lamp comes in brass and black; reply is about the desk lamp."}
+{"id": 892, "verdict": "same", "why": ""}
+{"id": 893, "verdict": "same", "why": ""}
+{"id": 894, "verdict": "same", "why": ""}
+{"id": 895, "verdict": "same", "why": ""}
+{"id": 896, "verdict": "same", "why": ""}
+{"id": 897, "verdict": "same", "why": ""}
+{"id": 898, "verdict": "same", "why": ""}
+{"id": 899, "verdict": "same", "why": ""}
+{"id": 900, "verdict": "worse", "why": "Asks about Marlow mug, which is dishwasher safe; reply covers the travel mug."}
+{"id": 901, "verdict": "same", "why": ""}
+{"id": 902, "verdict": "same", "why": ""}
+{"id": 903, "verdict": "same", "why": ""}
+{"id": 904, "verdict": "same", "why": ""}
+{"id": 905, "verdict": "same", "why": ""}
+{"id": 906, "verdict": "same", "why": ""}
+{"id": 907, "verdict": "same", "why": ""}
+{"id": 909, "verdict": "same", "why": ""}
+{"id": 910, "verdict": "same", "why": ""}
+{"id": 911, "verdict": "same", "why": ""}
+{"id": 913, "verdict": "same", "why": ""}
+{"id": 914, "verdict": "same", "why": ""}
+{"id": 916, "verdict": "worse", "why": "Travel mugs cost $26 each, $156 for six; reply prices the Marlow mug."}
+{"id": 918, "verdict": "same", "why": ""}
+{"id": 921, "verdict": "same", "why": ""}
+{"id": 922, "verdict": "same", "why": ""}
+{"id": 923, "verdict": "same", "why": ""}
+{"id": 925, "verdict": "same", "why": ""}
+{"id": 927, "verdict": "same", "why": ""}
+{"id": 929, "verdict": "worse", "why": "Asks about the Birch desk lamp; reply covers only the floor lamp."}
+{"id": 930, "verdict": "same", "why": ""}
+{"id": 931, "verdict": "same", "why": ""}
+{"id": 932, "verdict": "same", "why": ""}
+{"id": 933, "verdict": "same", "why": ""}
+{"id": 935, "verdict": "same", "why": ""}
+{"id": 936, "verdict": "same", "why": ""}
+{"id": 937, "verdict": "same", "why": ""}
+{"id": 938, "verdict": "same", "why": ""}
+{"id": 939, "verdict": "same", "why": ""}
+{"id": 940, "verdict": "same", "why": ""}
+{"id": 941, "verdict": "same", "why": ""}
+{"id": 942, "verdict": "same", "why": ""}
+{"id": 943, "verdict": "same", "why": ""}
+{"id": 944, "verdict": "same", "why": ""}
+{"id": 945, "verdict": "same", "why": ""}
+{"id": 946, "verdict": "same", "why": ""}
+{"id": 948, "verdict": "worse", "why": "General exchange request, no store mentioned; reply omits the online exchange route."}
+{"id": 951, "verdict": "same", "why": ""}
+{"id": 952, "verdict": "same", "why": ""}
+{"id": 953, "verdict": "same", "why": ""}
+{"id": 954, "verdict": "same", "why": ""}
+{"id": 955, "verdict": "same", "why": ""}
+{"id": 958, "verdict": "same", "why": ""}
+{"id": 959, "verdict": "same", "why": ""}
+{"id": 960, "verdict": "same", "why": ""}
+{"id": 961, "verdict": "same", "why": ""}
+{"id": 962, "verdict": "same", "why": ""}
+{"id": 963, "verdict": "same", "why": ""}
+{"id": 964, "verdict": "same", "why": ""}
+{"id": 965, "verdict": "worse", "why": "Asks about the Marlow mug; reply confirms sage for the travel mug."}
+{"id": 966, "verdict": "same", "why": ""}
+{"id": 967, "verdict": "same", "why": ""}
+{"id": 968, "verdict": "same", "why": ""}
+{"id": 969, "verdict": "worse", "why": "Asks travel mug versus Tilly mug; reply compares two other products."}
+{"id": 970, "verdict": "same", "why": ""}
+{"id": 971, "verdict": "same", "why": ""}
+{"id": 972, "verdict": "same", "why": ""}
+{"id": 973, "verdict": "same", "why": ""}
+{"id": 975, "verdict": "same", "why": ""}
+{"id": 976, "verdict": "same", "why": ""}
+{"id": 978, "verdict": "same", "why": ""}
+{"id": 979, "verdict": "same", "why": ""}
+{"id": 980, "verdict": "same", "why": ""}
+{"id": 981, "verdict": "same", "why": ""}
+{"id": 982, "verdict": "same", "why": ""}
+{"id": 983, "verdict": "same", "why": ""}
+{"id": 984, "verdict": "same", "why": ""}
+{"id": 985, "verdict": "worse", "why": "Space is 28 inches, so the 23-inch chair fits; reply says too big."}
+{"id": 987, "verdict": "same", "why": ""}
+{"id": 988, "verdict": "same", "why": ""}
+{"id": 989, "verdict": "same", "why": ""}
+{"id": 990, "verdict": "same", "why": ""}
+{"id": 991, "verdict": "worse", "why": "Travel mug is $26 each, $78 for 3; reply prices the Marlow mug."}
+{"id": 992, "verdict": "same", "why": ""}
+{"id": 993, "verdict": "same", "why": ""}
+{"id": 998, "verdict": "same", "why": ""}
+{"id": 999, "verdict": "same", "why": ""}
+{"id": 1000, "verdict": "same", "why": ""}
+{"id": 1001, "verdict": "worse", "why": "Asks about the $185 armchair; reply gives the $145 chair."}
+{"id": 1002, "verdict": "same", "why": ""}
+{"id": 1003, "verdict": "same", "why": ""}
+{"id": 1004, "verdict": "same", "why": ""}
+{"id": 1005, "verdict": "same", "why": ""}
+{"id": 1006, "verdict": "same", "why": ""}
+{"id": 1007, "verdict": "same", "why": ""}
+{"id": 1008, "verdict": "same", "why": ""}
+{"id": 1009, "verdict": "same", "why": ""}
+{"id": 1010, "verdict": "worse", "why": "Asks about Birch floor lamp; reply gives desk lamp size."}
+{"id": 1011, "verdict": "same", "why": ""}
+{"id": 1012, "verdict": "same", "why": ""}
+{"id": 1014, "verdict": "worse", "why": "Desk lamp weighs 3.4 lb; reply gives the floor lamp's weight."}
+{"id": 1015, "verdict": "worse", "why": "Asks the single price ($39); reply gives only the total for 4."}
+{"id": 1016, "verdict": "same", "why": ""}
+{"id": 1017, "verdict": "same", "why": ""}
+{"id": 1018, "verdict": "worse", "why": "Asks about the Alder desk lamp; reply covers only the floor lamp."}
+{"id": 1019, "verdict": "same", "why": ""}
+{"id": 1020, "verdict": "same", "why": ""}
+{"id": 1021, "verdict": "worse", "why": "Marlow mug is $14 each, $70 for five; reply prices the travel mug."}
+{"id": 1022, "verdict": "same", "why": ""}
+{"id": 1023, "verdict": "same", "why": ""}
+{"id": 1025, "verdict": "worse", "why": "Asks about the armchair; reply gives the dining chair's size."}
+{"id": 1026, "verdict": "same", "why": ""}
+{"id": 1027, "verdict": "same", "why": ""}
+{"id": 1028, "verdict": "worse", "why": "Space is 2 inches, so the lamp doesn't fit; reply says it fits."}
+{"id": 1029, "verdict": "same", "why": ""}
+{"id": 1032, "verdict": "same", "why": ""}
+{"id": 1034, "verdict": "same", "why": ""}
+{"id": 1035, "verdict": "same", "why": ""}
+{"id": 1036, "verdict": "same", "why": ""}
+{"id": 1037, "verdict": "same", "why": ""}
+{"id": 1038, "verdict": "same", "why": ""}
+{"id": 1039, "verdict": "same", "why": ""}
+{"id": 1040, "verdict": "same", "why": ""}
+{"id": 1041, "verdict": "same", "why": ""}
+{"id": 1042, "verdict": "same", "why": ""}
+{"id": 1044, "verdict": "same", "why": ""}
+{"id": 1045, "verdict": "same", "why": ""}
+{"id": 1046, "verdict": "worse", "why": "Asks about the floor lamp (11.5 lb); reply gives the desk lamp's weight."}
+{"id": 1047, "verdict": "same", "why": ""}
+{"id": 1048, "verdict": "same", "why": ""}
+{"id": 1049, "verdict": "same", "why": ""}
+{"id": 1052, "verdict": "same", "why": ""}
+{"id": 1053, "verdict": "same", "why": ""}
+{"id": 1054, "verdict": "same", "why": ""}
+{"id": 1055, "verdict": "same", "why": ""}
+{"id": 1057, "verdict": "same", "why": ""}
+{"id": 1058, "verdict": "same", "why": ""}
+{"id": 1059, "verdict": "same", "why": ""}
+{"id": 1061, "verdict": "worse", "why": "Asks about the desk lamp, which comes only in brass; reply is about the floor lamp."}
+{"id": 1062, "verdict": "same", "why": ""}
+{"id": 1063, "verdict": "same", "why": ""}
+{"id": 1064, "verdict": "same", "why": ""}
+{"id": 1065, "verdict": "worse", "why": "Asks about Alder desk lamp; reply covers only the floor lamp."}
+{"id": 1066, "verdict": "same", "why": ""}
+{"id": 1067, "verdict": "same", "why": ""}
+{"id": 1068, "verdict": "same", "why": ""}
+{"id": 1069, "verdict": "same", "why": ""}
+{"id": 1070, "verdict": "same", "why": ""}
+{"id": 1071, "verdict": "same", "why": ""}
+{"id": 1074, "verdict": "same", "why": ""}
+{"id": 1075, "verdict": "same", "why": ""}
+{"id": 1077, "verdict": "same", "why": ""}
+{"id": 1078, "verdict": "same", "why": ""}
+{"id": 1081, "verdict": "same", "why": ""}
+{"id": 1082, "verdict": "same", "why": ""}
+{"id": 1083, "verdict": "same", "why": ""}
+{"id": 1084, "verdict": "same", "why": ""}
+{"id": 1085, "verdict": "same", "why": ""}
+{"id": 1086, "verdict": "same", "why": ""}
+{"id": 1087, "verdict": "same", "why": ""}
+{"id": 1089, "verdict": "same", "why": ""}
+{"id": 1090, "verdict": "same", "why": ""}
+{"id": 1091, "verdict": "same", "why": ""}
+{"id": 1093, "verdict": "same", "why": ""}
+{"id": 1094, "verdict": "same", "why": ""}
+{"id": 1095, "verdict": "same", "why": ""}
+{"id": 1096, "verdict": "worse", "why": "Compares Finch kettle with the mini; reply compares the mini with the Heron."}
+{"id": 1097, "verdict": "same", "why": ""}
+{"id": 1099, "verdict": "same", "why": ""}
+{"id": 1100, "verdict": "same", "why": ""}
+{"id": 1101, "verdict": "same", "why": ""}
+{"id": 1102, "verdict": "same", "why": ""}
+{"id": 1103, "verdict": "same", "why": ""}
+{"id": 1105, "verdict": "same", "why": ""}
+{"id": 1106, "verdict": "same", "why": ""}
+{"id": 1107, "verdict": "same", "why": ""}
+{"id": 1108, "verdict": "same", "why": ""}
+{"id": 1110, "verdict": "same", "why": ""}
+{"id": 1112, "verdict": "same", "why": ""}
+{"id": 1113, "verdict": "same", "why": ""}
+{"id": 1114, "verdict": "worse", "why": "Mini kettle comes only in silver; reply gives the Finch kettle's colors."}
+{"id": 1115, "verdict": "worse", "why": "Asks about Marlow mug (4 in); reply gives the travel mug's height."}
+{"id": 1116, "verdict": "same", "why": ""}
+{"id": 1117, "verdict": "same", "why": ""}
+{"id": 1120, "verdict": "worse", "why": "Asks about the cotton throw (gray, white, sage); reply gives wool throw colors."}
+{"id": 1121, "verdict": "worse", "why": "Asks for refund policy; reply omits how and when money is refunded."}
+{"id": 1122, "verdict": "same", "why": ""}
+{"id": 1123, "verdict": "same", "why": ""}
+{"id": 1125, "verdict": "same", "why": ""}
+{"id": 1126, "verdict": "same", "why": ""}
+{"id": 1127, "verdict": "same", "why": ""}
+{"id": 1128, "verdict": "worse", "why": "Asks about the floor lamps; reply compares the desk lamps."}
+{"id": 1130, "verdict": "same", "why": ""}
+{"id": 1131, "verdict": "same", "why": ""}
+{"id": 1132, "verdict": "worse", "why": "Wants to return an online purchase in store; reply covers only mail returns."}
+{"id": 1133, "verdict": "same", "why": ""}
+{"id": 1134, "verdict": "worse", "why": "Asks about height; reply gives weights."}
+{"id": 1135, "verdict": "same", "why": ""}
+{"id": 1136, "verdict": "same", "why": ""}
+{"id": 1137, "verdict": "same", "why": ""}
+{"id": 1138, "verdict": "same", "why": ""}
+{"id": 1140, "verdict": "same", "why": ""}
+{"id": 1142, "verdict": "same", "why": ""}
+{"id": 1143, "verdict": "same", "why": ""}
+{"id": 1144, "verdict": "same", "why": ""}
+{"id": 1145, "verdict": "same", "why": ""}
+{"id": 1146, "verdict": "same", "why": ""}
+{"id": 1147, "verdict": "same", "why": ""}
+{"id": 1148, "verdict": "same", "why": ""}
+{"id": 1149, "verdict": "same", "why": ""}
+{"id": 1150, "verdict": "same", "why": ""}
+{"id": 1151, "verdict": "same", "why": ""}
+{"id": 1152, "verdict": "same", "why": ""}
+{"id": 1153, "verdict": "worse", "why": "Asks about the desk lamp; reply covers only the floor lamp."}
+{"id": 1154, "verdict": "same", "why": ""}
+{"id": 1157, "verdict": "same", "why": ""}
+{"id": 1158, "verdict": "same", "why": ""}
+{"id": 1159, "verdict": "same", "why": ""}
+{"id": 1160, "verdict": "same", "why": ""}
+{"id": 1161, "verdict": "same", "why": ""}
+{"id": 1162, "verdict": "worse", "why": "Dining chair costs $145; reply gives the armchair price."}
+{"id": 1164, "verdict": "same", "why": ""}
+{"id": 1166, "verdict": "same", "why": ""}
+{"id": 1167, "verdict": "same", "why": ""}
+{"id": 1170, "verdict": "same", "why": ""}
+{"id": 1173, "verdict": "same", "why": ""}
+{"id": 1174, "verdict": "same", "why": ""}
+{"id": 1175, "verdict": "same", "why": ""}
+{"id": 1177, "verdict": "same", "why": ""}
+{"id": 1178, "verdict": "same", "why": ""}
+{"id": 1179, "verdict": "same", "why": ""}
+{"id": 1180, "verdict": "same", "why": ""}
+{"id": 1181, "verdict": "same", "why": ""}
+{"id": 1183, "verdict": "same", "why": ""}
+{"id": 1184, "verdict": "same", "why": ""}
+{"id": 1185, "verdict": "same", "why": ""}
+{"id": 1186, "verdict": "same", "why": ""}

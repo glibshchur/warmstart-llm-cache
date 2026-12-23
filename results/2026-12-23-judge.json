@@ -56,5 +56,16 @@
       1097,
       1127
     ]
+  },
+  "side by side": {
+    "hits judged": 800,
+    "wrong because of the cache": 1,
+    "false hit rate": 0.00125,
+    "false hit rate is below": 0.005915973409532178,
+    "known bad caught": 134,
+    "known bad": 150,
+    "cache mistakes": [
+      771
+    ]
   }
 }
