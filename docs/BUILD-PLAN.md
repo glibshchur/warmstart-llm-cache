@@ -15,7 +15,7 @@ customer-leak tests exist before the layers they judge.
 | 4 | Router and cache key | Customer-specific questions split off; the key fields; leak tests | The leak is closed before a cache exists that could leak. | $0 | done |
 | 5 | Exact-match layer | Redis, expiry, invalidation on policy, catalogue and prompt change | The simplest layer, and it settles the storage and invalidation rules the semantic layer reuses. | $0 | done |
 | 6 | Prefix caching | The provider's own cache, measured from its reported token counts | It saves money with no risk of a wrong saved answer. | $0.96 spent | done |
-| 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | |
+| 7 | Semantic layer | Local embeddings, vector search, precision curve across thresholds | It has to earn its place on top of steps 5 and 6. | $0 | done |
 | 8 | False hit rate | A judge model, checked against labels made by hand, on 800 semantic hits | Proves "under 1%" rather than asserting it. | ~$9 | |
 | 9 | Full run | 1,000 questions through all layers, three traffic mixes, proof that a prompt change empties the cache | The final table. | ~$1 | |
 | 10 | Dashboard | One page a support lead can read alone | Needs real results to show. | $0 | |
@@ -166,6 +166,45 @@ stops itself if the discount isn't arriving.
 created, has run out or has vanished, the instructions are sent in full. Given up: a loud error. So
 the share of replies that got the discount has to be on the dashboard.
 
+**A similarity score alone is not safe here (step 7).** Each question becomes 384 numbers, and
+similar questions get similar numbers. That measures the topic. Our answers turn on one word:
+"which is taller, A or B?" and "which is heavier, A or B?" score 0.97 out of 1. On the unseen
+questions, with five runs of 1,000:
+
+| Threshold | Score alone: hits | right | With the details check: hits | right |
+|---|---|---|---|---|
+| 0.98 | 2.2% | 72% | 1.3% | 100% |
+| 0.94 | 14.5% | 66% | 6.1% | 100% |
+| **0.92** | 23.1% | 59% | **8.3%** | **100%** (413 of 413, 284 different pairs) |
+| 0.90 | 31.5% | 54% | 9.6% | 100% |
+| 0.80 | 60.0% | 41% | 13.1% | 100% |
+
+So a match also has to agree on every detail: product, numbers, "not", the action, what is being
+asked. A word nobody has listed counts as a difference. Given up: most real paraphrases. It reuses
+none of the 12 near-twin pairs that do share an answer, so it matches rewordings, not new ways of
+putting things. Rejected: a second model call to confirm each match, which would cost about as much
+as the call it saves.
+
+**The details check does the work, the score is a second opinion (step 7).** Down to 0.60 the check
+alone let through one wrong pair on the tuning questions and none on the unseen ones. The threshold
+is 0.92 because that one scored 0.89. Lowering it now would be tuning on the test set. The labels
+are our own, and the same person wrote the word lists and many of the questions, so step 8 has a
+judge look at the actual replies.
+
+**Telling personal questions by their meaning was tried and dropped (step 7).** Comparing with
+labelled examples caught 34 of 70 hard personal questions and wrongly blocked 17 of 70 general ones.
+The numbers capture the topic, not whose order it is. The rules and the model's NEEDS_RECORD stay.
+Known gap: the one mistyped question above is still reused.
+
+**The semantic layer saves little money (step 7).** On top of the other two it lifts replies from
+our cache from 14.4% to 20.7% and saves another $7 a month. Those customers wait about 4 ms instead of
+0.6 seconds. Everyone else waits 3 ms longer. It adds a 64 MB model and word lists that need care when
+the store sells something new. At this volume, on this model, that is a close call.
+
+**Redis does the vector search (step 7).** It is built into Redis 8, so there is no second database.
+The versions, tier and details are part of the group a reply is filed under, so a search can't even
+see a reply from another group. Would change if groups grew to many thousands of replies.
+
 **Any change empties the whole cache (step 5).** One item selling out changes the catalogue's
 fingerprint, so saved replies about store hours go too. In the replay, hits fell from 19 to 7 in the
 next 100 questions and were back to 18 by the end of the run. Given up: those hits. Gained: nobody
@@ -187,9 +226,10 @@ new question in the same second each pay for a reply.
 
 **The exact layer alone misses the 1% target (step 5).** It hit 14.3% of the time and 3 of the 143
 hits were wrong. All three are one personal question with a typo that both checks missed, so its
-general reply ("check Account > Orders") was saved and reused. The layer matched it correctly; it should never have been in
-the shared cache. Nothing private was in the reply. The rules were not changed to catch it, because
-it comes from the test set. Step 7 has to catch such questions by meaning.
+general reply ("check Account > Orders") was saved and reused. The layer matched it correctly; it
+should never have been in the shared cache. Nothing private was in the reply. The rules were not
+changed to catch it, because it comes from the test set. Step 7 tried to catch such questions by
+meaning, and that didn't work.
 
 **Bitext's retail questions, plus our own.** The source has to be publishable and about shopping.
 [Bitext retail](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset)

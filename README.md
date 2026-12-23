@@ -4,8 +4,8 @@
 few questions in different words, and each one pays full price for a model to answer again. A
 cache fixes that, but a careless one gives a customer the wrong answer, or somebody else's.
 
-**Result.** The baseline and two of the three layers are measured. The table below fills in from committed
-run records.
+**Result.** The baseline and all three layers are measured. The false hit rate still has to be
+checked by a judge.
 
 **Recommendation.** Pending the measurements.
 
@@ -17,17 +17,18 @@ production. [docs/DATASET.md](docs/DATASET.md) says where every question and lab
 
 ## Results
 
-Two of the three layers are measured, on 1,000 questions to Gemini 3.5 Flash-Lite.
+1,000 questions to Gemini 3.5 Flash-Lite. Each column adds a layer.
 
-| | No cache | Exact match | Prefix cache | Both |
+| | No cache | Prefix cache | + exact match | + semantic match |
 |---|---|---|---|---|
-| Replies from our cache | 0% | 14.3% | 0% | 14.4% |
-| Cost of 1,000 questions | $1.62 | $1.39 | $0.27 | $0.23 |
-| Cost of 400,000 a month | about $650 | about $560 | about $110 | about $95 |
-| Wrong replies from our cache | 0 | 3 of 143 | 0 | 4 of 144 |
+| Replies from our cache | 0% | 0% | 14.4% | 20.7% |
+| Cost of 1,000 questions | $1.62 | $0.27 | $0.23 | $0.21 |
+| Cost of 400,000 a month | about $650 | about $110 | about $95 | about $87 |
+| Wrong replies from our cache | 0 | 0 | 4 of 144 | 4 of 207 |
 
-The exact layer hardly changes the typical wait of 0.59 s. The prefix cache makes it about 0.08 s
-longer, measured side by side on 200 questions.
+All four wrong replies are one mistyped question, reused by the exact layer. The semantic layer
+made none in 90. The prefix cache makes a typical reply about 0.08 s longer, measured side by side
+on 200 questions. The semantic layer adds about 3 ms to every question it can't answer.
 
 ## Quick start
 
@@ -37,10 +38,12 @@ No API key needed.
 make install
 make test
 make replay
+make curve
 ```
 
 `make replay` sends 1,000 questions through one perfect cache and several broken ones. It shows
-that the test catches a bad cache; its prices and speeds are invented.
+that the test catches a bad cache; its prices and speeds are invented. `make curve`
+shows how often a match by meaning is right at each threshold. It downloads a 64 MB model once.
 
 ## Licence
 

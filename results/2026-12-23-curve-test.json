@@ -1,0 +1,226 @@
+{
+  "similarity alone": [
+    {
+      "threshold": 0.98,
+      "exact_hit_rate": 0.1424,
+      "semantic_hit_rate": 0.0222,
+      "semantic_hits": 111,
+      "wrong": 31,
+      "precision": 0.7207207207207207,
+      "pairs": 77,
+      "wrong_pairs": 26,
+      "wrong_below": 0.4364723476147937
+    },
+    {
+      "threshold": 0.96,
+      "exact_hit_rate": 0.1298,
+      "semantic_hit_rate": 0.0756,
+      "semantic_hits": 378,
+      "wrong": 96,
+      "precision": 0.746031746031746,
+      "pairs": 271,
+      "wrong_pairs": 84,
+      "wrong_below": 0.3594273536670484
+    },
+    {
+      "threshold": 0.94,
+      "exact_hit_rate": 0.1204,
+      "semantic_hit_rate": 0.145,
+      "semantic_hits": 725,
+      "wrong": 250,
+      "precision": 0.6551724137931034,
+      "pairs": 540,
+      "wrong_pairs": 213,
+      "wrong_below": 0.43033379612904377
+    },
+    {
+      "threshold": 0.92,
+      "exact_hit_rate": 0.1058,
+      "semantic_hit_rate": 0.2308,
+      "semantic_hits": 1154,
+      "wrong": 477,
+      "precision": 0.5866551126516464,
+      "pairs": 876,
+      "wrong_pairs": 411,
+      "wrong_below": 0.4975296349035781
+    },
+    {
+      "threshold": 0.9,
+      "exact_hit_rate": 0.0898,
+      "semantic_hit_rate": 0.3148,
+      "semantic_hits": 1574,
+      "wrong": 726,
+      "precision": 0.5387547649301143,
+      "pairs": 1232,
+      "wrong_pairs": 656,
+      "wrong_below": 0.556179249437595
+    },
+    {
+      "threshold": 0.88,
+      "exact_hit_rate": 0.0818,
+      "semantic_hit_rate": 0.3842,
+      "semantic_hits": 1921,
+      "wrong": 957,
+      "precision": 0.5018219677251432,
+      "pairs": 1522,
+      "wrong_pairs": 875,
+      "wrong_below": 0.5959528607510283
+    },
+    {
+      "threshold": 0.85,
+      "exact_hit_rate": 0.0702,
+      "semantic_hit_rate": 0.476,
+      "semantic_hits": 2380,
+      "wrong": 1294,
+      "precision": 0.4563025210084034,
+      "pairs": 1907,
+      "wrong_pairs": 1199,
+      "wrong_below": 0.6470410079108684
+    },
+    {
+      "threshold": 0.8,
+      "exact_hit_rate": 0.0466,
+      "semantic_hit_rate": 0.5998,
+      "semantic_hits": 2999,
+      "wrong": 1772,
+      "precision": 0.40913637879293097,
+      "pairs": 2377,
+      "wrong_pairs": 1602,
+      "wrong_below": 0.6898191713625415
+    },
+    {
+      "threshold": 0.7,
+      "exact_hit_rate": 0.0218,
+      "semantic_hit_rate": 0.7408,
+      "semantic_hits": 3704,
+      "wrong": 2922,
+      "precision": 0.2111231101511879,
+      "pairs": 3012,
+      "wrong_pairs": 2519,
+      "wrong_below": 0.8473311540316552
+    },
+    {
+      "threshold": 0.6,
+      "exact_hit_rate": 0.0146,
+      "semantic_hit_rate": 0.7898,
+      "semantic_hits": 3949,
+      "wrong": 3473,
+      "precision": 0.12053684477082804,
+      "pairs": 3216,
+      "wrong_pairs": 2944,
+      "wrong_below": 0.9233668194517736
+    }
+  ],
+  "with the details check": [
+    {
+      "threshold": 0.98,
+      "exact_hit_rate": 0.1428,
+      "semantic_hit_rate": 0.0134,
+      "semantic_hits": 67,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 40,
+      "wrong_pairs": 0,
+      "wrong_below": 0.07215752450551527
+    },
+    {
+      "threshold": 0.96,
+      "exact_hit_rate": 0.135,
+      "semantic_hit_rate": 0.04,
+      "semantic_hits": 200,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 133,
+      "wrong_pairs": 0,
+      "wrong_below": 0.02227252461917395
+    },
+    {
+      "threshold": 0.94,
+      "exact_hit_rate": 0.1304,
+      "semantic_hit_rate": 0.061,
+      "semantic_hits": 305,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 211,
+      "wrong_pairs": 0,
+      "wrong_below": 0.014097470064807993
+    },
+    {
+      "threshold": 0.92,
+      "exact_hit_rate": 0.123,
+      "semantic_hit_rate": 0.0826,
+      "semantic_hits": 413,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 284,
+      "wrong_pairs": 0,
+      "wrong_below": 0.010492914300076706
+    },
+    {
+      "threshold": 0.9,
+      "exact_hit_rate": 0.1194,
+      "semantic_hit_rate": 0.096,
+      "semantic_hits": 480,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 333,
+      "wrong_pairs": 0,
+      "wrong_below": 0.008955848342766082
+    },
+    {
+      "threshold": 0.88,
+      "exact_hit_rate": 0.1156,
+      "semantic_hit_rate": 0.1076,
+      "semantic_hits": 538,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 382,
+      "wrong_pairs": 0,
+      "wrong_below": 0.00781156101471403
+    },
+    {
+      "threshold": 0.85,
+      "exact_hit_rate": 0.1084,
+      "semantic_hit_rate": 0.1238,
+      "semantic_hits": 619,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 422,
+      "wrong_pairs": 0,
+      "wrong_below": 0.007073754030446189
+    },
+    {
+      "threshold": 0.8,
+      "exact_hit_rate": 0.1064,
+      "semantic_hit_rate": 0.131,
+      "semantic_hits": 655,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 446,
+      "wrong_pairs": 0,
+      "wrong_below": 0.00669438063261385
+    },
+    {
+      "threshold": 0.7,
+      "exact_hit_rate": 0.1044,
+      "semantic_hit_rate": 0.14,
+      "semantic_hits": 700,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 480,
+      "wrong_pairs": 0,
+      "wrong_below": 0.006221673636625624
+    },
+    {
+      "threshold": 0.6,
+      "exact_hit_rate": 0.1042,
+      "semantic_hit_rate": 0.1414,
+      "semantic_hits": 707,
+      "wrong": 0,
+      "precision": 1.0,
+      "pairs": 485,
+      "wrong_pairs": 0,
+      "wrong_below": 0.006157730561406893
+    }
+  ]
+}

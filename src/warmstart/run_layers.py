@@ -69,23 +69,30 @@ def main() -> None:
     def exact(part: str = "main") -> RoutedCache:
         return RoutedCache(ExactCache(redis, lambda: now, namespace=f"{space}:{part}"))
 
-    embed = Embedder()
+    def ready() -> Embedder:
+        """A new one for each run. One that has met these questions before answers from memory,
+        and would hide what the embedding costs on every miss."""
+        embed = Embedder()
+        embed("warm up")
+        return embed
 
-    def layered(part: str) -> RoutedCache:
+    for_twins = ready()
+
+    def layered(part: str, embed: Embedder) -> RoutedCache:
         name = f"{space}:{part}"
         first = ExactCache(redis, lambda: now, namespace=name)
         return RoutedCache(Layers(first, SemanticCache(redis, lambda: now, embed, namespace=name)))
 
-    for warm_up in (exact("warm-up"), layered("warm-up")):
+    for warm_up in (exact("warm-up"), layered("warm-up", for_twins)):
         warm_up.lookup(stream[0].ask)  # load the word lists and the model, open the connection
-    timed, timed_layers = Timed(exact()), Timed(layered("all"))
+    timed, timed_layers = Timed(exact()), Timed(layered("all", ready()))
     try:
         found = {
             "no cache": replay(stream, NoCache(), RecordedModel(full)),
             "exact": replay(stream, timed, RecordedModel(full)),
             "prefix": replay(stream, NoCache(), RecordedModel(cheap)),
             "exact+prefix": replay(stream, exact("both"), RecordedModel(cheap)),
-            "exact+semantic": replay(stream, layered("two"), RecordedModel(full)),
+            "exact+semantic": replay(stream, layered("two", ready()), RecordedModel(full)),
             "all three": replay(stream, timed_layers, RecordedModel(cheap)),
         }
         fresh = iter(range(1000))
@@ -93,7 +100,7 @@ def main() -> None:
         twins = {
             "no cache": try_twins(NoCache, model, "test"),
             "exact": try_twins(lambda: exact(f"twin{next(fresh)}"), model, "test"),
-            "all three": try_twins(lambda: layered(f"twin{next(fresh)}"), model, "test"),
+            "all three": try_twins(lambda: layered(f"twin{next(fresh)}", for_twins), model, "test"),
         }
         # The prefix cache holds no replies, so it can't change which question gets which.
         twins |= {"prefix": twins["no cache"], "exact+prefix": twins["exact"]}

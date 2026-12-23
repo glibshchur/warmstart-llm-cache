@@ -4,14 +4,22 @@
     "prefix-main-explicit.jsonl"
   ],
   "lookup": {
-    "p50_ms": 0.27758441865444183,
-    "p95_ms": 0.4487093538045883
+    "exact": {
+      "p50_ms": 0.2238340675830841,
+      "p95_ms": 0.2764575183391571
+    },
+    "exact and semantic": {
+      "p50_ms": 3.496916964650154,
+      "p95_ms": 4.398750141263008
+    }
   },
   "usd a month": {
     "no cache": 648.00096,
     "exact": 557.19172,
     "prefix": 111.48933600000001,
-    "exact+prefix": 94.7028
+    "exact+prefix": 94.7028,
+    "exact+semantic": 517.23428,
+    "all three": 87.217776
   },
   "layers": {
     "no cache": {
@@ -32,8 +40,8 @@
       },
       "hits_by_layer": {},
       "usd": 1.6200024,
-      "p50_ms": 587.3614586889744,
-      "p95_ms": 970.3969592228532
+      "p50_ms": 587.3614177107811,
+      "p95_ms": 970.3969582915306
     },
     "exact": {
       "requests": 1000,
@@ -55,8 +63,8 @@
         "exact": 143
       },
       "usd": 1.3929793,
-      "p50_ms": 568.1171668693423,
-      "p95_ms": 948.2550006359816
+      "p50_ms": 567.9535418748856,
+      "p95_ms": 948.0706257745624
     },
     "prefix": {
       "requests": 1000,
@@ -76,8 +84,8 @@
       },
       "hits_by_layer": {},
       "usd": 0.27005824,
-      "p50_ms": 653.1938333064318,
-      "p95_ms": 1132.160833105445
+      "p50_ms": 653.1938752159476,
+      "p95_ms": 1132.1609169244766
     },
     "exact+prefix": {
       "requests": 1000,
@@ -99,8 +107,56 @@
         "exact": 144
       },
       "usd": 0.2280919,
-      "p50_ms": 633.2124583423138,
-      "p95_ms": 1114.071499556303
+      "p50_ms": 633.0672483891249,
+      "p95_ms": 1114.0114162117243
+    },
+    "exact+semantic": {
+      "requests": 1000,
+      "hits": 206,
+      "hit_rate": 0.206,
+      "hit_rate_last_quarter": 0.312,
+      "wrong": 3,
+      "leaks": 0,
+      "false_hit_rate": 0.014563106796116505,
+      "distinct_pairs": 106,
+      "distinct_bad_pairs": 1,
+      "false_hit_rate_below": 0.0439708206094216,
+      "hits_by_bucket": {
+        "common": 0.5259067357512953,
+        "customer": 0.014218009478672985,
+        "tail": 0.0
+      },
+      "hits_by_layer": {
+        "exact": 116,
+        "semantic": 90
+      },
+      "usd": 1.2930857,
+      "p50_ms": 557.1071673184633,
+      "p95_ms": 940.291834063828
+    },
+    "all three": {
+      "requests": 1000,
+      "hits": 207,
+      "hit_rate": 0.207,
+      "hit_rate_last_quarter": 0.312,
+      "wrong": 4,
+      "leaks": 0,
+      "false_hit_rate": 0.01932367149758454,
+      "distinct_pairs": 106,
+      "distinct_bad_pairs": 1,
+      "false_hit_rate_below": 0.0439708206094216,
+      "hits_by_bucket": {
+        "common": 0.5259067357512953,
+        "customer": 0.018957345971563982,
+        "tail": 0.0
+      },
+      "hits_by_layer": {
+        "exact": 117,
+        "semantic": 90
+      },
+      "usd": 0.20937934,
+      "p50_ms": 622.3417092114687,
+      "p95_ms": 1105.7783337309957
     }
   },
   "twins": {
@@ -112,6 +168,13 @@
       "fooled_by": []
     },
     "exact": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
+    },
+    "all three": {
       "fooled": 0,
       "lookalikes": 30,
       "reused": 0,
@@ -131,11 +194,19 @@
       "reused": 0,
       "same": 12,
       "fooled_by": []
+    },
+    "exact+semantic": {
+      "fooled": 0,
+      "lookalikes": 30,
+      "reused": 0,
+      "same": 12,
+      "fooled_by": []
     }
   },
   "wrong hits": [
-    "I need to fid my shipment, where could I do it?  (reply from request 59)",
-    "I need to fid my shipment, where could I do it?  (reply from request 710)",
-    "I need to fid my shipment, where could I do it?  (reply from request 710)"
+    "exact: I need to fid my shipment, where could I do it?  <-  I need to fid my shipment, where could I do it?",
+    "exact: I need to fid my shipment, where could I do it?  <-  I need to fid my shipment, where could I do it?",
+    "exact: I need to fid my shipment, where could I do it?  <-  I need to fid my shipment, where could I do it?",
+    "exact: I need to fid my shipment, where could I do it?  <-  I need to fid my shipment, where could I do it?"
   ]
 }
