@@ -144,7 +144,7 @@ flowchart TD
   chart above)
 - [x] Changing one word of the system prompt halfway through leaves no old reply in use, in either
   layer. The same holds for a policy, a sold-out item and the model's settings. With the check
-  switched off, a policy change let 62 old replies through
+  switched off, a policy change let 61 old replies through
   ([results](results/2026-12-24-invalidation.json)).
 - [x] No reply written from one customer's record reached another, in every replay
 - [x] Personal questions stay out of the shared cache: 1 of 300 got through on questions written by

@@ -90,7 +90,7 @@ Whatever is switched on, keep the key and the two guards around it:
 
 - The key holds the model, its settings, the customer's tier, and a fingerprint of the prompt,
   policies and catalogue. Changing one word of the prompt left no old reply in use. Without that
-  check, 62 old replies went out after a policy change.
+  check, 61 old replies went out after a policy change.
 - A reply written from a customer's record never enters the shared cache, and neither does the
   reply to a question we aren't sure is general. The tier in the key can't prevent a leak, since
   two customers in the same tier can both ask "where is my order?".
