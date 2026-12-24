@@ -73,3 +73,8 @@ sight of the code. 200 are for tuning, 400 were a sealed set that the first vers
 badly on, and 500 are the second sealed set. Seven of those 500 also turn up in the other two, all
 of them general or caught, and `make sharing` scores the set without them as well. The labels are
 the writers' own, and no person has checked them.
+
+`data/questions/typos.jsonl` holds 600 more, 400 of them personal, and every one has at least one
+slip. In about 40% of the personal ones the slip is on or around the word that shows it is theirs,
+such as "my", or that word is missing. They were written the same way, without sight of the code,
+and are for scoring only. The labels are the writer's own, and no person has checked them.

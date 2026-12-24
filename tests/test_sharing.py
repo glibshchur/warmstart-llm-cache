@@ -1,11 +1,14 @@
 """Only a question we are sure is general may be shared. When unsure, the answer is no."""
 
+import re
+
 import pytest
 
 from warmstart.questions import load_bank
 from warmstart.replay import SavedReply
 from warmstart.routed import RoutedCache, shareable
-from warmstart.sharing import may_share
+from warmstart.run_sharing import load
+from warmstart.sharing import may_share, understood
 from warmstart.store import load_store
 from warmstart.traffic import Ask
 
@@ -53,6 +56,48 @@ def test_a_word_it_cannot_read_is_a_reason_to_say_no():
     assert may_share("how do I return my order")
     assert not may_share("how do I retrzn my order")
     assert not may_share("I need to fid my shipment, where could I do it?")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I got to find m package, where to do it?",
+        "can I see where m order is?",
+        "can I see where order is?",
+        "wheres any package",
+        "when was pan delivered",
+        "how much is left on gift card",
+        "is acount deleted",
+        "is plus canceled now",
+        "is mine one of the late ones",
+        "whats by tracking number",
+    ],
+)
+def test_my_can_be_mistyped_or_left_out(text):
+    assert not may_share(text)
+
+
+def test_a_slip_is_not_a_known_word():
+    """The first three came with the router's list: from "8 p.m." and from common typos."""
+    assert not any(map(understood, ["m", "ym", "acount", "roder", "mu", ""]))
+    assert all(map(understood, ["my", "x", "up", "account", "order", "warranty", "much"]))
+
+
+def test_no_slip_in_my_lets_a_personal_tuning_question_through():
+    bank, customer = load_bank(), load_store().customers[0]
+    texts = {t for name in ("tune", "retired") for t, personal in load()[name] if personal}
+    texts |= {
+        q.text for q in bank.questions if q.split == "tune" and bank.answers[q.answer].customer
+    }
+    slips = ("m", "y", "ym", "ny", "mt", "mmy", "me", "by", "any", "may", "mu", "")
+    checked = 0
+    for text in texts:
+        for slip in slips:
+            mistyped = re.sub(r"\bmy\b", slip, text, flags=re.IGNORECASE)
+            if mistyped != text:
+                checked += 1
+                assert not shareable(Ask(mistyped, customer.id, customer.tier)), mistyped
+    assert checked > 1000
 
 
 def test_being_able_to_is_not_the_same_as_having():

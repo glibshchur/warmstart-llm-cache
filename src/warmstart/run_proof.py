@@ -27,7 +27,7 @@ from warmstart.run_layers import clean_up
 from warmstart.semantic import Embedder, Layers, SemanticCache
 from warmstart.traffic import Ask, Request, make_traffic
 
-SEEDS = range(1000, 1020)  # not used by any other run
+SEEDS = range(1020, 1040)  # not used before; 1000 to 1019 are what showed the hole for typos
 QUESTIONS = 1000
 PASS_MARK = 0.01  # the highest rate that fits the result, with 95% confidence, must be below this
 

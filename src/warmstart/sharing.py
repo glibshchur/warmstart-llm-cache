@@ -16,16 +16,27 @@ It only decides what is saved and reused. What the model is told stays the route
 
 from __future__ import annotations
 
+import difflib
 import re
 from functools import cache
 
 from warmstart.details import FILLER, MEANS, details
-from warmstart.router import WORD, known_words, tidy
+from warmstart.prompt import load_knowledge
+from warmstart.router import KEY_WORDS, WORD, known_words, tidy
 
 THING = (
     r"(?:orders?|purchases?|deliver(?:y|ies)|packages?|parcels?|shipments?|box(?:es)?|stuff|"
     r"items?|things?|refunds?|money|returns?|exchanges?|swaps?|replacements?|payments?|charges?|"
     r"claims?|account|membership|points|address|email|pickup|plus)"
+)
+# What only one customer has. "The shipping" and "a return" can be anyone's.
+ONES_OWN = (
+    r"(?:orders?|purchases?|packages?|parcels?|shipments?|delivery|refund|money|account|"
+    r"membership|claim|replacement|balance)"
+)
+DONE = (
+    r"(?:delivered|cancell?ed|deleted|closed|changed|updated|refunded|returned|received|"
+    r"accepted|finished|done|gone|lost)"
 )
 
 # Asks how something stands. Only this customer's record can say.
@@ -46,6 +57,15 @@ STATE = (
     # What we hold on them: "is there a return open on my account?"
     r"\b(?:is|are) there\b.*\bmy\b"
     r"|\b(?:on|in|under|against) (?:my|our) (?:account|card|name|profile|order|balance)\b",
+    # The same with "my" left out or misspelled, so one unknown word may stand in its place.
+    # "wheres package", "can I see where order is", "how much is left on gift card"
+    rf"\bwhere(?:'?s| is| are)? (?:\w+ )?{ONES_OWN}\b|\bwhere (?:\w+ )?{ONES_OWN} (?:is|are)\b",
+    rf"\b(?:find|locate|track|see|check) (?:on )?(?!(?:the|a|an|your) )(?:\w+ )?{ONES_OWN}\b",
+    r"\bleft (?:on|to pay)\b|\bwhen was\b|\b(?:how much|what|when|where) am\b|\bmine\b",
+    rf"\b(?:is|are|was|were) (?:\w+ )?{THING} {DONE}\b|\bmy (?:\w+ )?{THING} {DONE}\b",
+    r"\b(?:what|whats|what's)(?: is)? (?:\w+ )?(?:order|tracking) number\b",
+    r"\bis (?:there an?|there any|the) .*\b(?:on|in|under|with) (?:\w+ )?"
+    r"(?:order|account|name|delivery)\b",
 )
 IS_STATE = re.compile("|".join(STATE))
 
@@ -84,9 +104,29 @@ HAPPENED = re.compile(
 )
 
 
+SHORT = frozenset({"x", "up", "lb"})  # "2 x", "sign up", "20 lb"
+
+
+@cache
+def store_words() -> frozenset[str]:
+    return frozenset(WORD.findall(load_knowledge().system.casefold()))
+
+
 @cache
 def understood(word: str) -> bool:
-    return word in FILLER or word in MEANS or word in known_words()
+    """Is it a word we can read, and not a slip that happens to look like one?
+
+    The router's list won't do by itself. It holds the "m" of "8 p.m.", and typos common enough
+    to be learned from the tuning questions, such as "ym" and "acount".
+    """
+    if word in FILLER or word in MEANS or word in SHORT:
+        return True
+    if len(word) < 3:
+        return False
+    if word in store_words():
+        return True
+    slip = difflib.get_close_matches(word, KEY_WORDS, n=1, cutoff=0.75)
+    return len(word) > 3 and word in known_words() and not slip
 
 
 def may_share(text: str) -> bool:

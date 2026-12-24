@@ -18,6 +18,10 @@ from warmstart.store import load_store
 from warmstart.traffic import Ask
 
 QUESTIONS = Path("data") / "questions" / "sharing.jsonl"
+TYPOS = Path("data") / "questions" / "typos.jsonl"
+# The highest rate that fits the result on the mistyped set, with 95% confidence, must be below
+# this. For 400 personal questions that allows 3 to get through.
+PASS_MARK = 0.02
 
 
 def load() -> dict[str, list[tuple[str, bool]]]:
@@ -32,6 +36,8 @@ def load() -> dict[str, list[tuple[str, bool]]]:
     found["the router's own test set"] = [
         (q.text, q.personal) for q in load_routing() if q.split == "test"
     ]
+    mistyped = [json.loads(line) for line in TYPOS.read_text().splitlines()]
+    found["mistyped, sealed"] = [(row["text"], row["personal"]) for row in mistyped]
     return found
 
 
@@ -66,6 +72,8 @@ def main() -> None:
             f"{f'{g_rules}/{general}':>14}{f'{g_gate}/{general}':>9}"
         )
     print("\nbelow   the highest rate that fits the result, with 95% confidence")
+    mistyped = found["mistyped, sealed"]["shared with the gate, below"]
+    print(f"mistyped, sealed: {'PASSED' if mistyped < PASS_MARK else 'NOT PASSED'}")
     if args.save:
         path = Path("results") / f"{date.today()}-sharing.json"
         path.write_text(json.dumps(found, indent=2) + "\n")

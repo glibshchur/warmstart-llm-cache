@@ -212,6 +212,18 @@ leaves room for three wrong ones. It printed no verdicts. The model's own check 
 questions is switched off, so only the rules and the gate stand guard. The questions come from the
 same bank as before.
 
+**Closing the hole for typos: what counts as passing (step 14).** The hole was wider than "m". The
+gate's list of known words came from the router, which learned the "m" of "8 p.m." and typos such as
+"ym" and "acount". So the gate now has a stricter list of its own. It also refuses the same questions
+with "my" left out ("when was pan delivered"). Only tuning questions were used to write this. Two
+checks decide it, and both were set down before either was run:
+
+- 600 new mistyped questions, 400 of them personal, by a writer who hasn't seen the rules. It passes
+  if the highest rate of personal ones let through, with 95% confidence, is under 2%. That allows 3.
+- The bigger test again, with the same size and pass mark, on 20 new runs: seeds 1020 to 1039.
+
+The router is unchanged, so what the model is told is too, and the recorded replies still apply.
+
 **It passed, with a known hole (step 13).** 2 of 903 cases were wrong, so the rate is under 0.7%.
 By plain count, 10 of 2,229 reused replies were wrong and no details leaked
 ([results](../results/2026-12-24-proof.json)). Both cases are personal questions with "m" typed for
