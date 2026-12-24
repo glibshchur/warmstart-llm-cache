@@ -1,0 +1,51 @@
+{
+  "nothing": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 12,
+    "hits in the last 100": 18,
+    "old replies used, exact": 22,
+    "old replies used, semantic": 40
+  },
+  "reindex, same content": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 12,
+    "hits in the last 100": 18,
+    "old replies used, exact": 22,
+    "old replies used, semantic": 40
+  },
+  "reindex, one item sells out": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 4,
+    "hits in the last 100": 12,
+    "old replies used, exact": 0,
+    "old replies used, semantic": 0
+  },
+  "a policy": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 4,
+    "hits in the last 100": 12,
+    "old replies used, exact": 0,
+    "old replies used, semantic": 0
+  },
+  "the prompt, by one word": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 4,
+    "hits in the last 100": 12,
+    "old replies used, exact": 0,
+    "old replies used, semantic": 0
+  },
+  "the model's settings": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 4,
+    "hits in the last 100": 12,
+    "old replies used, exact": 0,
+    "old replies used, semantic": 0
+  },
+  "a policy, versions ignored": {
+    "hits in the 100 before": 7,
+    "hits in the 100 after": 11,
+    "hits in the last 100": 16,
+    "old replies used, exact": 22,
+    "old replies used, semantic": 40
+  }
+}

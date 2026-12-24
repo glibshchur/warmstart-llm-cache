@@ -22,6 +22,7 @@ customer-leak tests exist before the layers they judge.
 | 11 | README and TRADEOFF | Results, diagram, recommendation | Written from finished numbers. | $0 | done |
 | 12 | Sharing gate | A reply is shared only when the question is clearly general; scored on sealed questions | Steps 5 to 11 left both reuse layers over the 1% limit, because of personal questions the router let through. | $0 | done |
 | 13 | Bigger test | 20 new runs of 1,000 questions, pass mark committed first | 107 reused replies are too few to show that under 1% are wrong. | $0 | done |
+| 14 | Typo fix | The gate stops reading typos as known words; scored on 400 new mistyped personal questions | Step 13's only wrong replies came from typos. | $0 | done |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -224,12 +225,20 @@ checks decide it, and both were set down before either was run:
 
 The router is unchanged, so what the model is told is too, and the recorded replies still apply.
 
+**The typo fix passed, one of its two checks only just (step 14).** Of the 400 mistyped personal
+questions, 3 got through, the most allowed. The version before let 6 through and would have failed.
+Nobody has read which 3, so the set can be used again. In the bigger test none of 851 cases was
+wrong. On the same runs the version before had 2 wrong, for 30 of its 2,183 reused replies. Given
+up: hits fall from 10.7% to 10.4%, about $0.40 a month
+([typos](../results/2026-12-24-sharing.json), [bigger test](../results/2026-12-24-proof.json)). The
+older results are kept, with `before-typo-fix` in their names.
+
 **It passed, with a known hole (step 13).** 2 of 903 cases were wrong, so the rate is under 0.7%.
 By plain count, 10 of 2,229 reused replies were wrong and no details leaked
-([results](../results/2026-12-24-proof.json)). Both cases are personal questions with "m" typed for
+([results](../results/2026-12-24-proof-before-typo-fix.json)). Both cases are personal questions with "m" typed for
 "my": the gate takes a single letter for a known word. 456 different personal questions were asked,
-and these were the only 2 let in. The gate was left as it was, so the score belongs to the version
-in the repo. A fix would need its own unseen questions.
+and these were the only 2 let in. The gate was left as it was then, because a fix needed its
+own unseen questions. That is step 14.
 
 **The report's card is written for a support lead (step 13).** It said "the true rate could be up
 to 4.5%", which its first reader had to ask about. It now says how many replies didn't fit, as "1

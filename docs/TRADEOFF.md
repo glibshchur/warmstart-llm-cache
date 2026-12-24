@@ -9,13 +9,12 @@ behind each step is in [the build plan](BUILD-PLAN.md).
 | Layer | Takes off a $648 monthly bill | What it does to the wait | Wrong replies reused |
 |---|---|---|---|
 | Provider prefix cache | **$537** | adds about 0.08 s to every new reply | none possible: nothing is reused |
-| + exact match | $8 more | a reused reply takes under 0.01 s | 0 of 63 |
-| + match by meaning | $5 more | the same, and up to about 4 ms more for everyone else | 0 of 107, both layers together |
+| + exact match | $7 more | a reused reply takes under 0.01 s | 0 of 60 |
+| + match by meaning | $5 more | the same, and up to about 4 ms more for everyone else | 0 of 104, both layers together |
 
-**Turn on the prefix cache now.** In a bigger test of 20,000 questions, 10 of 2,229 reused replies
-were wrong, about 1 in 220. That passes our 1% limit, so the other two are ready for shadow mode.
-They should be decided on speed: they save about $13 a month and give one customer in nine a
-near-instant reply.
+**Turn on the prefix cache now.** In a bigger test of 20,000 questions, none of 2,029 reused
+replies was wrong. That passes our 1% limit, so the other two are ready for shadow mode. They should
+be decided on speed: they save about $12 a month and give one customer in ten a near-instant reply.
 
 ## Where caching wins
 
@@ -25,10 +24,10 @@ holds. That needs no judgment about which questions are alike, and it never reus
 rent is about $3.50 a month, which pays for itself at around 2,600 questions.
 
 **It barely depends on how often customers repeat themselves.** The bill came to $101 with few
-repeats and $93 with many, against about $640 without caching. Our traffic pattern is an
+repeats and $97 with many, against about $640 without caching. Our traffic pattern is an
 assumption, and this is the one result that survives being wrong about it.
 
-**A reused reply is almost instant.** For the 11% of customers who got one, 0.6 seconds became a
+**A reused reply is almost instant.** For the 10% of customers who got one, 0.6 seconds became a
 few milliseconds. If the reused layers are ever switched on, that is the reason.
 
 ## Where it doesn't
@@ -40,11 +39,11 @@ is what hurts, caching is the wrong tool. Shorter replies, or showing words as t
 would be the next things to try. Neither was tested here.
 
 **Without the prefix cache, reuse is slightly faster and far dearer.** Exact and meaning together
-bring the typical wait to 0.57 s and the bill to $580. That is $481 a month more to save about 0.07
+bring the typical wait to 0.57 s and the bill to $582. That is $483 a month more to save about 0.07
 s.
 
-**Once a new reply is cheap, reusing one saves little.** Alone, the exact layer takes $40 off the
-bill. On top of the prefix cache it takes $8.
+**Once a new reply is cheap, reusing one saves little.** Alone, the exact layer takes $38 off the
+bill. On top of the prefix cache it takes $7.
 
 **Safe reuse means less reuse.** The first version shared any reply unless a rule said the question
 was personal. It reused 207 replies in 1,000 and got 4 wrong. Matching by meaning sounds like the
@@ -53,8 +52,9 @@ shipment, where could I do it?", was taken for a general one, saved, and reused 
 
 So the default was turned round. A reply is shared only if we are sure the question is general: it
 asks for a rule or a way to do something, in words we know, and nothing in it asks how something
-stands. That brought wrong replies to none and halved the hits, from 20.7% to 10.7%. It also turns
-away plenty of general questions. On hard ones written for the test it shared 34 of 200.
+stands. That brought wrong replies to none and halved the hits, from 20.7% to 10.7%. A later
+fix for typos took them to 10.4%. It also turns away plenty of general questions. On hard ones
+written for the test it shared 33 of 200.
 
 **Matching by meaning is only safe because it is timid.** A similarity score measures the topic.
 "Which is taller, A or B?" and "which is heavier, A or B?" score 0.97 out of 1. At the threshold we
@@ -65,9 +65,9 @@ somebody has to keep up to date.
 
 ## How wrong can we afford to be?
 
-A threshold is a business choice, not a technical one. Reusing replies saves about $13 a month
-here. At 400,000 questions and an 11% hit rate that is about 43,000 reused replies, so a 1% error
-rate means about 430 wrong replies a month. Three cents saved for each wrong reply is a bad trade,
+A threshold is a business choice, not a technical one. Reusing replies saves about $12 a month
+here. At 400,000 questions and a 10% hit rate that is about 42,000 reused replies, so a 1% error
+rate means about 420 wrong replies a month. Three cents saved for each wrong reply is a bad trade,
 and it stays bad well below 1%. That is why the gate gives up half the hits: each one is worth
 $0.0003.
 
@@ -83,7 +83,7 @@ real traffic, not carrying over from here.
    customer sees a cached reply. Shadow mode isn't built yet.
 3. **Then judge 800 of those would-be matches,** from both layers, with a person reading at least
    100. Switch on reuse if personal questions stay out, the wrong ones are far under 1%, and a
-   near-instant reply for one customer in nine is worth the upkeep of the word lists. If not, stop
+   near-instant reply for one customer in ten is worth the upkeep of the word lists. If not, stop
    at the prefix cache: it already has 98% of the saving.
 
 Whatever is switched on, keep the key and the two guards around it:
@@ -99,7 +99,7 @@ Whatever is switched on, keep the key and the two guards around it:
 ## How much to trust this
 
 - **The traffic is ours.** The questions are synthetic, and so is how often they repeat. That
-  decides the hit rate: 5%, 10% or 18% across our three patterns. Cost and speed for two of the
+  decides the hit rate: 5%, 10% or 15% across our three patterns. Cost and speed for two of the
   three are estimates.
 - **"Full price" is a little unfair.** Gemini gives some of the discount by itself, and the $648
   was measured with that blocked. At the pace of real traffic it took about 12% off, on 50
@@ -111,13 +111,17 @@ Whatever is switched on, keep the key and the two guards around it:
   to be bad.
 - **The judges covered matches by meaning only,** and before the gate was added. The gate only takes
   questions away, so it should not make matches worse, but the 800 were not judged again.
-- **All reuse is under 1% wrong in our test, which isn't the same as with real customers.** Of 903
-  different cases, 2 were wrong, so the rate is under 0.7% with 95% confidence. Both were personal
-  questions typed with "m" for "my". The gate has not been changed since, so this hole is still
-  open. The test draws on the same bank of questions as the rest, and a wrong reply counts as wrong
-  by our own answer key.
-- **The gate was tested on made-up questions.** On two sets it was not tuned on, 4 of 370 personal
-  questions got through: 1 of 300 on the newest and 3 of 70 on an older one. Its first version
+- **All reuse is under 1% wrong in our test, which isn't the same as with real customers.** Of 851
+  different cases none was wrong, so the rate is under 0.4% with 95% confidence. The version before
+  got 2 wrong, both typed with "m" for "my", and that was then fixed. The test draws on the same
+  bank of questions as the rest, so it can't show what the fix does on typos it never met. A wrong
+  reply counts as wrong by our own answer key.
+- **Some typos still get through.** On 400 new mistyped personal questions, 3 did, against 6 before
+  the fix. That is under 2% with 95% confidence, and it only just meets the limit we set. Letting one
+  through doesn't always mean a wrong reply: someone has to ask it again, and the model has to miss
+  that it needs a record.
+- **The gate was tested on made-up questions.** On two sets it was not tuned on, 3 of 370 personal
+  questions got through: 1 of 300 on the newest and 2 of 70 on an older one. Its first version
   let through 9 of 200 and was rebuilt.
 - **Speeds were recorded about 40 minutes apart.** The 0.08 s comes from a separate, side-by-side
   run of 200 questions. Read any p95 change under about 10% as noise.

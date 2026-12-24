@@ -3,15 +3,15 @@
   "a month": 400000,
   "usd without": 648.00096,
   "usd discount only": 111.48933600000001,
-  "usd now": 98.725824,
-  "reused": 107,
+  "usd now": 99.101712,
+  "reused": 104,
   "wrong": 0,
   "leaks": 0,
   "discounted": 1.0,
-  "ms now": 638.0284586921334,
-  "ms without": 587.3614177107811,
-  "ms saved": 1.0479586198925972,
-  "ms new": 649.8483326286077,
+  "ms now": 638.1230419501662,
+  "ms without": 587.361584417522,
+  "ms saved": 1.1785412207245827,
+  "ms new": 649.8510828241706,
   "blocks": [
     {
       "same words": 0,
@@ -26,7 +26,7 @@
       "same meaning": 7
     },
     {
-      "same words": 9,
+      "same words": 7,
       "same meaning": 8
     },
     {
@@ -50,7 +50,7 @@
       "same meaning": 6
     },
     {
-      "same words": 7,
+      "same words": 6,
       "same meaning": 11
     }
   ],
@@ -120,16 +120,16 @@
       "personal": false
     },
     {
-      "question": "I'd like to check ur return policy how could i do ti",
-      "reply": "Standard members can return an item within 30 days of delivery, provided it is unused. Plus members have a 60-day return window.",
+      "question": "I want to see your refund policy, will you help me?",
+      "reply": "Plus members have a 60-day return window, and standard members have 30 days. You can return unused items by mail or in any store.",
       "plus": false,
       "times": 3,
       "wrong": 0,
       "personal": false
     },
     {
-      "question": "I want to see your refund policy, will you help me?",
-      "reply": "Plus members have a 60-day return window, and standard members have 30 days. You can return unused items by mail or in any store.",
+      "question": "I want to return orders online , where can I do it?",
+      "reply": "Go to Account > Orders and choose Start a return to return items online. A return label costs $6.95, which is taken from your refund.",
       "plus": false,
       "times": 3,
       "wrong": 0,
@@ -138,27 +138,18 @@
   ],
   "bigger test": {
     "questions": 20000,
-    "reused": 2229,
+    "reused": 2029,
     "reused by layer": {
-      "exact": 1029,
-      "semantic": 1200
+      "exact": 979,
+      "semantic": 1050
     },
-    "wrong": 10,
+    "wrong": 0,
     "leaks": 0,
-    "cases": 903,
-    "wrong cases": 2,
-    "wrong, could be": 0.006955520516956167,
-    "different personal questions asked": 456,
-    "of them, let into the cache": 2,
-    "the wrong ones": [
-      [
-        "I got to find m package, where to do it?",
-        "I got to find m package, where to do it?"
-      ],
-      [
-        "can I see where m order is?",
-        "can I see where m order is?"
-      ]
-    ]
+    "cases": 851,
+    "wrong cases": 0,
+    "wrong, could be": 0.0035140606262604734,
+    "different personal questions asked": 454,
+    "of them, let into the cache": 0,
+    "the wrong ones": []
   }
 }

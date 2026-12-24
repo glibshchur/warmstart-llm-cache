@@ -2,15 +2,15 @@
   "nothing": {
     "hits in the 100 before": 7,
     "hits in the 100 after": 12,
-    "hits in the last 100": 18,
-    "old replies used, exact": 22,
+    "hits in the last 100": 17,
+    "old replies used, exact": 21,
     "old replies used, semantic": 40
   },
   "reindex, same content": {
     "hits in the 100 before": 7,
     "hits in the 100 after": 12,
-    "hits in the last 100": 18,
-    "old replies used, exact": 22,
+    "hits in the last 100": 17,
+    "old replies used, exact": 21,
     "old replies used, semantic": 40
   },
   "reindex, one item sells out": {
@@ -44,8 +44,8 @@
   "a policy, versions ignored": {
     "hits in the 100 before": 7,
     "hits in the 100 after": 11,
-    "hits in the last 100": 16,
-    "old replies used, exact": 22,
+    "hits in the last 100": 15,
+    "old replies used, exact": 21,
     "old replies used, semantic": 40
   }
 }

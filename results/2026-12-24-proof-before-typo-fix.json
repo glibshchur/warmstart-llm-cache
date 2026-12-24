@@ -1,0 +1,25 @@
+{
+  "questions": 20000,
+  "reused": 2229,
+  "reused by layer": {
+    "exact": 1029,
+    "semantic": 1200
+  },
+  "wrong": 10,
+  "leaks": 0,
+  "cases": 903,
+  "wrong cases": 2,
+  "wrong, could be": 0.006955520516956167,
+  "different personal questions asked": 456,
+  "of them, let into the cache": 2,
+  "the wrong ones": [
+    [
+      "I got to find m package, where to do it?",
+      "I got to find m package, where to do it?"
+    ],
+    [
+      "can I see where m order is?",
+      "can I see where m order is?"
+    ]
+  ]
+}

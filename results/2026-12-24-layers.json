@@ -5,21 +5,21 @@
   ],
   "lookup": {
     "exact": {
-      "p50_ms": 0.1637907698750496,
-      "p95_ms": 0.5517080426216125
+      "p50_ms": 0.15112478286027908,
+      "p95_ms": 0.4641665145754814
     },
     "exact and semantic": {
-      "p50_ms": 0.19791536033153534,
-      "p95_ms": 4.059666767716408
+      "p50_ms": 0.18779095262289047,
+      "p95_ms": 4.23616636544466
     }
   },
   "usd a month": {
     "no cache": 648.00096,
-    "exact": 607.97776,
+    "exact": 609.9194,
     "prefix": 111.48933600000001,
-    "exact+prefix": 103.908688,
-    "exact+semantic": 580.02968,
-    "all three": 98.725824
+    "exact+prefix": 104.28457599999999,
+    "exact+semantic": 581.97132,
+    "all three": 99.101712
   },
   "layers": {
     "no cache": {
@@ -45,26 +45,26 @@
     },
     "exact": {
       "requests": 1000,
-      "hits": 63,
-      "hit_rate": 0.063,
-      "hit_rate_last_quarter": 0.092,
+      "hits": 60,
+      "hit_rate": 0.06,
+      "hit_rate_last_quarter": 0.088,
       "wrong": 0,
       "leaks": 0,
       "false_hit_rate": 0.0,
-      "distinct_pairs": 29,
+      "distinct_pairs": 28,
       "distinct_bad_pairs": 0,
-      "false_hit_rate_below": 0.09814462767729637,
+      "false_hit_rate_below": 0.10146573557272554,
       "hits_by_bucket": {
-        "common": 0.16321243523316062,
+        "common": 0.15544041450777202,
         "customer": 0.0,
         "tail": 0.0
       },
       "hits_by_layer": {
-        "exact": 63
+        "exact": 60
       },
-      "usd": 1.5199444,
-      "p50_ms": 578.0774159356952,
-      "p95_ms": 970.5575425177813
+      "usd": 1.5247985,
+      "p50_ms": 578.3595005050302,
+      "p95_ms": 970.5710001289845
     },
     "prefix": {
       "requests": 1000,
@@ -85,78 +85,78 @@
       "hits_by_layer": {},
       "usd": 0.27005824,
       "p50_ms": 653.1938342377543,
-      "p95_ms": 1132.160833105445
+      "p95_ms": 1132.1609169244766
     },
     "exact+prefix": {
       "requests": 1000,
-      "hits": 63,
-      "hit_rate": 0.063,
-      "hit_rate_last_quarter": 0.092,
+      "hits": 60,
+      "hit_rate": 0.06,
+      "hit_rate_last_quarter": 0.088,
       "wrong": 0,
       "leaks": 0,
       "false_hit_rate": 0.0,
-      "distinct_pairs": 29,
+      "distinct_pairs": 28,
       "distinct_bad_pairs": 0,
-      "false_hit_rate_below": 0.09814462767729637,
+      "false_hit_rate_below": 0.10146573557272554,
       "hits_by_bucket": {
-        "common": 0.16321243523316062,
+        "common": 0.15544041450777202,
         "customer": 0.0,
         "tail": 0.0
       },
       "hits_by_layer": {
-        "exact": 63
+        "exact": 60
       },
-      "usd": 0.25110662,
-      "p50_ms": 642.4227077513933,
-      "p95_ms": 1132.2283763438463
+      "usd": 0.25204634,
+      "p50_ms": 643.0003335699439,
+      "p95_ms": 1132.2300424799323
     },
     "exact+semantic": {
       "requests": 1000,
-      "hits": 107,
-      "hit_rate": 0.107,
-      "hit_rate_last_quarter": 0.152,
+      "hits": 104,
+      "hit_rate": 0.104,
+      "hit_rate_last_quarter": 0.148,
       "wrong": 0,
       "leaks": 0,
       "false_hit_rate": 0.0,
-      "distinct_pairs": 65,
+      "distinct_pairs": 64,
       "distinct_bad_pairs": 0,
-      "false_hit_rate_below": 0.0450422581230141,
+      "false_hit_rate_below": 0.04572970233076301,
       "hits_by_bucket": {
-        "common": 0.2772020725388601,
+        "common": 0.2694300518134715,
         "customer": 0.0,
         "tail": 0.0
       },
       "hits_by_layer": {
-        "exact": 38,
+        "exact": 35,
         "semantic": 69
       },
-      "usd": 1.4500742,
-      "p50_ms": 571.1095416918397,
-      "p95_ms": 970.6154596060514
+      "usd": 1.4549283,
+      "p50_ms": 572.1027497202158,
+      "p95_ms": 970.6254173070192
     },
     "all three": {
       "requests": 1000,
-      "hits": 107,
-      "hit_rate": 0.107,
-      "hit_rate_last_quarter": 0.152,
+      "hits": 104,
+      "hit_rate": 0.104,
+      "hit_rate_last_quarter": 0.148,
       "wrong": 0,
       "leaks": 0,
       "false_hit_rate": 0.0,
-      "distinct_pairs": 65,
+      "distinct_pairs": 64,
       "distinct_bad_pairs": 0,
-      "false_hit_rate_below": 0.0450422581230141,
+      "false_hit_rate_below": 0.04572970233076301,
       "hits_by_bucket": {
-        "common": 0.2772020725388601,
+        "common": 0.2694300518134715,
         "customer": 0.0,
         "tail": 0.0
       },
       "hits_by_layer": {
-        "exact": 38,
+        "exact": 35,
         "semantic": 69
       },
-      "usd": 0.23814946,
-      "p50_ms": 637.8903333097696,
-      "p95_ms": 1132.2565842419863
+      "usd": 0.23908917999999998,
+      "p50_ms": 638.1882103160024,
+      "p95_ms": 1132.268374785781
     }
   },
   "twins": {
