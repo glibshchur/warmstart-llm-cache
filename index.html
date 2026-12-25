@@ -12,7 +12,7 @@
 <meta property="og:title" content="LLM caching case study: an AI support bot for 85% less"><meta property="og:description" content="How prompt caching, an exact-match cache and a semantic cache cut a test AI support assistant's bill from $648 to $99 a month, and how I checked the replies.">
 <meta property="og:image" content="https://glibshchur.github.io/warmstart-llm-cache/llm-caching-case-study-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two paper receipts for a month of AI support: a very long one totalling $648 without a cache, and a short one totalling $99 with Warmstart.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LLM caching case study: an AI support bot for 85% less", "description": "How prompt caching, an exact-match cache and a semantic cache cut a test AI support assistant's bill from $648 to $99 a month, and how I checked the replies.", "image": ["https://glibshchur.github.io/warmstart-llm-cache/llm-caching-case-study-share.jpg", "https://glibshchur.github.io/warmstart-llm-cache/llm-cache-request-flow.png", "https://glibshchur.github.io/warmstart-llm-cache/llm-cache-test-results.png"], "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "mainEntityOfPage": "https://glibshchur.github.io/warmstart-llm-cache/", "keywords": "LLM caching, prompt caching, semantic cache, Redis, vector search, AI customer support, LLM cost optimization", "author": {"@type": "Person", "name": "Glib Shchur", "jobTitle": "Senior AI Engineer", "url": "https://github.com/glibshchur"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Warmstart", "description": "LLM caching for an ecommerce support assistant: prompt caching, exact-match and semantic cache on Redis.", "codeRepository": "https://github.com/glibshchur/warmstart-llm-cache", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Glib Shchur"}}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LLM caching case study: an AI support bot for 85% less", "description": "How prompt caching, an exact-match cache and a semantic cache cut a test AI support assistant's bill from $648 to $99 a month, and how I checked the replies.", "image": ["https://glibshchur.github.io/warmstart-llm-cache/llm-caching-case-study-share.jpg", "https://glibshchur.github.io/warmstart-llm-cache/llm-cache-request-flow.png", "https://glibshchur.github.io/warmstart-llm-cache/llm-cache-test-results.png"], "datePublished": "2026-12-24", "dateModified": "2026-12-25", "inLanguage": "en", "mainEntityOfPage": "https://glibshchur.github.io/warmstart-llm-cache/", "keywords": "LLM caching, prompt caching, semantic cache, Redis, vector search, AI customer support, LLM cost optimization", "author": {"@type": "Person", "name": "Glib Shchur", "jobTitle": "Senior AI Engineer", "url": "https://github.com/glibshchur"}}, {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Warmstart", "description": "LLM caching for an ecommerce support assistant: prompt caching, exact-match and semantic cache on Redis.", "codeRepository": "https://github.com/glibshchur/warmstart-llm-cache", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Glib Shchur"}}]</script>
 <style>
 :root{color-scheme:light dark;--page:#f6f7f9;--card:#fff;--ink:#191919;--soft:#5b6066;--line:#dfe2e7;--axis:#aeb3ba;--blue:#257de0;--blue-ink:#1a62b8;--orange:#e8641f;--orange-ink:#a8420c;--bluewash:#e9f2fd;--orangewash:#fdf0e8;--paper:#fff;--shadow:0 1px 2px rgb(20 30 50/.06),0 14px 34px -14px rgb(20 30 50/.22)}
 @media (prefers-color-scheme:dark){:root{--page:#0e0f11;--card:#191b1e;--ink:#eeeff1;--soft:#a5aab1;--line:#2e3237;--axis:#5a6068;--blue:#3f94f0;--blue-ink:#82b9f7;--orange:#ef7330;--orange-ink:#f5a273;--bluewash:#15273c;--orangewash:#33200f;--paper:#1d2023;--shadow:0 1px 2px rgb(0 0 0/.5)}}
@@ -127,6 +127,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .tests thead th{color:var(--soft);font-size:14.5px;padding:0 28px 10px 0}
 .tests tbody th{font-weight:620;width:31%}
 .tests .n{font-size:21px;font-weight:660;white-space:nowrap;letter-spacing:-.015em;width:22%}
+.tests .pre{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .advice{margin-top:30px;display:grid;gap:24px;counter-reset:a}
 .advice li{counter-increment:a;display:grid;grid-template-columns:30px 1fr}
@@ -155,6 +156,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
  .strip i{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
  .pairs{grid-template-columns:1fr}.board{padding:20px 18px 22px;border-radius:14px}
  .tests thead{display:none}.tests tr,.tests th,.tests td{display:block;width:auto!important;padding:0;border:0}
+ .tests .pre{display:inline;font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft)}
  .tests tr{padding:18px 0;border-bottom:1px solid var(--line)!important}.tests .n{margin:4px 0}
 }
 @media print{.asks,.pick,.picklabel,details{display:none}section{margin-top:40px}.board,.pairs div{break-inside:avoid}}
@@ -228,12 +230,39 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
  </table>
 </section>
 
+<section class="wrap" id="shadow">
+ <h2>Try it before a customer sees it</h2>
+ <p class="sub">In shadow mode every customer gets a freshly written reply. In the background, the code notes which saved reply it would have sent, and a person compares the two. On the 1,000 recorded questions:</p>
+ <table class="tests">
+  <thead><tr><th scope="col">What matters</th><th scope="col">Result</th><th scope="col">What it means</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Customers given a saved reply</th><td class="n">0 of 1,000</td><td>Trying it changes nothing for them. Nobody waited longer either.</td></tr>
+   <tr><th scope="row">Replies it would have reused</th><td class="n">104</td><td>The same 104 that were reused with everything switched on, so the trial shows what would really happen.</td></tr>
+   <tr><th scope="row">Is that enough to switch reuse on?</th><td class="n">Not yet</td><td>Counting repeats once, it is 66 different cases. The code says no until a person has read about 300 without finding a mistake.</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="wrap" id="speed">
+ <h2>Most slow replies were questions asked twice</h2>
+ <p class="sub">When the word rules miss a personal question, the AI says it needs the customer's record and is asked again. That caused 42 of the 50 slowest replies. Some questions plainly need the record, like “I want to find my package, could I get some help?” For those, the record can now go with the first call.</p>
+ <table class="tests">
+  <thead><tr><th scope="col">With all three layers on</th><th scope="col">Asked twice</th><th scope="col">Record sent at once</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">The slowest 5% take at least</th><td class="n"><span class="pre">Asked twice: </span>1.13 s</td><td class="n"><span class="pre">At once: </span>1.03 s</td></tr>
+   <tr><th scope="row">Typical reply</th><td class="n"><span class="pre">Asked twice: </span>0.64 s</td><td class="n"><span class="pre">At once: </span>0.64 s</td></tr>
+   <tr><th scope="row">Monthly bill</th><td class="n"><span class="pre">Asked twice: </span>$99</td><td class="n"><span class="pre">At once: </span>$98</td></tr>
+  </tbody>
+ </table>
+ <p class="after">It is a small gain, and it's free. It applied to 8 questions in 1,000, and the other figures on this page leave it out. It also makes mistakes: on harder questions it hadn't seen, it sent a record with 18 of 173 general ones, which can make those replies worse. A bigger speed-up, down to 0.84 seconds, would have added $12 to the monthly bill, so I left it out.</p>
+</section>
+
 <section class="wrap two">
  <div>
   <h2>What I'd tell the shop</h2>
   <ol class="advice">
    <li><div><h3>Keep the instructions ready, starting now</h3><p>It cuts the bill by 83% on its own, and every reply is still new.</p></div></li>
-   <li><div><h3>Try reuse behind the scenes first</h3><p>For a week, note which saved reply would have been sent, and send a fresh one anyway. Then read the matches.</p></div></li>
+   <li><div><h3>Run reuse in shadow mode first</h3><p>Start with a week of real questions. Read the matches, and switch reuse on only when enough of them are right.</p></div></li>
    <li><div><h3>Decide on speed, not money</h3><p>Reuse saves about $12 a month here. Its real benefit is a near-instant reply for one customer in ten.</p></div></li>
   </ol>
  </div>
@@ -253,7 +282,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
   <div>
    <h2>What this doesn't prove</h2>
    <ul>
-    <li>That real customers behave like these. How often they repeat themselves is my assumption. Three patterns gave 5%, 10% and 15% reuse.</li>
+    <li>That real customers behave like these. Shadow mode has only run on the recorded questions too. How often they repeat themselves is my assumption. Three patterns gave 5%, 10% and 15% reuse.</li>
     <li>That the answer key is perfect. The questions were labelled for this project, and no person has checked the labels.</li>
     <li>That the same savings hold for another AI model or another shop.</li>
    </ul>
@@ -264,7 +293,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
     <div><dt>AI model</dt><dd>One low-cost commercial model, with the provider's own prompt cache. The rules, the gate and both reply caches don't depend on it.</dd></div>
     <div><dt>Saved replies and search by meaning</dt><dd>Redis 8, with vector search</dd></div>
     <div><dt>Comparing meanings</dt><dd>bge-small, an open model that runs locally</dd></div>
-    <div><dt>Code and tests</dt><dd>Python 3.12, 444 automated tests, Docker, GitHub Actions</dd></div>
+    <div><dt>Code and tests</dt><dd>Python 3.12, 472 automated tests, Docker, GitHub Actions</dd></div>
    </dl>
   </div>
  </div>
