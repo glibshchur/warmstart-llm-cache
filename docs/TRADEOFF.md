@@ -35,8 +35,10 @@ few milliseconds. If the reused layers are ever switched on, that is the reason.
 **It doesn't fix slow replies.** With every layer on, the typical wait went from 0.59 s to 0.64 s
 and the slowest 5% from 0.97 s to 1.13 s. The prefix cache makes each new reply slower, and the
 slowest replies are always new ones, so reusing a tenth of them doesn't help there. If the slow end
-is what hurts, caching is the wrong tool. Shorter replies, or showing words as they are written,
-would be the next things to try. Neither was tested here.
+is what hurts, caching is the wrong tool. The next section says what helps.
+
+**Shorter replies wouldn't fix it either.** An earlier version of this page suggested them. A
+typical reply takes about 55 ms to write, out of roughly 650.
 
 **Without the prefix cache, reuse is slightly faster and far dearer.** Exact and meaning together
 bring the typical wait to 0.57 s and the bill to $582. That is $483 a month more to save about 0.07
@@ -63,6 +65,21 @@ number, "not" and action. That made it right 413 times in 413, and cut the hits 
 reused none of the 12 near-twin pairs that really do share an answer. It also needs word lists that
 somebody has to keep up to date.
 
+## What helps with slow replies
+
+**Most slow replies are questions asked twice.** When a personal question slips past the rules, the
+model asks for the customer's record and we call it again. That was 42 of the 50 slowest replies.
+
+**One call instead of two, where the record is plainly needed.** "Help me find my package" is such a
+question. Sending the record at once takes the slowest 5% from 1.13 s to 1.03 s and the bill from $99
+to $98 ([results](../results/2026-12-25-speed.json)). The gain is small because it applied to only 8 of
+the 46 questions that were asked twice.
+
+**Two bigger changes were turned down.** Starting both calls together brings the slow end to 0.84 s,
+but adds $12 a month, as much as reusing replies saves
+([results](../results/2026-12-25-speed-two-calls.json)). Sending the record with every unsure question
+should add nothing to the bill, but it can make general replies worse.
+
 ## How wrong can we afford to be?
 
 A threshold is a business choice, not a technical one. Reusing replies saves about $12 a month
@@ -78,10 +95,13 @@ real traffic, not carrying over from here.
 
 1. **Now: the explicit prefix cache.** Watch the share of replies that get the discount. When it
    fails, replies stay correct and only the bill changes, so nobody would notice.
-2. **Next: the other two layers in shadow mode for a week,** about 93,000 questions. Look up every
+2. **Also now: send the record at once** when it is plainly needed. It adds nothing to the bill and
+   takes about a tenth off the slow end. Watch the general questions it catches by mistake.
+3. **Next: the other two layers in shadow mode for a week,** about 93,000 questions. Look up every
    question, write down what would have been reused, and send the freshly written reply anyway. No
-   customer sees a cached reply. Shadow mode isn't built yet.
-3. **Then judge 800 of those would-be matches,** from both layers, with a person reading at least
+   customer sees a cached reply. This is built (`make shadow`). On recorded questions it named exactly
+   the replies the live cache reused. It hasn't seen a real question yet.
+4. **Then judge 800 of those would-be matches,** from both layers, with a person reading at least
    100. Switch on reuse if personal questions stay out, the wrong ones are far under 1%, and a
    near-instant reply for one customer in ten is worth the upkeep of the word lists. If not, stop
    at the prefix cache: it already has 98% of the saving.

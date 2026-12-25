@@ -21,7 +21,7 @@ from warmstart.key import SharedAsk
 from warmstart.prompt import Knowledge, request_for
 from warmstart.replay import Hit, SavedReply
 from warmstart.router import route
-from warmstart.sharing import may_share
+from warmstart.sharing import asks_how_theirs_stands, may_share
 from warmstart.traffic import Ask
 
 
@@ -33,8 +33,23 @@ class SharedCache(Protocol):
     def save(self, ask: SharedAsk, reply: SavedReply) -> None: ...
 
 
-def routed_request(ask: Ask, knowledge: Knowledge | None = None) -> ModelRequest:
-    return request_for(ask, with_record=route(ask).personal, knowledge=knowledge)
+def record_at_once(ask: Ask) -> bool:
+    """Send the record with the first call, though the router didn't call this personal?
+
+    A question that slips past the router is asked twice, one call after the other, and those are
+    most of our slowest replies. Here the gate's own checks say the second call would come anyway,
+    so it is made first. One call costs less than two. Nothing changes about what is shared: these
+    questions never are.
+    """
+    return not route(ask).personal and not may_share(ask.text) and asks_how_theirs_stands(ask.text)
+
+
+def routed_request(
+    ask: Ask, knowledge: Knowledge | None = None, *, at_once: bool = False
+) -> ModelRequest:
+    """``at_once`` is off by default: the main results were recorded without it."""
+    with_record = route(ask).personal or (at_once and record_at_once(ask))
+    return request_for(ask, with_record=with_record, knowledge=knowledge)
 
 
 CANT_SEE = (

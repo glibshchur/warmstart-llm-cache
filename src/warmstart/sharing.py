@@ -129,6 +129,12 @@ def understood(word: str) -> bool:
     return len(word) > 3 and word in known_words() and not slip
 
 
+def asks_how_theirs_stands(text: str) -> bool:
+    """ "Help me find my package": their own thing, and a question only their record can answer."""
+    words = tidy(text)
+    return bool(IS_STATE.search(words) and THEIRS.search(ANYONE.sub(" ", words)))
+
+
 def may_share(text: str) -> bool:
     words = tidy(text)
     if not all(map(understood, WORD.findall(words))):

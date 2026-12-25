@@ -23,6 +23,8 @@ customer-leak tests exist before the layers they judge.
 | 12 | Sharing gate | A reply is shared only when the question is clearly general; scored on sealed questions | Steps 5 to 11 left both reuse layers over the 1% limit, because of personal questions the router let through. | $0 | done |
 | 13 | Bigger test | 20 new runs of 1,000 questions, pass mark committed first | 107 reused replies are too few to show that under 1% are wrong. | $0 | done |
 | 14 | Typo fix | The gate stops reading typos as known words; scored on 400 new mistyped personal questions | Step 13's only wrong replies came from typos. | $0 | done |
+| 15 | Shadow mode | Notes what would be reused while every customer gets a fresh reply; checked against the live cache | Real questions are the only proof left to get, and this gets it without risk. | $0 | done |
+| 16 | Slow replies | Where the wait comes from, and one call instead of two where the record is plainly needed | Caching left the slow end 17% worse. | $0 | done |
 
 The paid runs are finished: $5.77 in all. Every step from 7 on works from the replies they recorded,
 so it costs nothing and anyone can repeat it without a key.
@@ -273,6 +275,30 @@ of 300 both times, and nobody has read the questions.
 **The report now says "not proven" (step 12).** With no wrong replies left, it first showed three
 green ticks and "nothing to do". But 0 of 107 only shows the rate is under 4.5%, not under 1%. So a
 check can now also be "good so far, not proven", and the headline leaves out the saving from reuse.
+
+**Shadow mode looks things up after the reply, not before (step 15).** So a slow or broken cache
+can't touch the customer. Given up: a perfect copy of live timing. Two people who ask the same thing
+within half a second count as reuse here, and wouldn't be.
+
+**A reply that would be reused is not replaced (step 15).** Saving the fresh one would restart its
+day, and shadow mode would then promise more reuse than there is. A test runs the same questions
+live and in shadow and expects the same reuses, from the same saved replies.
+
+**The record goes with the first call when it is plainly needed (step 16).** Most of the slowest
+replies are personal questions the router missed, which are asked twice. The rule joins two checks the
+gate already had: the customer's own thing is in the question, and it asks how something stands. It
+takes p95 from 1.13 s to 1.03 s and about 60 cents off the monthly bill. It was picked after seeing
+the recorded run, then scored on the sealed sets by totals only: 45 of 85 missed personal questions,
+and 18 of 173 general ones by mistake. Given up: a plain reply for those.
+
+**Starting both calls together was turned down (step 16).** It keeps every reply and brings p95 to
+0.84 s. But 119 of 161 early calls in 1,000 questions weren't needed, which adds $12 a month, and the
+bill must not go up. The figures are kept in `results/2026-12-25-speed-two-calls.json`; the code is
+gone. Would change if 0.2 seconds at the slow end were worth more than that.
+
+**Sending the record with every unsure question was turned down too (step 16).** It should add nothing
+to the bill. But some general questions recorded with a record in view got a worse reply, about the
+customer's last order and not the rule.
 
 **The figures for steps 5 to 11 in this file are from before the gate.** Their results files are
 dated 2026-12-23. The README and the trade-off page use the newer ones, dated 2026-12-24.

@@ -93,10 +93,11 @@ class SemanticCache:
         try:
             asked = {"asked": self.embed(ask.text).tobytes()}
             found = self.redis.ft(self.name).search(query, asked).docs
-            if not found or 1 - float(found[0].distance) < self.threshold:
+            if not found or (similarity := 1 - float(found[0].distance)) < self.threshold:
                 return None
             entry = json.loads(found[0].reply)
-            return Hit(SavedReply(entry["id"], entry["text"], False, versions), "semantic")
+            reply = SavedReply(entry["id"], entry["text"], False, versions)
+            return Hit(reply, "semantic", entry["question"], similarity)
         except ResponseError as error:
             if not no_index(error):
                 self.failures += 1

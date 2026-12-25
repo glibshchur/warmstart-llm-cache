@@ -1,0 +1,119 @@
+{
+  "writing": {
+    "no cache": {
+      "tokens in a typical reply": 24,
+      "ms a token": 2.3008860142363714,
+      "ms writing a typical reply": 55.221264341672914,
+      "ms before that": 537.3035087995145
+    },
+    "prefix": {
+      "tokens in a typical reply": 25,
+      "ms a token": 2.210217581576304,
+      "ms writing a typical reply": 55.255439539407604,
+      "ms before that": 602.5027427019894
+    }
+  },
+  "no cache": {
+    "one after the other": {
+      "p50_ms": 587.3615425080061,
+      "p95_ms": 970.3970840200782,
+      "p99_ms": 1269.5954162627459,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 648.00096
+    },
+    "together, if the customer is in the question": {
+      "p50_ms": 585.0242907181382,
+      "p95_ms": 791.565665975213,
+      "p99_ms": 993.0720422416925,
+      "p95 change, 95% range": [
+        -0.25899531031521905,
+        -0.10887090509904795
+      ],
+      "usd a month": 720.6931118518519
+    },
+    "together, whenever the gate is unsure": {
+      "p50_ms": 584.544999524951,
+      "p95_ms": 783.4842493757606,
+      "p99_ms": 934.1699592769146,
+      "p95 change, 95% range": [
+        -0.26947954128859997,
+        -0.11509614961916736
+      ],
+      "usd a month": 881.4782951851851
+    }
+  },
+  "prefix": {
+    "one after the other": {
+      "p50_ms": 653.1939180567861,
+      "p95_ms": 1132.1608759462833,
+      "p99_ms": 1347.3457070067525,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 111.48933600000001
+    },
+    "together, if the customer is in the question": {
+      "p50_ms": 650.4466254264116,
+      "p95_ms": 857.0375423878431,
+      "p99_ms": 1139.1036668792367,
+      "p95 change, 95% range": [
+        -0.2936738989426252,
+        -0.12790538417376573
+      ],
+      "usd a month": 123.47718691588787
+    },
+    "together, whenever the gate is unsure": {
+      "p50_ms": 649.9281665310264,
+      "p95_ms": 849.9020831659436,
+      "p99_ms": 1047.3124980926514,
+      "p95 change, 95% range": [
+        -0.3017806544311965,
+        -0.13160079497858557
+      ],
+      "usd a month": 149.76986833644858
+    }
+  },
+  "all three": {
+    "one after the other": {
+      "p50_ms": 638.9552503824234,
+      "p95_ms": 1132.2926674038172,
+      "p99_ms": 1347.5966658443213,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 99.101712
+    },
+    "together, if the customer is in the question": {
+      "p50_ms": 636.7189586162567,
+      "p95_ms": 838.6568743735552,
+      "p99_ms": 1139.1272097826004,
+      "p95 change, 95% range": [
+        -0.30588249824674263,
+        -0.13889451734198965
+      ],
+      "usd a month": 111.08956291588787
+    },
+    "together, whenever the gate is unsure": {
+      "p50_ms": 634.8777087405324,
+      "p95_ms": 831.1699163168669,
+      "p99_ms": 1047.3647061735392,
+      "p95 change, 95% range": [
+        -0.31083874025826597,
+        -0.145484232819313
+      ],
+      "usd a month": 137.3822443364486
+    }
+  },
+  "slow replies": {
+    "asked twice": 46,
+    "of those, started together": 42,
+    "slowest 5%": 50,
+    "of those, asked twice": 42,
+    "early calls": 161
+  }
+}

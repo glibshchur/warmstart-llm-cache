@@ -1,0 +1,25 @@
+{
+  "recording": "prefix-main-explicit.jsonl",
+  "questions": 1000,
+  "customers given a saved reply": 0,
+  "allowed to be shared": 409,
+  "would have been reused": 104,
+  "by layer": {
+    "exact": 35,
+    "semantic": 69
+  },
+  "different cases": 66,
+  "needed a record": 0,
+  "wrong by our answer key": 0,
+  "skipped": 0,
+  "failures": 0,
+  "same as the live cache": true,
+  "p50_ms": {
+    "no shadow": 653.1939171254635,
+    "shadow": 653.1938342377543
+  },
+  "p95_ms": {
+    "no shadow": 1132.1608340367675,
+    "shadow": 1132.1609178557992
+  }
+}

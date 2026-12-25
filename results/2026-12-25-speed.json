@@ -1,0 +1,107 @@
+{
+  "writing": {
+    "no cache": {
+      "tokens in a typical reply": 24,
+      "ms a token": 2.3008860142363714,
+      "ms writing a typical reply": 55.221264341672914,
+      "ms before that": 537.3035087995145
+    },
+    "prefix": {
+      "tokens in a typical reply": 25,
+      "ms a token": 2.210217581576304,
+      "ms writing a typical reply": 55.255439539407604,
+      "ms before that": 602.5027427019894
+    }
+  },
+  "no cache": {
+    "asked again": {
+      "p50_ms": 587.3614586889744,
+      "p95_ms": 970.3970002010465,
+      "p99_ms": 1269.5954581722617,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 648.00096
+    },
+    "record at once": {
+      "p50_ms": 587.1401662006974,
+      "p95_ms": 906.7750833928585,
+      "p99_ms": 1240.6149581074715,
+      "p95 change, 95% range": [
+        -0.11935075417484575,
+        -0.0066529104858737975
+      ],
+      "usd a month": 643.2298
+    }
+  },
+  "prefix": {
+    "asked again": {
+      "p50_ms": 653.1938351690769,
+      "p95_ms": 1132.1608750149608,
+      "p99_ms": 1347.3456660285592,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 111.48933600000001
+    },
+    "record at once": {
+      "p50_ms": 652.2899167612195,
+      "p95_ms": 1029.9329981207848,
+      "p99_ms": 1347.3456660285592,
+      "p95 change, 95% range": [
+        -0.13775302346179952,
+        -0.006092047730788308
+      ],
+      "usd a month": 110.84960799999999
+    }
+  },
+  "all three": {
+    "asked again": {
+      "p50_ms": 638.1999598816037,
+      "p95_ms": 1132.262167520821,
+      "p99_ms": 1347.598124295473,
+      "p95 change, 95% range": [
+        0.0,
+        0.0
+      ],
+      "usd a month": 99.101712
+    },
+    "record at once": {
+      "p50_ms": 637.9174580797553,
+      "p95_ms": 1030.082748271525,
+      "p99_ms": 1347.5526245310903,
+      "p95 change, 95% range": [
+        -0.14882349911661097,
+        -0.006209092092025248
+      ],
+      "usd a month": 98.461984
+    }
+  },
+  "slow replies": {
+    "asked twice": 46,
+    "of those, sent the record at once": 8,
+    "slowest 5%": 50,
+    "of those, asked twice": 42,
+    "records sent at once": 8
+  },
+  "unseen questions": {
+    "sealed, personal": [
+      45,
+      85
+    ],
+    "sealed, general": [
+      18,
+      173
+    ],
+    "mistyped, sealed, personal": [
+      48,
+      146
+    ],
+    "mistyped, sealed, general": [
+      3,
+      195
+    ]
+  }
+}

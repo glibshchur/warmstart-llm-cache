@@ -64,10 +64,11 @@ class ExactCache:
         try:
             entry = json.loads(found)
             reply = SavedReply(entry["id"], entry["text"], False, versions)
+            question = entry["question"]
         except (ValueError, KeyError, TypeError):  # damaged, so treat it as not there
             self.failures += 1
             return None
-        return Hit(reply, "exact")
+        return Hit(reply, "exact", question, 1.0)
 
     def save(self, ask: SharedAsk, reply: SavedReply) -> None:
         if reply.written_from is None:

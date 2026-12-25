@@ -17,9 +17,9 @@ bigger test. No customer's details reached anyone else. Replies got about 9% slo
 
 **Recommendation.** Turn on the prefix cache now: every reply is still written fresh, so none can
 reach the wrong customer. Reusing replies passed our 1% limit on made-up questions, but it earns
-its place on speed for one customer in ten, not on money. Run it first in shadow mode, which is
-still to be built: measured on real questions, never shown to customers. Why, and what to measure,
-is in [docs/TRADEOFF.md](docs/TRADEOFF.md).
+its place on speed for one customer in ten, not on money. Run it first in
+[shadow mode](#shadow-mode): measured on real questions, never shown to customers. Why, and what to
+measure, is in [docs/TRADEOFF.md](docs/TRADEOFF.md).
 
 ![The report for a support lead: the bill falls by 83% with the discount alone, all three checks
 pass, the cost of each step, and how reuse grows over 1,000 questions](docs/images/dashboard.png)
@@ -95,6 +95,50 @@ does most of the work, and it costs hits: 8% of questions instead of 23%
 ([results](results/2026-12-23-curve-test.json)). This measures matching by itself, before the
 sharing gate below.
 
+### Where the wait comes from
+
+Mostly from two places, and neither is the length of the reply
+([results](results/2026-12-25-speed.json)).
+
+- **Before the first word.** A typical reply is 25 tokens, which take about 55 ms to write. The
+  other 600 ms or so pass before that. So shorter replies, or showing words as they are written,
+  would save very little here.
+- **Asking twice.** When a personal question slips past the rules, the model says it needs the
+  customer's record and is asked again. That was 46 questions in 1,000, and 42 of the 50 slowest.
+
+Some of those plainly need the record: "I want to find my package, could I get some help?" asks how
+the customer's own thing stands. Sending the record with the first call makes it one call, not two.
+With all three layers on:
+
+| | Typical wait (p50) | Slow replies (p95) | Cost a month |
+|---|---|---|---|
+| Asked again when the model needs the record | 0.64 s | 1.13 s | $99 |
+| **Record sent at once, when it is plainly needed** | 0.64 s | **1.03 s (−9%)** | $98 |
+
+- **It is a small gain, and it's free.** It applied to 8 questions in 1,000, and all of them did need
+  the record. With 95% confidence the drop is between 1% and 15%. The table at the top leaves it out.
+- **It isn't always right.** Of unseen questions the rules had missed, it sent the record for 45 of 85
+  personal ones, and by mistake for 18 of 173 hard general ones. Those replies can get worse. With a
+  record in view, "I got it over 60 days ago, can I return it?" was once answered about the customer's
+  last order, without the rule. That is why it isn't done for every unsure question.
+
+## Shadow mode
+
+Every customer gets a fresh reply. Afterwards, in the background, the cache notes what it would have
+sent instead, and a person compares the two. On the 1,000 recorded questions
+([results](results/2026-12-25-shadow.json)):
+
+- No customer was given a saved reply, and nobody waited longer.
+- It named 104 replies that would have been reused: the same 104, from the same saved replies, as
+  the live cache reused.
+- Those are 66 different cases. That is too few to prove anything, so `make shadow-score` says no
+  until about 300 have been read with no mistake, or 800 with at most 3, and none needed a
+  customer's record.
+
+If the cache breaks, falls behind or can't write its log, that is counted and the customer never
+notices. Only questions we would share are written down, never who asked. The gate isn't perfect, so
+keep the log private and delete it once it has been read.
+
 ## How it works
 
 ```mermaid
@@ -163,7 +207,8 @@ flowchart TD
   checked against our own answer key.
 
 **Not proven:** that any of this holds for real customers. The questions are made up, and the
-bigger test draws on the same bank of them. Shadow mode on real questions is what would settle it.
+bigger test draws on the same bank of them. Shadow mode is built, but it has only seen
+recorded questions. Running it on real ones is what would settle it.
 
 ## All commands
 
@@ -178,6 +223,8 @@ make curve          # how often a match by meaning is right, at each threshold
 make chart          # redraw the precision curve
 make layers         # every combination of layers, on the recorded replies
 make mixes          # three traffic patterns, about a minute and a half
+make shadow         # what would be reused, with every customer still getting a fresh reply
+make speed          # where the wait comes from, and what one call instead of two saves
 make invalidation   # change something halfway and look for old replies
 make judge          # score the judges' recorded verdicts again
 make dashboard      # rebuild the support lead's report

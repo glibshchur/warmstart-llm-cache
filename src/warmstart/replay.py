@@ -34,6 +34,8 @@ class SavedReply:
 class Hit:
     reply: SavedReply
     layer: str
+    question: str | None = None  # what the reply was written for, so a person can compare
+    similarity: float | None = None
 
 
 @dataclass(frozen=True)

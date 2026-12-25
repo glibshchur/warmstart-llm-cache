@@ -1,4 +1,4 @@
-.PHONY: help install test lint fmt redis redis-down replay router sharing proof curve layers mixes invalidation dashboard chart judge label baseline-price baseline prefix-price prefix needs-record bitext
+.PHONY: help install test lint fmt redis redis-down replay router sharing proof curve layers mixes shadow shadow-score speed invalidation dashboard chart judge label baseline-price baseline prefix-price prefix needs-record bitext
 
 help:
 	@echo "make install   create the venv and install everything (uv sync)"
@@ -12,6 +12,9 @@ help:
 	@echo "make curve     how often a match by meaning is right, at each threshold (no API keys)"
 	@echo "make layers    replay the recorded baseline through the cache layers (needs Redis)"
 	@echo "make mixes     all layers on three traffic mixes, partly estimated (needs Redis, a minute or two)"
+	@echo "make shadow    what would be reused, with every customer still getting a fresh reply (needs Redis)"
+	@echo "make shadow-score  is reuse ready? counts the verdicts a person wrote on the sheet"
+	@echo "make speed     where the wait comes from, and what one call instead of two saves (needs Redis)"
 	@echo "make invalidation  change a policy halfway and look for old replies (needs Redis)"
 	@echo "make dashboard   make docs/dashboard.html, the page for a support lead (needs Redis)"
 	@echo "make chart     redraw docs/images/precision-curve.svg from its results file"
@@ -66,6 +69,15 @@ layers:
 
 mixes:
 	uv run python -m warmstart.run_mixes
+
+shadow:
+	uv run python -m warmstart.run_shadow
+
+shadow-score:
+	uv run python -m warmstart.run_shadow --score
+
+speed:
+	uv run python -m warmstart.run_speed
 
 invalidation:
 	uv run python -m warmstart.run_invalidation

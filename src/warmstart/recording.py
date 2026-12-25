@@ -143,8 +143,8 @@ def record_traffic(
 class RecordedModel:
     """Plays a recording back through the replay harness. It has no way to call a model."""
 
-    def __init__(self, recording: Recording):
-        self._settings = recording.settings
+    def __init__(self, recording: Recording, *, at_once: bool = False):
+        self._settings, self._at_once = recording.settings, at_once
         self._price = price_for(recording.settings.model)
         self._left = {key: deque(found) for key, found in recording.replies.items()}
 
@@ -155,7 +155,7 @@ class RecordedModel:
         return left.popleft()
 
     def answer(self, ask: Ask) -> ModelAnswer:
-        request = routed_request(ask)
+        request = routed_request(ask, at_once=self._at_once)
         reply = self._next(request)
         usd, ms = self._price.usd(reply), reply.ms
         if second := second_request(ask, request, reply.text):
